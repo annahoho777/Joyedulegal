@@ -561,7 +561,7 @@
 
       var m = document.createElement('span');
       m.className = 'opt-mark';
-      m.textContent = String(i + 1);
+      m.textContent = MARKS[i];
       m.setAttribute('aria-hidden', 'true');
 
       var body = document.createElement('span');
@@ -569,7 +569,7 @@
 
       var lab = document.createElement('span');
       lab.className = 'opt-label';
-      lab.textContent = MARKS[i] + ' ' + o.label;
+      lab.textContent = o.label;
 
       var desc = document.createElement('span');
       desc.className = 'opt-desc';

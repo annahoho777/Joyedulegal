@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2a3d">
+<meta name="description" content="우리가 몰랐던 개인정보 보호 퀴즈 10문항 — 웨딩 상담·예식 현장에서 바로 쓰는 개인정보 보호 핵심 퀴즈">
+<title>우리가 몰랐던 개인정보 보호 퀴즈 | 조이교육컨설팅</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f7c8a'/%3E%3Ctext x='32' y='45' font-family='sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='white'%3EJ%3C/text%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    background:#e9f0f4;
+    background-image:radial-gradient(120% 60% at 50% 0%, #dceaf1 0%, #eef4f7 55%, #f5f8fa 100%);
+    background-attachment:fixed;
+    color:#152238;
+    min-height:100vh;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .app{max-width:520px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom))}
+  .screen{animation:screenIn .4s cubic-bezier(.22,.75,.3,1) both}
+  @keyframes screenIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .hidden{display:none !important}
+
+  /* ---------- 공통 ---------- */
+  .card{background:#fff;border-radius:20px;padding:20px;border:1px solid rgba(216,228,235,.9);box-shadow:0 10px 30px rgba(16,42,61,.07)}
+  .btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:58px;border:0;border-radius:15px;font-family:inherit;font-size:17.5px;font-weight:800;letter-spacing:-.2px;cursor:pointer;touch-action:manipulation;transition:transform .12s ease,box-shadow .2s ease,background .2s ease}
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:linear-gradient(135deg,#19a7b6,#0e7183);color:#fff;box-shadow:0 10px 22px rgba(14,113,131,.26)}
+  .btn-secondary{background:#fff;color:#1f3048;border:1.5px solid #d7e2ea}
+  .foot{margin:22px 0 0;text-align:center;font-size:12.5px;font-weight:700;letter-spacing:.8px;color:#9aa8b6}
+
+  /* ---------- 시작 화면 ---------- */
+  .brand{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;letter-spacing:.1px;color:#3f5a6b;margin-bottom:26px}
+  .brand-mark{width:25px;height:25px;border-radius:7px;background:linear-gradient(135deg,#1fb0bf,#0b6b7c);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;box-shadow:0 4px 10px rgba(11,107,124,.26)}
+  .hero{padding:6px 4px 0}
+  .hero-badge{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:1.2px;color:#0b6b7c;background:#dff1f3;padding:7px 14px;border-radius:99px;margin-bottom:15px}
+  .hero h1{font-size:clamp(27px,7.6vw,33px);line-height:1.28;letter-spacing:-.9px;font-weight:800;color:#102135;margin:0 0 11px}
+  .subtitle{margin:0 0 16px;font-size:16px;font-weight:700;color:#4f6273;letter-spacing:-.2px;word-break:keep-all}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px}
+  .chip{font-size:13.5px;font-weight:700;color:#33505f;background:#fff;border:1px solid #dbe6ed;padding:7px 12px;border-radius:99px;box-shadow:0 1px 2px rgba(16,42,61,.04)}
+  .start-card{padding:22px 20px 18px}
+  .field-label{display:block;font-size:14.5px;font-weight:800;color:#31475a;margin:0 0 7px}
+  .opt{font-weight:600;font-size:12.5px;color:#93a3b1}
+  .input{width:100%;height:54px;border:1.5px solid #dde7ee;border-radius:13px;padding:0 15px;font-size:17px;font-family:inherit;color:#152238;background:#fbfcfd;margin-bottom:15px;outline:none;transition:border-color .18s,box-shadow .18s,background .18s;-webkit-appearance:none;appearance:none}
+  .input::placeholder{color:#adb9c5}
+  .input:focus{border-color:#19a7b6;background:#fff;box-shadow:0 0 0 3px rgba(25,167,182,.14)}
+  .input.invalid{border-color:#dc4a36;background:#fff8f6;box-shadow:0 0 0 3px rgba(220,74,54,.12)}
+  .req{font-weight:800;font-size:12.5px;color:#d96350}
+  .field-error{margin:-7px 0 14px;font-size:13.5px;font-weight:700;color:#c93e2b}
+  .start-note{margin:12px 0 0;text-align:center;font-size:13px;color:#93a3b1;font-weight:600;word-break:keep-all}
+
+  /* ---------- 퀴즈 화면 ---------- */
+  .quiz-head{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,rgba(238,244,247,.97) 60%,rgba(238,244,247,.86));padding:6px 2px 12px;margin-bottom:6px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .progress-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+  .part-tag{font-size:13.5px;font-weight:800;color:#fff;background:#173a4c;padding:6px 13px;border-radius:99px;letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:66%}
+  .progress-count{font-size:16.5px;font-weight:800;color:#26384b;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+  .progress-track{height:9px;border-radius:99px;background:#d9e5eb;overflow:hidden}
+  .progress-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#173a4c,#19a7b6);transition:width .4s cubic-bezier(.3,.9,.35,1)}
+  .progress-pct{margin-top:6px;text-align:right;font-size:12.5px;font-weight:700;color:#8fa0ae;font-variant-numeric:tabular-nums}
+
+  .q-card{padding:22px 20px 20px;margin-bottom:14px}
+  .q-card.anim{animation:cardIn .34s cubic-bezier(.22,.75,.3,1) both}
+  @keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .q-top{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+  .type-chip{font-size:12px;font-weight:800;letter-spacing:.6px;color:#0b6b7c;background:#e2f2f4;padding:5px 10px;border-radius:7px;white-space:nowrap}
+  .q-no{font-size:13px;font-weight:800;color:#8b9aa8;letter-spacing:.3px}
+  .q-text{font-size:clamp(20px,5.5vw,22px);line-height:1.5;font-weight:700;letter-spacing:-.3px;color:#101d30;margin:0 0 18px;word-break:keep-all}
+
+  .options{display:flex;flex-direction:column;gap:10px;margin:0}
+  .opt-btn{display:flex;align-items:flex-start;gap:11px;width:100%;min-height:64px;padding:15px 15px 15px 14px;border:1.5px solid #e0e9ef;border-radius:15px;background:#fbfcfd;font-family:inherit;text-align:left;cursor:pointer;touch-action:manipulation;transition:transform .12s ease,border-color .16s ease,background .16s ease,box-shadow .16s ease}
+  .opt-btn:active{transform:scale(.99)}
+  .opt-mark{flex:0 0 27px;height:27px;border-radius:50%;background:#eaf1f4;color:#41586a;font-size:14px;font-weight:800;display:grid;place-items:center;margin-top:1px;transition:background .16s,color .16s}
+  .opt-body{flex:1 1 auto;min-width:0}
+  .opt-label{display:block;font-size:16.5px;font-weight:800;color:#1b2c40;line-height:1.4;letter-spacing:-.2px;word-break:keep-all}
+  .opt-desc{display:block;margin-top:3px;font-size:15.5px;font-weight:500;color:#5a6e7e;line-height:1.5;letter-spacing:-.1px;word-break:keep-all}
+  .opt-btn.correct{border-color:#0f9d70;background:#eafaf3;box-shadow:0 0 0 3px rgba(15,157,112,.09)}
+  .opt-btn.correct .opt-mark{background:#0f9d70;color:#fff}
+  .opt-btn.correct .opt-label{color:#0a7d59}
+  .opt-btn.wrong{border-color:#dc4a36;background:#fff1ee}
+  .opt-btn.wrong .opt-mark{background:#dc4a36;color:#fff}
+  .opt-btn.wrong .opt-label{color:#c03a27}
+  .opt-btn.dim{opacity:.46}
+  .opt-btn:disabled{cursor:default}
+
+  .feedback{margin:0 0 14px;border-radius:18px;padding:17px 17px 15px;border:1px solid transparent;animation:fbIn .3s cubic-bezier(.22,.75,.3,1) both}
+  @keyframes fbIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .feedback.ok{background:#eefaf5;border-color:#c8ecdd}
+  .feedback.ng{background:#fff2ef;border-color:#ffd6ce}
+  .fb-head{display:flex;align-items:flex-start;gap:11px}
+  .fb-icon{flex:0 0 28px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:900;color:#fff;margin-top:1px}
+  .feedback.ok .fb-icon{background:#0f9d70}
+  .feedback.ng .fb-icon{background:#dc4a36}
+  .fb-title{display:block;font-size:17.5px;font-weight:800;letter-spacing:-.3px;margin-bottom:3px}
+  .feedback.ok .fb-title{color:#0a7d59}
+  .feedback.ng .fb-title{color:#bd3a27}
+  .fb-sub{margin:0;font-size:14.5px;font-weight:600;color:#5d6f80;word-break:keep-all}
+  .fb-key{display:flex;align-items:flex-start;gap:9px;margin:13px 0 10px;padding:12px 13px;background:#fff;border-radius:12px;border:1px solid rgba(16,42,61,.06)}
+  .key-badge{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.6px;color:#fff;background:#173a4c;border-radius:6px;padding:3px 7px;margin-top:2px}
+  .key-text{margin:0;font-size:16px;font-weight:800;line-height:1.45;letter-spacing:-.3px;color:#123047;word-break:keep-all}
+  .feedback.ng .key-text{color:#a93523}
+  .fb-explain{margin:0;font-size:16px;line-height:1.6;color:#3d5163;word-break:keep-all}
+  .next{animation:screenIn .3s ease both}
+
+  /* ---------- 결과 화면 ---------- */
+  .result-hero{text-align:center;padding:26px 20px 22px}
+  .result-name{margin:0 0 16px;font-size:14px;font-weight:800;color:#7a8c9c;letter-spacing:.2px;word-break:keep-all}
+  .score-ring{width:152px;height:152px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;position:relative;background:conic-gradient(from -90deg,#19a7b6 calc(var(--pct,0) * 1%),#e3ebf1 0);transition:background .3s}
+  .score-ring::before{content:"";position:absolute;inset:11px;border-radius:50%;background:#fff;box-shadow:inset 0 1px 6px rgba(16,42,61,.05)}
+  .score-inner{position:relative;display:flex;align-items:baseline;gap:3px}
+  .score-num{font-size:44px;font-weight:900;letter-spacing:-2.5px;color:#122135;font-variant-numeric:tabular-nums;line-height:1}
+  .score-max{font-size:14px;font-weight:800;color:#8a9aa9}
+  .score-count{margin:0 0 11px;font-size:15px;font-weight:700;color:#54687a}
+  .score-count strong{color:#0e7183;font-size:17px;font-variant-numeric:tabular-nums}
+  .rate-pill{display:inline-flex;align-items:center;gap:7px;margin:0 0 12px;padding:6px 13px;border-radius:99px;background:#eff6f8;border:1px solid #dbeaee;font-size:13.5px;font-weight:800;color:#375a6a}
+  .rate-pill b{font-size:16px;color:#0e7183;font-variant-numeric:tabular-nums}
+  .result-line{margin:0;font-size:15.5px;line-height:1.62;font-weight:700;color:#23374b;word-break:keep-all}
+  .send-status{display:inline-flex;align-items:center;gap:7px;margin:16px 0 0;padding:8px 14px;border-radius:99px;font-size:13.5px;font-weight:800;letter-spacing:-.2px;background:#f0f4f7;color:#54687a;border:1px solid transparent}
+  .send-status.done{background:#eafaf3;border-color:#c8ecdd;color:#0a7d59}
+  .send-status.fail{background:#fff5ee;border-color:#ffe0cb;color:#a9501c}
+  .send-dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.55}
+  .send-status.sending .send-dot{animation:dotPulse 1s ease-in-out infinite}
+  @keyframes dotPulse{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+  .send-status.done .send-dot{opacity:1}
+  .send-retry{border:0;background:none;padding:0 0 0 3px;font-family:inherit;font-size:13.5px;font-weight:800;color:#a9501c;text-decoration:underline;cursor:pointer}
+
+  .section-title{font-size:15px;font-weight:800;color:#31475a;margin:0 0 13px;letter-spacing:-.2px}
+  .scatter{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .scatter span{display:grid;place-items:center;height:40px;border-radius:10px;font-size:13.5px;font-weight:800;letter-spacing:-.2px;border:1px solid transparent}
+  .scatter .s-ok{background:#eafaf3;border-color:#c8ecdd;color:#0a7d59}
+  .scatter .s-no{background:#fff1ee;border-color:#ffd6ce;color:#bd3a27}
+
+  .review-card{padding:6px 20px 4px;margin-top:14px}
+  .review-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:16px 0;border:0;background:none;font-family:inherit;font-size:16px;font-weight:800;color:#1f3048;letter-spacing:-.2px;cursor:pointer;text-align:left}
+  .review-toggle .rt-right{display:flex;align-items:center;gap:7px;color:#8fa0ae;font-size:13.5px;font-weight:700;white-space:nowrap}
+  .chev{display:inline-block;transition:transform .22s ease;font-size:12px;color:#9aa8b6}
+  .review-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .review-list{padding-bottom:8px;animation:fbIn .25s ease both}
+  .review-item{padding:16px 0;border-top:1px solid #edf2f6}
+  .ri-top{display:flex;align-items:center;gap:7px;margin-bottom:8px}
+  .ri-num{font-size:12px;font-weight:800;color:#fff;background:#173a4c;border-radius:6px;padding:4px 8px;letter-spacing:.3px;white-space:nowrap}
+  .ri-topic{font-size:12.5px;font-weight:700;color:#8fa0ae;word-break:keep-all}
+  .ri-q{margin:0 0 9px;font-size:16.5px;font-weight:700;line-height:1.5;color:#1c2d42;word-break:keep-all}
+  .ri-meta{margin:0 0 9px;font-size:14.5px;font-weight:700;line-height:1.7;color:#6d8193}
+  .ri-meta b{font-weight:800}
+  .ri-meta b.no{color:#bd3a27}
+  .ri-meta b.ok{color:#0a7d59}
+  .ri-key{display:inline-block;font-size:13.5px;font-weight:800;color:#123047;background:#eaf3f5;border-radius:7px;padding:5px 9px;margin-bottom:9px;line-height:1.45;word-break:keep-all}
+  .ri-exp{margin:0;font-size:15.5px;line-height:1.6;color:#51677a;word-break:keep-all}
+  .result-actions{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+
+  /* ---------- 토스트 ---------- */
+  .toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:rgba(18,33,53,.94);color:#fff;font-size:14px;font-weight:700;padding:12px 18px;border-radius:99px;box-shadow:0 10px 24px rgba(16,42,61,.3);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;z-index:50;max-width:calc(100vw - 32px);text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:430px){
+    .app{padding-left:12px;padding-right:12px}
+    .q-card{padding:20px 16px}
+    .opt-btn{padding:14px 13px}
+    .opt-label{font-size:16px}
+    .opt-desc{font-size:15px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= 시작 화면 ================= -->
+  <section id="screen-start" class="screen">
+    <div class="hero">
+      <div class="brand"><span class="brand-mark">J</span><span>조이교육컨설팅</span></div>
+      <span class="hero-badge">개인정보 보호 교육</span>
+      <h1>우리가 몰랐던<br>개인정보 보호 퀴즈</h1>
+      <p class="subtitle">웨딩 상담·예식 현장에서 바로 쓰는 10문항</p>
+      <div class="chips">
+        <span class="chip">4지선다 10문항</span>
+        <span class="chip">문항별 즉시 해설</span>
+        <span class="chip">약 3분</span>
+      </div>
+    </div>
+    <div class="card start-card">
+      <label class="field-label" for="input-name">이름 <span class="req">(필수)</span></label>
+      <input id="input-name" class="input" type="text" inputmode="text" autocomplete="name" placeholder="예) 홍길동" maxlength="20" aria-describedby="name-error">
+      <p id="name-error" class="field-error hidden" role="alert">이름을 입력해 주세요.</p>
+      <label class="field-label" for="input-org">소속/부서 <span class="opt">(선택)</span></label>
+      <input id="input-org" class="input" type="text" inputmode="text" autocomplete="organization" placeholder="예) ○○웨딩홀 상담팀" maxlength="30">
+      <button id="btn-start" class="btn btn-primary" type="button">퀴즈 시작하기</button>
+      <p class="start-note">이름은 결과 전달을 위해 꼭 입력해 주세요. 소속은 입력하지 않아도 됩니다.</p>
+    </div>
+    <p class="foot">조이교육컨설팅</p>
+  </section>
+
+  <!-- ================= 문항 화면 ================= -->
+  <section id="screen-quiz" class="screen hidden">
+    <header class="quiz-head">
+      <div class="progress-meta">
+        <span id="part-tag" class="part-tag">개인정보 보호</span>
+        <span id="progress-count" class="progress-count">1 / 10</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1" id="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <div class="progress-pct"><span id="progress-pct">10%</span> 완료</div>
+    </header>
+
+    <main class="quiz-body">
+      <div id="q-card" class="card q-card">
+        <div class="q-top">
+          <span id="q-type" class="type-chip">4지선다</span>
+          <span id="q-no" class="q-no">Q1</span>
+        </div>
+        <h2 id="q-text" class="q-text"></h2>
+        <div id="options" class="options"></div>
+      </div>
+
+      <div id="feedback" class="feedback hidden" aria-live="polite">
+        <div class="fb-head">
+          <span id="fb-icon" class="fb-icon">✓</span>
+          <div>
+            <strong id="fb-title" class="fb-title">정답입니다</strong>
+            <p id="fb-sub" class="fb-sub"></p>
+          </div>
+        </div>
+        <div class="fb-key">
+          <span class="key-badge">핵심</span>
+          <p id="fb-key" class="key-text"></p>
+        </div>
+        <p id="fb-explain" class="fb-explain"></p>
+      </div>
+
+      <button id="btn-next" class="btn btn-primary next hidden" type="button">다음 문제 →</button>
+    </main>
+  </section>
+
+  <!-- ================= 결과 화면 ================= -->
+  <section id="screen-result" class="screen hidden">
+    <div class="card result-hero">
+      <p id="result-name" class="result-name">퀴즈 결과</p>
+      <div id="score-ring" class="score-ring" style="--pct:0">
+        <div class="score-inner">
+          <span id="score-num" class="score-num">0</span><span class="score-max">/100</span>
+        </div>
+      </div>
+      <p class="score-count"><strong id="correct-count">0</strong> / 10문항 정답</p>
+      <p class="rate-pill">정답률 <b id="rate-num">0%</b></p>
+      <p id="result-line" class="result-line"></p>
+      <div id="send-status" class="send-status hidden" role="status" aria-live="polite">
+        <span class="send-dot"></span><span id="send-text">결과 전송 중…</span>
+        <button id="send-retry" class="send-retry hidden" type="button">다시 보내기</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3 class="section-title">문항 한눈에 보기</h3>
+      <div id="scatter" class="scatter"></div>
+    </div>
+
+    <div id="review-card" class="card review-card hidden">
+      <button id="review-toggle" class="review-toggle" type="button" aria-expanded="false" aria-controls="review-list">
+        <span>틀린 문항 다시 보기</span>
+        <span class="rt-right"><span id="review-count">0</span>문항 <span class="chev">▾</span></span>
+      </button>
+      <div id="review-list" class="review-list hidden"></div>
+    </div>
+
+    <div class="result-actions">
+      <button id="btn-copy" class="btn btn-secondary" type="button">결과 복사하기</button>
+      <button id="btn-restart" class="btn btn-primary" type="button">처음부터 다시 풀기</button>
+    </div>
+    <p class="foot">조이교육컨설팅</p>
+  </section>
+
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- ================= 문항 데이터 (PDF 「우리가 몰랐던 개인정보 보호 퀴즈」 10문항) ================= -->
+<script id="quiz-data" type="application/json">
+[
+  {
+    "id": 1,
+    "topic": "수집·이용 동의",
+    "question": "박람회 종이 상담신청서 작성 시 올바른 동의 방법은?",
+    "options": [
+      { "label": "구두 생략", "text": "상담 신청서를 적어 제출한 것 자체를 동의로 간주" },
+      { "label": "고지 및 서명", "text": "수집 목적과 항목을 알리고 자필 서명·날인 수령" },
+      { "label": "사후 통보", "text": "상담 종료 후 문자 메시지로 수집 사실 사후 안내" },
+      { "label": "플래너 대리", "text": "바쁜 고객을 대신해 플래너가 동의란에 체크" }
+    ],
+    "answer": 1,
+    "key": "명확하고 자발적인 승낙 의사표시 필수",
+    "explain": "신청서를 작성해 제출했다는 것만으로는 동의를 추정할 수 없습니다. 수집 목적과 항목을 알리고 자필 서명·날인이나 체크박스로 확인받아야 합니다."
+  },
+  {
+    "id": 2,
+    "topic": "개인정보 파기 기한",
+    "question": "미계약 고객의 상담 신청서, 불필요해진 날로부터 며칠 내 파기할까요?",
+    "options": [
+      { "label": "근무일 기준 5일 이내", "text": "목적 달성 후 근무일 기준 5일 내 파기" },
+      { "label": "30일 이내", "text": "한 달간 보관하며 재상담 여부 확인 후 파기" },
+      { "label": "6개월 이내", "text": "반기별 정기 보안 점검일에 맞춰 일괄 파기" },
+      { "label": "1년 이내", "text": "다음 연도 웨딩 박람회 안내 후 파기" }
+    ],
+    "answer": 0,
+    "key": "불필요해진 날부터 근무일 기준 5일 이내",
+    "explain": "상담 종료·미계약 확정처럼 개인정보가 불필요해진 날부터 근무일 기준 5일 이내에 지체 없이 파기해야 합니다."
+  },
+  {
+    "id": 3,
+    "topic": "종이 문서 파기 방법",
+    "question": "박람회에서 수기로 받은 종이 상담신청서의 올바른 파기 방법은?",
+    "options": [
+      { "label": "이면지 활용", "text": "뒷면을 사무실 메모용 이면지로 재사용" },
+      { "label": "반으로 접어 배출", "text": "내용이 안 보이게 접어 종이 분리수거함 배출" },
+      { "label": "문서 파쇄기 분쇄", "text": "복구·식별 불가하도록 파쇄기로 분쇄 처리" },
+      { "label": "검은 봉투 밀봉", "text": "일반 종량제 봉투에 담아 그대로 배출" }
+    ],
+    "answer": 2,
+    "key": "분쇄·용해·소각으로 완전 파기 및 대장 기록",
+    "explain": "종이 문서는 반드시 파쇄기 등으로 분쇄해 복구할 수 없게 파기하고, 파기 사실을 대장에 기록해 보호책임자의 확인을 받아야 합니다."
+  },
+  {
+    "id": 4,
+    "topic": "외부 정보 전달 구분",
+    "question": "고객 동의를 받아 스드메 제휴업체에 연락처를 전달하는 것은 무엇일까요?",
+    "options": [
+      { "label": "단순 업무위탁", "text": "우리 회사 업무 대행을 위한 단순 처리 위탁" },
+      { "label": "제3자 제공", "text": "제휴사의 독립적 이익과 업무를 위한 정보 이전" },
+      { "label": "공개 정보 열람", "text": "업계 네트워크 내 자유로운 정보 공유" },
+      { "label": "가명정보 결합", "text": "통계 작성을 위한 익명 데이터 결합" }
+    ],
+    "answer": 1,
+    "key": "제3자 제공은 별도 사전 동의 필수",
+    "explain": "제휴업체가 자기 목적과 이익을 위해 정보를 쓰면 제3자 제공입니다. 업무위탁은 우리 회사 업무를 대신 처리하는 경우로, 제공과 구분해 관리해야 합니다."
+  },
+  {
+    "id": 5,
+    "topic": "홈페이지 게시판 관리",
+    "question": "홈페이지 공개 문의 게시판에 답변을 달 때 주의할 점은 무엇인가요?",
+    "options": [
+      { "label": "전체 내용 기재", "text": "고객이 공개글로 썼으므로 모든 상담 내역 기재" },
+      { "label": "마스킹·비공개 처리", "text": "성명·연락처 노출 방지 및 비밀글 전환" },
+      { "label": "원글 즉시 삭제", "text": "답변 등록 후 고객 문의 원글을 임의 삭제" },
+      { "label": "연락처 댓글 공개", "text": "빠른 상담을 위해 담당자·고객 번호 모두 공개" }
+    ],
+    "answer": 1,
+    "key": "게시판 노출 및 검색엔진 수집 차단",
+    "explain": "고객이 실수로 공개 글을 올렸더라도 개인정보는 반드시 마스킹하고 비밀글로 전환해야 합니다. 제3자의 열람과 검색 노출을 막아야 합니다."
+  },
+  {
+    "id": 6,
+    "topic": "보호 대상의 범위",
+    "question": "다음 중 법적으로 보호해야 하는 '개인정보'에 해당하지 않는 것은 무엇인가요?",
+    "options": [
+      { "label": "예비신랑·신부 인적사항", "text": "예비신랑·신부의 성명과 휴대폰 번호" },
+      { "label": "상담 녹음 파일", "text": "고객과의 예식 상담 음성 녹음 파일" },
+      { "label": "드레스 피팅 사진", "text": "고객의 웨딩드레스 피팅 사진" },
+      { "label": "법인 정보", "text": "웨딩홀의 법인명과 대표 주소" }
+    ],
+    "answer": 3,
+    "key": "개인정보는 '살아 있는 개인'에 관한 정보만 해당",
+    "explain": "법인·단체의 상호명과 소재지, 이미 사망한 사람의 정보는 개인정보 보호법의 보호 대상에서 제외됩니다."
+  },
+  {
+    "id": 7,
+    "topic": "이메일 오발송 대응",
+    "question": "고객 예식 견적서를 다른 사람에게 잘못 보냈을 때 가장 먼저 할 조치는?",
+    "options": [
+      { "label": "발송 취소·삭제 요청", "text": "회수 기능 즉시 실행 후 수신자 삭제 요청" },
+      { "label": "보낸편지함만 삭제", "text": "내 메일함에서 지우면 상대방 화면에서도 사라짐" },
+      { "label": "무대응 대기", "text": "상대방이 항의 연락을 해올 때까지 조용히 대기" },
+      { "label": "계정 탈퇴", "text": "흔적을 없애기 위해 발송한 이메일 계정 즉시 폐쇄" }
+    ],
+    "answer": 0,
+    "key": "즉시 회수·삭제 요청 → 보호책임자 보고 → 고객 통지",
+    "explain": "먼저 발송 취소·회수와 수신자 삭제 요청을 하고, 정보보호 담당부서에 즉시 보고해야 합니다. 유출을 안 날로부터 72시간 내 당사자에게 알려야 합니다."
+  },
+  {
+    "id": 8,
+    "topic": "목적 외 이용 금지",
+    "question": "'예식 상담' 동의만 받은 고객에게 제휴 가전 이벤트 문자를 보내려면?",
+    "options": [
+      { "label": "바로 문자 발송", "text": "결혼 준비에 유익한 혜택이므로 기존 동의로 발송" },
+      { "label": "야간에만 발송", "text": "업무 시간 외에 보내면 홍보 동의 면제" },
+      { "label": "별도 마케팅 동의 획득", "text": "목적 외 이용이므로 새로운 동의 필수" },
+      { "label": "플래너 개인폰 발송", "text": "회사 번호가 아닌 개인 번호로 보내면 무방" }
+    ],
+    "answer": 2,
+    "key": "수집 목적 범위를 벗어나면 반드시 별도 동의",
+    "explain": "제휴사 이벤트나 신규 상품 홍보는 예식 상담 목적을 벗어나므로 별도 고지와 동의를 새로 받아야 합니다."
+  },
+  {
+    "id": 9,
+    "topic": "사무실 PC 보안 수칙",
+    "question": "휴가 간 동료의 고객 상담을 대신 처리할 때 올바른 업무 PC 보안 수칙은?",
+    "options": [
+      { "label": "개인 카톡 전송", "text": "고객 엑셀 명단을 내 카카오톡으로 보내 재택 확인" },
+      { "label": "비밀번호 메모 부착", "text": "동료 비밀번호를 모니터 포스트잇에 적어 공유" },
+      { "label": "본인 계정·화면 잠금", "text": "본인 계정으로 접속하고 이석 시 화면 잠금" },
+      { "label": "로그인 유지 퇴근", "text": "다음 날 편한 업무를 위해 로그인 상태로 퇴근" }
+    ],
+    "answer": 2,
+    "key": "본인 계정 사용 · 외부 반출 금지 · 화면 잠금",
+    "explain": "접속 기록을 남기기 위해 반드시 본인 계정으로 처리하고, 고객 명단을 개인 메신저나 USB로 외부에 반출해서는 안 됩니다."
+  },
+  {
+    "id": 10,
+    "topic": "공개된 SNS 정보 수집",
+    "question": "SNS나 카페 후기글에 공개된 예비신부 연락처를 수집해 영업해도 될까요?",
+    "options": [
+      { "label": "무제한 영업 가능", "text": "전체 공개된 게시글이므로 동의 없이 전화 가능" },
+      { "label": "게시 목적 외 수집 금지", "text": "공개 정보라도 영업 목적 무단 수집 불가" },
+      { "label": "문자 발송만 허용", "text": "전화 통화 대신 광고 문자 발송은 자유롭게 허용" },
+      { "label": "1회 권유 허용", "text": "최초 1회에 한해 영업 안내 전화를 거는 것은 합법" }
+    ],
+    "answer": 1,
+    "key": "공개된 정보라도 영리·영업 목적 무단 수집 불가",
+    "explain": "후기 공유 목적으로 공개된 연락처나 초상을 동의 없이 수집해 마케팅·영업 연락에 활용하면 법 위반에 해당합니다."
+  }
+]
+</script>
+
+<!-- ================= 앱 로직 ================= -->
+<script>
+(function () {
+  'use strict';
+
+  /* ---------------- 구글 폼 결과 전송 설정 ----------------
+     폼을 새로 만들면 아래 action URL과 entry ID를 교체한다. (FORM.enabled=false 이면 전송하지 않음) */
+  var FORM = {
+    enabled: true,
+    action: 'https://docs.google.com/forms/d/e/1FAIpQLSeAUG0X1lp5Tg36wYnudjex3ItQJg1hdjbkG8mF3SWh_PEXHg/formResponse',
+    fields: {
+      name: 'entry.776230193',
+      org: 'entry.1794068749',
+      score: 'entry.4604653',
+      pct: 'entry.1937359799',
+      wrongs: 'entry.1370005316',
+      answers: 'entry.299324655'
+    }
+  };
+
+  var MARKS = ['①', '②', '③', '④'];
+
+  var QUESTIONS = [];
+  try {
+    QUESTIONS = JSON.parse(document.getElementById('quiz-data').textContent);
+  } catch (e) {
+    QUESTIONS = [];
+  }
+
+  var state = { idx: 0, answers: [], name: '', org: '', result: null, submitted: false };
+
+  function $(id) { return document.getElementById(id); }
+
+  function show(id) {
+    ['screen-start', 'screen-quiz', 'screen-result'].forEach(function (sid) {
+      $(sid).classList.toggle('hidden', sid !== id);
+    });
+  }
+
+  function scrollTop(smooth) {
+    try { window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' }); }
+    catch (e) { window.scrollTo(0, 0); }
+  }
+
+  function optionText(q, index) {
+    if (index === null || index === undefined) return '-';
+    var o = q.options[index];
+    if (!o) return '-';
+    return o.text ? o.label + ' — ' + o.text : o.label;
+  }
+
+  function optionShort(q, index) {
+    var o = q.options[index];
+    return o ? o.label : '-';
+  }
+
+  function mark(index) { return MARKS[index] || '-'; }
+
+  /* ---------------- 시작 ---------------- */
+  function startQuiz() {
+    var n = $('input-name').value || '';
+    var o = $('input-org').value || '';
+    state.name = n.trim();
+    state.org = o.trim();
+
+    if (!state.name) {
+      var nameInput = $('input-name');
+      $('name-error').classList.remove('hidden');
+      nameInput.classList.add('invalid');
+      nameInput.setAttribute('aria-invalid', 'true');
+      try { nameInput.focus(); } catch (e) { /* noop */ }
+      return;
+    }
+    clearNameError();
+
+    state.idx = 0;
+    state.answers = [];
+    state.result = null;
+    state.submitted = false;
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    show('screen-quiz');
+    renderQuestion();
+    scrollTop(false);
+  }
+
+  function clearNameError() {
+    $('name-error').classList.add('hidden');
+    $('input-name').classList.remove('invalid');
+    $('input-name').removeAttribute('aria-invalid');
+  }
+
+  /* ---------------- 문항 렌더 ---------------- */
+  function renderQuestion() {
+    var q = QUESTIONS[state.idx];
+    if (!q) return;
+    var total = QUESTIONS.length;
+    var pct = Math.round(((state.idx + 1) / total) * 100);
+
+    $('progress-count').textContent = (state.idx + 1) + ' / ' + total;
+    $('progress-fill').style.width = pct + '%';
+    $('progress-pct').textContent = pct + '%';
+    $('progress-track').setAttribute('aria-valuenow', String(state.idx + 1));
+    $('progress-track').setAttribute('aria-valuemax', String(total));
+
+    $('part-tag').textContent = q.topic;
+    $('q-type').textContent = '4지선다';
+    $('q-no').textContent = 'Q' + q.id;
+    $('q-text').textContent = q.question;
+
+    buildOptions(q);
+
+    $('feedback').classList.add('hidden');
+    $('btn-next').classList.add('hidden');
+    $('btn-next').textContent = (state.idx === total - 1) ? '결과 보기 →' : '다음 문제 →';
+
+    var card = $('q-card');
+    card.classList.remove('anim');
+    void card.offsetWidth;
+    card.classList.add('anim');
+  }
+
+  function buildOptions(q) {
+    var box = $('options');
+    box.innerHTML = '';
+    box.className = 'options';
+    q.options.forEach(function (o, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt-btn';
+      b.setAttribute('aria-label', MARKS[i] + ' ' + o.label + '. ' + o.text);
+
+      var m = document.createElement('span');
+      m.className = 'opt-mark';
+      m.textContent = String(i + 1);
+      m.setAttribute('aria-hidden', 'true');
+
+      var body = document.createElement('span');
+      body.className = 'opt-body';
+
+      var lab = document.createElement('span');
+      lab.className = 'opt-label';
+      lab.textContent = MARKS[i] + ' ' + o.label;
+
+      var desc = document.createElement('span');
+      desc.className = 'opt-desc';
+      desc.textContent = o.text;
+
+      body.appendChild(lab);
+      body.appendChild(desc);
+      b.appendChild(m);
+      b.appendChild(body);
+      b.addEventListener('click', function () { choose(i); });
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------------- 답 선택 ---------------- */
+  function choose(index) {
+    var q = QUESTIONS[state.idx];
+    if (!q) return;
+    if (state.answers[state.idx] !== undefined && state.answers[state.idx] !== null) return;
+
+    state.answers[state.idx] = index;
+    var ok = index === q.answer;
+
+    var buttons = Array.prototype.slice.call($('options').children);
+    buttons.forEach(function (b, i) {
+      b.disabled = true;
+      if (i === q.answer) b.classList.add('correct');
+      else if (i === index) b.classList.add('wrong');
+      else b.classList.add('dim');
+    });
+    var fb = $('feedback');
+    fb.classList.remove('hidden', 'ok', 'ng');
+    fb.classList.add(ok ? 'ok' : 'ng');
+
+    $('fb-icon').textContent = ok ? '✓' : '!';
+    $('fb-title').textContent = ok ? '정답입니다' : '아쉽습니다';
+    $('fb-sub').textContent = ok
+      ? '정답 ' + mark(q.answer) + ' ' + optionShort(q, q.answer)
+      : '정답 ' + mark(q.answer) + ' ' + optionShort(q, q.answer) + ' · 내가 고른 답 ' + mark(index) + ' ' + optionShort(q, index);
+    $('fb-key').textContent = q.key;
+    $('fb-explain').textContent = q.explain;
+
+    if (navigator.vibrate) {
+      try { navigator.vibrate(ok ? 12 : [10, 40, 10]); } catch (e) { /* noop */ }
+    }
+
+    var btn = $('btn-next');
+    btn.classList.remove('hidden');
+
+    window.setTimeout(function () {
+      var rect = fb.getBoundingClientRect();
+      if (rect.bottom > window.innerHeight - 12 || rect.top < 0) {
+        try { fb.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        catch (e) { /* noop */ }
+      }
+    }, 140);
+  }
+
+  function nextQuestion() {
+    if (state.idx < QUESTIONS.length - 1) {
+      state.idx += 1;
+      renderQuestion();
+      scrollTop(true);
+    } else {
+      showResult();
+    }
+  }
+
+  /* ---------------- 결과 ---------------- */
+  function feedbackLine(score) {
+    if (score === 100) return '완벽합니다! 개인정보 보호 핵심을 정확히 이해하고 계십니다. 👏';
+    if (score >= 90) return '아주 잘하셨어요. 틀린 문항의 해설만 확인하면 충분합니다.';
+    if (score >= 70) return '양호합니다. 헷갈리기 쉬운 파기·동의 문항을 한 번 더 복습해 보세요.';
+    if (score >= 50) return '기본 개념은 잡혀 있지만, 헷갈린 부분이 있습니다. 해설을 꼭 읽어 보세요.';
+    return '핵심 개념부터 다시 정리해 보시길 권합니다. 문항별 해설을 꼭 읽어 보세요.';
+  }
+
+  function showResult() {
+    var total = QUESTIONS.length;
+    var correct = 0;
+    var wrongs = [];
+
+    QUESTIONS.forEach(function (q, i) {
+      var a = state.answers[i];
+      if (a === q.answer) correct += 1;
+      else wrongs.push(i);
+    });
+
+    var score = Math.round((correct / total) * 100);
+    var rate = Math.round((correct / total) * 100);
+    state.result = { total: total, correct: correct, score: score, rate: rate, wrongs: wrongs.slice() };
+
+    $('result-name').textContent = state.name
+      ? state.name + '님의 결과' + (state.org ? ' · ' + state.org : '')
+      : '퀴즈 결과' + (state.org ? ' · ' + state.org : '');
+    $('score-num').textContent = String(score);
+    $('score-ring').style.setProperty('--pct', String(score));
+    $('correct-count').textContent = String(correct);
+    $('rate-num').textContent = rate + '%';
+    $('result-line').textContent = feedbackLine(score);
+
+    renderScatter();
+    renderReview(wrongs);
+    show('screen-result');
+    scrollTop(false);
+    submitResult();
+  }
+
+  function renderScatter() {
+    var box = $('scatter');
+    box.innerHTML = '';
+    QUESTIONS.forEach(function (q, i) {
+      var s = document.createElement('span');
+      var ok = state.answers[i] === q.answer;
+      s.className = ok ? 's-ok' : 's-no';
+      s.textContent = 'Q' + q.id + (ok ? ' ✓' : ' ✕');
+      s.setAttribute('aria-label', 'Q' + q.id + (ok ? ' 정답' : ' 오답'));
+      box.appendChild(s);
+    });
+  }
+
+  /* ---------------- 구글 폼 결과 전송 ---------------- */
+  function wrongsLabel(wrongs) {
+    if (!wrongs || !wrongs.length) return '없음';
+    return wrongs.map(function (i) { return QUESTIONS[i] ? QUESTIONS[i].id : (i + 1); }).join(', ');
+  }
+
+  function answersLine() {
+    return QUESTIONS.map(function (q, i) {
+      return (i + 1) + ':' + mark(state.answers[i]);
+    }).join(', ');
+  }
+
+  function setSendStatus(kind, text) {
+    var box = $('send-status');
+    var retry = $('send-retry');
+    box.classList.remove('hidden', 'sending', 'done', 'fail');
+    box.classList.add(kind);
+    $('send-text').textContent = text;
+    retry.classList.toggle('hidden', kind !== 'fail');
+  }
+
+  function submitResult() {
+    var r = state.result;
+    if (!r) return;
+    if (!FORM.enabled || !FORM.action) {
+      $('send-status').classList.add('hidden');
+      return;
+    }
+    if (state.submitted) return;
+    state.submitted = true;
+
+    setSendStatus('sending', '결과 전송 중…');
+
+    var pairs = [
+      [FORM.fields.name, state.name],
+      [FORM.fields.org, state.org || '-'],
+      [FORM.fields.score, r.correct + ' / ' + r.total],
+      [FORM.fields.pct, r.rate + '%'],
+      [FORM.fields.wrongs, wrongsLabel(r.wrongs)],
+      [FORM.fields.answers, answersLine()]
+    ];
+
+    var body;
+    if (typeof URLSearchParams === 'function') {
+      var params = new URLSearchParams();
+      pairs.forEach(function (kv) { params.append(kv[0], kv[1]); });
+      body = params;
+    } else {
+      body = pairs.map(function (kv) {
+        return encodeURIComponent(kv[0]) + '=' + encodeURIComponent(kv[1]);
+      }).join('&');
+    }
+
+    var opts = { method: 'POST', mode: 'no-cors', body: body };
+    var timer = null;
+    var ctrl = null;
+    try {
+      if (typeof AbortController === 'function') {
+        ctrl = new AbortController();
+        opts.signal = ctrl.signal;
+        timer = window.setTimeout(function () { ctrl.abort(); }, 15000);
+      }
+    } catch (e) { ctrl = null; }
+
+    function settle(ok) {
+      if (timer) window.clearTimeout(timer);
+      if (ok) {
+        setSendStatus('done', '결과가 강사님께 전달되었습니다');
+      } else {
+        state.submitted = false;
+        setSendStatus('fail', '결과 전송이 지연되고 있습니다');
+      }
+    }
+
+    try {
+      if (typeof fetch !== 'function') {
+        settle(false);
+        return;
+      }
+      fetch(FORM.action, opts).then(function () { settle(true); }, function () { settle(false); });
+    } catch (e) {
+      settle(false);
+    }
+  }
+
+  function renderReview(wrongs) {
+    var card = $('review-card');
+    var list = $('review-list');
+    var toggle = $('review-toggle');
+    list.innerHTML = '';
+    toggle.setAttribute('aria-expanded', 'false');
+    list.classList.add('hidden');
+    $('review-count').textContent = String(wrongs.length);
+
+    if (!wrongs.length) {
+      card.classList.add('hidden');
+      return;
+    }
+    card.classList.remove('hidden');
+
+    wrongs.forEach(function (i) {
+      var q = QUESTIONS[i];
+      var mine = state.answers[i];
+      var item = document.createElement('div');
+      item.className = 'review-item';
+
+      var top = document.createElement('div');
+      top.className = 'ri-top';
+      var num = document.createElement('span');
+      num.className = 'ri-num';
+      num.textContent = 'Q' + q.id;
+      var topic = document.createElement('span');
+      topic.className = 'ri-topic';
+      topic.textContent = q.topic;
+      top.appendChild(num);
+      top.appendChild(topic);
+
+      var qt = document.createElement('p');
+      qt.className = 'ri-q';
+      qt.textContent = q.question;
+
+      var meta = document.createElement('p');
+      meta.className = 'ri-meta';
+      var mineLabel = document.createElement('b');
+      mineLabel.className = 'no';
+      mineLabel.textContent = optionText(q, mine);
+      var correctLabel = document.createElement('b');
+      correctLabel.className = 'ok';
+      correctLabel.textContent = optionText(q, q.answer);
+      meta.appendChild(document.createTextNode('내 답 '));
+      meta.appendChild(mineLabel);
+      meta.appendChild(document.createTextNode('   ·   정답 '));
+      meta.appendChild(correctLabel);
+
+      var key = document.createElement('div');
+      key.className = 'ri-key';
+      key.textContent = q.key;
+
+      var exp = document.createElement('p');
+      exp.className = 'ri-exp';
+      exp.textContent = q.explain;
+
+      item.appendChild(top);
+      item.appendChild(qt);
+      item.appendChild(meta);
+      item.appendChild(key);
+      item.appendChild(exp);
+      list.appendChild(item);
+    });
+  }
+
+  function toggleReview() {
+    var list = $('review-list');
+    var open = list.classList.toggle('hidden') === false;
+    $('review-toggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  /* ---------------- 결과 복사 ---------------- */
+  function summaryText() {
+    var r = state.result;
+    if (!r) return '';
+    var lines = [];
+    lines.push('[우리가 몰랐던 개인정보 보호 퀴즈] 결과');
+    if (state.name || state.org) {
+      var who = [];
+      if (state.name) who.push('이름: ' + state.name);
+      if (state.org) who.push('소속: ' + state.org);
+      lines.push(who.join(' / '));
+    }
+    lines.push('점수: ' + r.total + '문항 중 ' + r.correct + '문항 정답 (' + r.score + '점 · 정답률 ' + r.rate + '%)');
+    lines.push('· 틀린 문항: ' + wrongsLabel(r.wrongs));
+    lines.push('조이교육컨설팅');
+    return lines.join('\n');
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    window.clearTimeout(toast._timer);
+    toast._timer = window.setTimeout(function () { t.classList.remove('show'); }, 2400);
+  }
+
+  function copyResult() {
+    var text = summaryText();
+    if (!text) return;
+    function done() { toast('결과가 복사되었습니다'); }
+    function fail() { toast('복사에 실패했습니다. 화면을 길게 눌러 복사해 주세요.'); }
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        if (legacyCopy(text)) done(); else fail();
+      });
+    } else if (legacyCopy(text)) {
+      done();
+    } else {
+      fail();
+    }
+  }
+
+  function restart() {
+    state.idx = 0;
+    state.answers = [];
+    state.result = null;
+    state.submitted = false;
+    $('send-status').classList.add('hidden');
+    $('send-retry').classList.add('hidden');
+    show('screen-quiz');
+    renderQuestion();
+    scrollTop(false);
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  $('btn-start').addEventListener('click', startQuiz);
+  $('input-name').addEventListener('input', function () {
+    if ($('input-name').value.trim()) clearNameError();
+  });
+  $('input-name').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); $('input-org').focus(); }
+  });
+  $('input-org').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); startQuiz(); }
+  });
+  $('btn-next').addEventListener('click', nextQuestion);
+  $('review-toggle').addEventListener('click', toggleReview);
+  $('btn-copy').addEventListener('click', copyResult);
+  $('btn-restart').addEventListener('click', restart);
+  $('send-retry').addEventListener('click', submitResult);
+
+  // 데이터가 비어 있으면 조용히 실패하지 않도록 안내
+  if (!QUESTIONS.length) {
+    $('btn-start').disabled = true;
+    $('btn-start').textContent = '문항 데이터를 불러오지 못했습니다';
+  }
+})();
+</script>
+</body>
+</html>

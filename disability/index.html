@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b2650">
+<meta name="description" content="조이교육컨설팅 직장 내 장애인 인식개선 교육 퀴즈 15선 — 법정의무교육 · O/X·4지선다 혼합 · 문항별 법령 해설">
+<title>직장 내 장애인 인식개선 핵심 퀴즈 15선 | 조이교육컨설팅</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f2503c'/%3E%3Ctext x='32' y='45' font-family='sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='white'%3EJ%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --a1:#ff8069;
+    --a2:#f2503c;
+    --a-shadow:rgba(242,80,60,.28);
+    --badge-bg:#1b2650;
+    --focus-b:#ff8a78;
+    --focus-r:rgba(255,107,91,.13);
+    --chip-fg:#e04630;
+    --chip-bg:#fff0ed;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    background:#eef1f8;
+    background-image:radial-gradient(120% 60% at 50% 0%, #e2e8fa 0%, #f4f6fb 55%, #f7f8fc 100%);
+    background-attachment:fixed;
+    color:#1b2340;
+    min-height:100vh;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .app{max-width:520px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom))}
+  .screen{animation:screenIn .4s cubic-bezier(.22,.75,.3,1) both}
+  @keyframes screenIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .hidden{display:none !important}
+
+  /* ---------- 공통 ---------- */
+  .card{background:#fff;border-radius:20px;padding:20px;border:1px solid rgba(226,231,243,.9);box-shadow:0 10px 30px rgba(20,32,67,.07)}
+  .btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:58px;border:0;border-radius:15px;font-family:inherit;font-size:17.5px;font-weight:800;letter-spacing:-.2px;cursor:pointer;touch-action:manipulation;transition:transform .12s ease,box-shadow .2s ease,background .2s ease}
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;box-shadow:0 10px 22px var(--a-shadow)}
+  .btn-secondary{background:#fff;color:#26305a;border:1.5px solid #dfe5f2}
+  .foot{margin:22px 0 0;text-align:center;font-size:12.5px;font-weight:700;letter-spacing:.8px;color:#a2aac0}
+
+  /* ---------- 시작 화면 ---------- */
+  .brand{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;letter-spacing:.1px;color:#4b557d;margin-bottom:26px}
+  .brand-mark{width:25px;height:25px;border-radius:7px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;box-shadow:0 4px 10px var(--a-shadow)}
+  .hero{padding:6px 4px 0}
+  .hero-badge{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:1.4px;color:#fff;background:var(--badge-bg);padding:7px 14px;border-radius:99px;margin-bottom:15px}
+  .hero h1{font-size:clamp(27px,7.6vw,33px);line-height:1.28;letter-spacing:-.9px;font-weight:800;color:#131b3a;margin:0 0 11px}
+  .subtitle{margin:0 0 16px;font-size:16px;font-weight:700;color:#5b6484;letter-spacing:-.2px;word-break:keep-all}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px}
+  .chip{font-size:13.5px;font-weight:700;color:#3d4772;background:#fff;border:1px solid #e3e8f4;padding:7px 12px;border-radius:99px;box-shadow:0 1px 2px rgba(20,32,67,.04)}
+  .start-card{padding:22px 20px 18px}
+  .field-label{display:block;font-size:14.5px;font-weight:800;color:#3a4466;margin:0 0 7px}
+  .opt{font-weight:600;font-size:12.5px;color:#98a0b8}
+  .input{width:100%;height:54px;border:1.5px solid #e2e7f2;border-radius:13px;padding:0 15px;font-size:17px;font-family:inherit;color:#1b2340;background:#fbfcfe;margin-bottom:15px;outline:none;transition:border-color .18s,box-shadow .18s,background .18s;-webkit-appearance:none;appearance:none}
+  .input::placeholder{color:#b3bacd}
+  .input:focus{border-color:var(--focus-b);background:#fff;box-shadow:0 0 0 3px var(--focus-r)}
+  .input.invalid{border-color:#e8503a;background:#fff8f6;box-shadow:0 0 0 3px rgba(232,80,58,.12)}
+  .req{font-weight:800;font-size:12.5px;color:#e8735f}
+  .field-error{margin:-7px 0 14px;font-size:13.5px;font-weight:700;color:#d1402c}
+  .start-note{margin:12px 0 0;text-align:center;font-size:13px;color:#98a0b8;font-weight:600}
+  .start-note2{margin:14px 0 0;text-align:center;font-size:12.5px;color:#aab1c6;font-weight:600;line-height:1.5}
+
+  /* ---------- 퀴즈 화면 ---------- */
+  .quiz-head{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,rgba(244,246,251,.97) 60%,rgba(244,246,251,.86));padding:6px 2px 12px;margin-bottom:6px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .progress-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+  .part-tag{font-size:13.5px;font-weight:800;color:#fff;background:#28335f;padding:6px 13px;border-radius:99px;letter-spacing:-.1px;white-space:nowrap}
+  .part-tag.p2{background:#0d8a6a}
+  .progress-count{font-size:16.5px;font-weight:800;color:#333d61;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+  .progress-track{height:9px;border-radius:99px;background:#e0e6f3;overflow:hidden}
+  .progress-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2b3866,var(--a1));transition:width .4s cubic-bezier(.3,.9,.35,1)}
+  .progress-pct{margin-top:6px;text-align:right;font-size:12.5px;font-weight:700;color:#9aa2b8;font-variant-numeric:tabular-nums}
+
+  .q-card{padding:22px 20px 20px;margin-bottom:14px}
+  .q-card.anim{animation:cardIn .34s cubic-bezier(.22,.75,.3,1) both}
+  @keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .q-top{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+  .type-chip{font-size:12px;font-weight:800;letter-spacing:.7px;color:var(--chip-fg);background:var(--chip-bg);padding:5px 10px;border-radius:7px}
+  .q-part{font-size:13px;font-weight:700;color:#8b93ab}
+  .q-text{font-size:clamp(20px,5.5vw,22px);line-height:1.5;font-weight:700;letter-spacing:-.3px;color:#151d3d;margin:0 0 20px;word-break:keep-all}
+
+  .options{margin:0}
+  .options.ox{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .ox-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:122px;border:2px solid #e2e8f4;border-radius:18px;background:#fbfcff;color:#39436b;font-family:inherit;font-size:52px;font-weight:800;line-height:1;cursor:pointer;touch-action:manipulation;transition:transform .12s ease,border-color .16s ease,background .16s ease,color .16s ease}
+  .ox-btn small{font-size:13.5px;font-weight:700;color:#9aa2b9;letter-spacing:.4px}
+  .ox-btn:active{transform:scale(.97)}
+
+  .options.mc{display:grid;grid-template-columns:1fr;gap:11px}
+  .mc-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:66px;padding:15px 16px;border:2px solid #e2e8f4;border-radius:16px;background:#fbfcff;font-family:inherit;text-align:left;cursor:pointer;touch-action:manipulation;transition:transform .12s ease,border-color .16s ease,background .16s ease}
+  .mc-btn:active{transform:scale(.99)}
+  .mc-num{flex:0 0 32px;height:32px;border-radius:50%;background:#edf0f9;color:#5b6484;display:grid;place-items:center;font-size:15px;font-weight:800}
+  .mc-text{flex:1;font-size:17px;font-weight:700;line-height:1.45;letter-spacing:-.2px;color:#2a3457;word-break:keep-all}
+  .mc-btn.correct{border-color:#12b886;background:#eafaf3}
+  .mc-btn.correct .mc-num{background:#12b886;color:#fff}
+  .mc-btn.correct .mc-text{color:#0b7a5b}
+  .mc-btn.wrong{border-color:#e8503a;background:#fff0ee}
+  .mc-btn.wrong .mc-num{background:#e8503a;color:#fff}
+  .mc-btn.wrong .mc-text{color:#c03a27}
+  .mc-btn.dim{opacity:.45}
+  .ox-btn.correct{border-color:#12b886;background:#eafaf3;color:#0b8f68}
+  .ox-btn.correct small{color:#37a582}
+  .ox-btn.wrong{border-color:#e8503a;background:#fff0ee;color:#d1402c}
+  .ox-btn.wrong small{color:#d97a6a}
+  .ox-btn.dim{opacity:.45}
+  .ox-btn:disabled,.mc-btn:disabled{cursor:default}
+
+  .feedback{margin:0 0 14px;border-radius:18px;padding:17px 17px 15px;border:1px solid transparent;animation:fbIn .3s cubic-bezier(.22,.75,.3,1) both}
+  @keyframes fbIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .feedback.ok{background:#eefaf5;border-color:#cbf0e1}
+  .feedback.ng{background:#fff1ef;border-color:#ffd8d1}
+  .fb-head{display:flex;align-items:flex-start;gap:11px}
+  .fb-icon{flex:0 0 28px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:900;color:#fff;margin-top:1px}
+  .feedback.ok .fb-icon{background:#12b886}
+  .feedback.ng .fb-icon{background:#e8503a}
+  .fb-title{display:block;font-size:17.5px;font-weight:800;letter-spacing:-.3px;margin-bottom:3px}
+  .feedback.ok .fb-title{color:#0b7a5b}
+  .feedback.ng .fb-title{color:#c03a27}
+  .fb-sub{margin:0;font-size:14px;font-weight:600;color:#65708f}
+  .fb-law{display:inline-flex;align-items:center;gap:6px;margin:12px 0 10px;font-size:13.5px;font-weight:700;color:#4d587c;background:#fff;border:1px solid rgba(20,32,67,.07);padding:6px 11px;border-radius:8px;line-height:1.4}
+  .law-label{font-size:11px;font-weight:800;letter-spacing:.6px;color:#9aa2b8}
+  .fb-explain{margin:0;font-size:16px;line-height:1.62;color:#3d4767;word-break:keep-all}
+  .next{animation:screenIn .3s ease both}
+
+  /* ---------- 결과 화면 ---------- */
+  .result-hero{text-align:center;padding:26px 20px 22px}
+  .result-name{margin:0 0 16px;font-size:14px;font-weight:800;color:#7d869f;letter-spacing:.2px}
+  .score-ring{width:152px;height:152px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;position:relative;background:conic-gradient(from -90deg,var(--a1) calc(var(--pct,0) * 1%),#e9edf7 0);transition:background .3s}
+  .score-ring::before{content:"";position:absolute;inset:11px;border-radius:50%;background:#fff;box-shadow:inset 0 1px 6px rgba(20,32,67,.05)}
+  .score-inner{position:relative;display:flex;align-items:baseline;gap:3px}
+  .score-num{font-size:44px;font-weight:900;letter-spacing:-2.5px;color:#18213f;font-variant-numeric:tabular-nums;line-height:1}
+  .score-max{font-size:14px;font-weight:800;color:#8d96ae}
+  .score-count{margin:0 0 11px;font-size:15px;font-weight:700;color:#5c6684}
+  .score-count strong{color:var(--a2);font-size:17px;font-variant-numeric:tabular-nums}
+  .result-line{margin:0;font-size:15.5px;line-height:1.62;font-weight:700;color:#2a3559;word-break:keep-all}
+  .send-status{display:inline-flex;align-items:center;gap:7px;margin:16px 0 0;padding:8px 14px;border-radius:99px;font-size:13.5px;font-weight:800;letter-spacing:-.2px;background:#f1f4fb;color:#5c6684;border:1px solid transparent}
+  .send-status.done{background:#eafaf3;border-color:#cbf0e1;color:#0b7f5d}
+  .send-status.fail{background:#fff5ee;border-color:#ffe0cb;color:#b4531f}
+  .send-dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.55}
+  .send-status.sending .send-dot{animation:dotPulse 1s ease-in-out infinite}
+  @keyframes dotPulse{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+  .send-status.done .send-dot{opacity:1}
+  .send-retry{border:0;background:none;padding:0 0 0 3px;font-family:inherit;font-size:13.5px;font-weight:800;color:#b4531f;text-decoration:underline;cursor:pointer}
+  .section-title{font-size:15px;font-weight:800;color:#3a4466;margin:0 0 14px;letter-spacing:-.2px}
+  .part-row{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:700;color:#3c4668;margin-bottom:7px}
+  .part-row span:last-child{font-variant-numeric:tabular-nums;color:#5b6484}
+  .part-bar{height:10px;border-radius:99px;background:#eef1f9;overflow:hidden;margin-bottom:15px}
+  .part-bar:last-child{margin-bottom:0}
+  .part-fill{height:100%;border-radius:99px;width:0;background:linear-gradient(90deg,#5b6bb0,#8b9ad8);transition:width .6s cubic-bezier(.3,.9,.35,1) .1s}
+  .part-bar.p2 .part-fill{background:linear-gradient(90deg,#12b886,#66d7b1)}
+  .review-card{padding:6px 20px 4px;margin-top:14px}
+  .review-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:16px 0;border:0;background:none;font-family:inherit;font-size:16px;font-weight:800;color:#26305a;letter-spacing:-.2px;cursor:pointer;text-align:left}
+  .review-toggle .rt-right{display:flex;align-items:center;gap:7px;color:#8d96ae;font-size:13.5px;font-weight:700}
+  .chev{display:inline-block;transition:transform .22s ease;font-size:12px;color:#9aa2b8}
+  .review-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .review-list{padding-bottom:8px;animation:fbIn .25s ease both}
+  .review-item{padding:16px 0;border-top:1px solid #eef1f7}
+  .ri-top{display:flex;align-items:center;gap:7px;margin-bottom:8px}
+  .ri-num{font-size:12px;font-weight:800;color:#fff;background:#28335f;border-radius:6px;padding:4px 8px;letter-spacing:.3px}
+  .ri-part{font-size:12.5px;font-weight:700;color:#8d96ae}
+  .ri-q{margin:0 0 9px;font-size:16.5px;font-weight:700;line-height:1.5;color:#252e4d;word-break:keep-all}
+  .ri-meta{margin:0 0 9px;font-size:14.5px;font-weight:700;line-height:1.7;color:#7a839b}
+  .ri-meta b{font-weight:800}
+  .ri-meta b.no{color:#d1402c}
+  .ri-meta b.ok{color:#0b8f68}
+  .ri-law{display:inline-block;font-size:12.5px;font-weight:700;color:#5d688c;background:#f4f6fc;border-radius:6px;padding:4px 9px;margin-bottom:9px;line-height:1.4}
+  .ri-exp{margin:0;font-size:15.5px;line-height:1.62;color:#59637f;word-break:keep-all}
+  .result-actions{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+
+  /* ---------- 토스트 ---------- */
+  .toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:rgba(21,29,61,.94);color:#fff;font-size:14px;font-weight:700;padding:12px 18px;border-radius:99px;box-shadow:0 10px 24px rgba(20,32,67,.3);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;z-index:50;white-space:nowrap}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:430px){
+    .app{padding-left:12px;padding-right:12px}
+    .q-card{padding:20px 16px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= 시작 화면 ================= -->
+  <section id="screen-start" class="screen">
+    <div class="hero">
+      <div class="brand"><span class="brand-mark">J</span><span>조이교육컨설팅</span></div>
+      <span class="hero-badge">법정필수교육</span>
+      <h1>직장 내 장애인<br>인식개선 핵심 퀴즈 15선</h1>
+      <p class="subtitle">인식개선 교육 의무 · 고용제도 · 차별금지와 편의제공</p>
+      <div class="chips">
+        <span class="chip">O/X + 4지선다</span>
+        <span class="chip">총 15문항</span>
+        <span class="chip">문항별 즉시 해설</span>
+      </div>
+    </div>
+    <div class="card start-card">
+      <label class="field-label" for="input-name">이름 <span class="req">(필수)</span></label>
+      <input id="input-name" class="input" type="text" inputmode="text" autocomplete="name" placeholder="예) 홍길동" maxlength="20" aria-describedby="name-error">
+      <p id="name-error" class="field-error hidden" role="alert">이름을 입력해 주세요.</p>
+      <label class="field-label" for="input-org">소속/부서 <span class="opt">(선택)</span></label>
+      <input id="input-org" class="input" type="text" inputmode="text" autocomplete="organization" placeholder="예) ○○공사 ○○팀" maxlength="30">
+      <button id="btn-start" class="btn btn-primary" type="button">퀴즈 시작하기</button>
+      <p class="start-note">이름은 결과 전달을 위해 꼭 입력해 주세요. 소속은 입력하지 않아도 됩니다.</p>
+      <p class="start-note2">진행 중에는 이전 문항으로 돌아갈 수 없습니다.<br>정답을 고르면 바로 해설이 나옵니다.</p>
+    </div>
+    <p class="foot">조이교육컨설팅</p>
+  </section>
+
+  <!-- ================= 문항 화면 ================= -->
+  <section id="screen-quiz" class="screen hidden">
+    <header class="quiz-head">
+      <div class="progress-meta">
+        <span id="part-tag" class="part-tag">인식개선 교육·고용제도</span>
+        <span id="progress-count" class="progress-count">1 / 15</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="15" aria-valuenow="1" id="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <div class="progress-pct"><span id="progress-pct">7%</span> 완료</div>
+    </header>
+
+    <main class="quiz-body">
+      <div id="q-card" class="card q-card">
+        <div class="q-top">
+          <span id="q-type" class="type-chip">O / X</span>
+          <span id="q-part-label" class="q-part">인식개선 교육·고용제도</span>
+        </div>
+        <h2 id="q-text" class="q-text"></h2>
+        <div id="options" class="options ox"></div>
+      </div>
+
+      <div id="feedback" class="feedback hidden" aria-live="polite">
+        <div class="fb-head">
+          <span id="fb-icon" class="fb-icon">✓</span>
+          <div>
+            <strong id="fb-title" class="fb-title">정답입니다</strong>
+            <p id="fb-sub" class="fb-sub"></p>
+          </div>
+        </div>
+        <div class="fb-law"><span class="law-label">근거</span><span id="fb-law"></span></div>
+        <p id="fb-explain" class="fb-explain"></p>
+      </div>
+
+      <button id="btn-next" class="btn btn-primary next hidden" type="button">다음 문제 →</button>
+    </main>
+  </section>
+
+  <!-- ================= 결과 화면 ================= -->
+  <section id="screen-result" class="screen hidden">
+    <div class="card result-hero">
+      <p id="result-name" class="result-name">퀴즈 결과</p>
+      <div id="score-ring" class="score-ring" style="--pct:0">
+        <div class="score-inner">
+          <span id="score-num" class="score-num">0</span><span class="score-max">/100</span>
+        </div>
+      </div>
+      <p class="score-count"><strong id="correct-count">0</strong> / 15문항 정답</p>
+      <p id="result-line" class="result-line"></p>
+      <div id="send-status" class="send-status hidden" role="status" aria-live="polite">
+        <span class="send-dot"></span><span id="send-text">결과 전송 중…</span>
+        <button id="send-retry" class="send-retry hidden" type="button">다시 보내기</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3 class="section-title">영역별 점수</h3>
+      <div class="part-row"><span>인식개선 교육·고용제도</span><span id="part1-score">0 / 0</span></div>
+      <div class="part-bar p1"><div id="part1-fill" class="part-fill"></div></div>
+      <div class="part-row"><span>차별금지·편의제공</span><span id="part2-score">0 / 0</span></div>
+      <div class="part-bar p2"><div id="part2-fill" class="part-fill"></div></div>
+    </div>
+
+    <div id="review-card" class="card review-card hidden">
+      <button id="review-toggle" class="review-toggle" type="button" aria-expanded="false" aria-controls="review-list">
+        <span>틀린 문제만 다시 보기</span>
+        <span class="rt-right"><span id="review-count">0</span>문항 <span class="chev">▾</span></span>
+      </button>
+      <div id="review-list" class="review-list hidden"></div>
+    </div>
+
+    <div class="result-actions">
+      <button id="btn-copy" class="btn btn-secondary" type="button">결과 복사하기</button>
+      <button id="btn-restart" class="btn btn-primary" type="button">처음부터 다시 풀기</button>
+    </div>
+    <p class="foot">조이교육컨설팅</p>
+  </section>
+
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- ================= 문항 데이터 (JSON) ================= -->
+<script id="quiz-data" type="application/json">
+[
+  {
+    "id": 1,
+    "part": 1,
+    "type": "ox",
+    "question": "사업주와 근로자는 직장 내 장애인 인식개선 교육을 연 1회, 1시간 이상 받아야 한다.",
+    "options": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "law": "장애인고용법 제5조의2 · 시행령 제5조의2",
+    "explain": "사업주는 연 1회, 1시간 이상 실시해야 하고, 사업주와 근로자가 모두 교육을 받아야 합니다."
+  },
+  {
+    "id": 2,
+    "part": 1,
+    "type": "mc",
+    "question": "2026년 상시 50명 이상 민간기업의 장애인 의무고용률은?",
+    "options": [
+      "2.9%",
+      "3.1%",
+      "3.3%",
+      "3.8%"
+    ],
+    "answer": 1,
+    "law": "장애인고용법 제28조 · 2026년 기준(한국장애인고용공단)",
+    "explain": "2026년 민간기업은 3.1%, 국가·공공기관은 3.8%입니다. 민간기업은 2027년부터 3.3%로 오릅니다."
+  },
+  {
+    "id": 3,
+    "part": 1,
+    "type": "ox",
+    "question": "인식개선 교육 실시 관련 자료는 1년간 보관하면 된다.",
+    "options": [
+      "O",
+      "X"
+    ],
+    "answer": 1,
+    "law": "장애인고용법 제5조의2 제3항",
+    "explain": "교육 실시 관련 자료는 3년간 보관해야 합니다. 전자문서로 작성·보존할 수 있습니다."
+  },
+  {
+    "id": 4,
+    "part": 1,
+    "type": "mc",
+    "question": "중증장애인 1명을 고용하면 의무고용 인원으로 몇 명을 인정받는가?",
+    "options": [
+      "1명",
+      "2명",
+      "3명",
+      "0.5명"
+    ],
+    "answer": 1,
+    "law": "장애인고용법 제28조의3",
+    "explain": "고용인원을 산정할 때 중증장애인 고용은 그 인원의 2배로 봅니다. 소정근로시간이 기준 미만인 중증장애인은 제외됩니다."
+  },
+  {
+    "id": 5,
+    "part": 1,
+    "type": "ox",
+    "question": "장애인 고용 의무가 없는 소규모 사업주도 인식개선 교육은 실시해야 한다.",
+    "options": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "law": "장애인고용법 제5조의2 제1항 · 시행령 제5조의2 제6항",
+    "explain": "교육 의무는 사업장 규모와 관계없이 모든 사업주에게 있습니다. 다만 고용 의무가 없는 사업주는 교육자료 배포·게시나 전자우편으로 실시할 수 있습니다."
+  },
+  {
+    "id": 6,
+    "part": 1,
+    "type": "mc",
+    "question": "직장 내 장애인 인식개선 교육을 위탁할 수 있는 곳은?",
+    "options": [
+      "고용노동부장관이 지정한 교육기관",
+      "모든 장애인복지관",
+      "노무사 사무소",
+      "어디에도 위탁할 수 없다"
+    ],
+    "answer": 0,
+    "law": "장애인고용법 제5조의3 제1항",
+    "explain": "사업주는 고용노동부장관이 지정하는 장애인 인식개선 교육기관에 교육을 위탁할 수 있습니다."
+  },
+  {
+    "id": 7,
+    "part": 1,
+    "type": "ox",
+    "question": "인식개선 교육을 실시하지 않으면 300만원 이하의 과태료가 부과될 수 있다.",
+    "options": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "law": "장애인고용법 제86조 제2항 제1호",
+    "explain": "교육 미실시는 300만원 이하의 과태료 대상입니다. 위반 횟수에 따라 100만원, 200만원, 300만원까지 가중됩니다."
+  },
+  {
+    "id": 8,
+    "part": 1,
+    "type": "mc",
+    "question": "인식개선 교육에 반드시 포함해야 하는 내용이 아닌 것은?",
+    "options": [
+      "장애에 대한 이해와 차이의 존중",
+      "장애인 차별금지·정당한 편의 제공",
+      "장애인고용 관련 법과 제도",
+      "장애인 근로자의 성과급 산정 기준"
+    ],
+    "answer": 3,
+    "law": "장애인고용법 시행령 제5조의2 제2항",
+    "explain": "교육에는 장애 이해, 인권·차별금지·정당한 편의, 관련 법과 제도, 그 밖에 인식개선에 필요한 사항이 포함되어야 합니다."
+  },
+  {
+    "id": 9,
+    "part": 2,
+    "type": "mc",
+    "question": "'정당한 편의' 제공으로 보기 어려운 것은?",
+    "options": [
+      "휠체어 경사로 설치",
+      "화면낭독 프로그램 제공",
+      "근무시간 변경·조정",
+      "장애를 이유로 주요 업무에서 배제"
+    ],
+    "answer": 3,
+    "law": "장애인차별금지법 제11조 제1항 · 제4조 제2항",
+    "explain": "정당한 편의는 시설·장비 개조, 보조기구·보조인 배치, 근무시간 조정 등입니다. 업무에서 배제하는 것은 차별입니다."
+  },
+  {
+    "id": 10,
+    "part": 2,
+    "type": "ox",
+    "question": "채용 전에 장애 여부를 확인하는 의학적 검사는 자유롭게 할 수 있다.",
+    "options": [
+      "O",
+      "X"
+    ],
+    "answer": 1,
+    "law": "장애인차별금지법 제12조 제1항",
+    "explain": "사용자는 채용 이전에 장애 여부를 조사하기 위한 의학적 검사를 원칙적으로 할 수 없습니다. 채용 이후 직무상 필요할 때만 가능합니다."
+  },
+  {
+    "id": 11,
+    "part": 2,
+    "type": "mc",
+    "question": "인식개선 교육 대상에서 제외될 수 있는 근로자는?",
+    "options": [
+      "월 소정근로시간 60시간 미만인 근로자",
+      "기간제 근로자",
+      "입사 1년 미만 신입사원",
+      "계약직 전환자"
+    ],
+    "answer": 0,
+    "law": "고용노동부 고시 「직장 내 장애인 인식개선 교육 규정」 제3조",
+    "explain": "월 소정근로시간 60시간 미만(중증장애인 제외), 월 16일 미만 고용, 휴직자, 비상근 임원은 대상에서 제외합니다. 기간제·단시간 근로자도 원칙적으로 대상입니다."
+  },
+  {
+    "id": 12,
+    "part": 2,
+    "type": "ox",
+    "question": "보조견의 정당한 사용을 제한하거나 배제하는 것은 차별행위이다.",
+    "options": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "law": "장애인차별금지법 제4조 제1항 제6호 · 제18조 제2항",
+    "explain": "보조견·장애인보조기구의 정당한 사용을 방해하거나 제한하는 것은 차별입니다. 사업장에서도 보조견 출입을 제한할 수 없습니다."
+  },
+  {
+    "id": 13,
+    "part": 2,
+    "type": "mc",
+    "question": "장애인복지법상 장애 유형이 아닌 것은?",
+    "options": [
+      "뇌전증장애",
+      "장루·요루장애",
+      "알레르기장애",
+      "안면장애"
+    ],
+    "answer": 2,
+    "law": "장애인복지법 제2조 · 시행령 제2조(별표 1)",
+    "explain": "법정 장애 유형은 지체·뇌병변·시각·청각·언어·지적·자폐성·정신·신장·심장·호흡기·간·안면·장루·요루·뇌전증 등 15가지입니다."
+  },
+  {
+    "id": 14,
+    "part": 2,
+    "type": "ox",
+    "question": "직장 내 장애인 인식개선 교육은 집합교육으로만 실시할 수 있다.",
+    "options": [
+      "O",
+      "X"
+    ],
+    "answer": 1,
+    "law": "장애인고용법 시행령 제5조의2 제4항",
+    "explain": "집합교육뿐 아니라 인터넷 등 정보통신망을 이용한 원격교육, 체험교육으로도 실시할 수 있습니다."
+  },
+  {
+    "id": 15,
+    "part": 2,
+    "type": "mc",
+    "question": "장애인 고용장려금에 대한 설명으로 옳은 것은?",
+    "options": [
+      "의무고용률을 초과해 고용한 인원에 대해 신청할 수 있다",
+      "장애인을 고용하면 무조건 지급된다",
+      "국가·지방자치단체만 받을 수 있다",
+      "신청하지 않아도 자동으로 지급된다"
+    ],
+    "answer": 0,
+    "law": "장애인고용법 제30조",
+    "explain": "고용장려금은 상시 고용한 장애인 수에서 의무고용 인원을 뺀 초과 인원에 지급 단가를 곱해 산정하며, 사업주가 신청해야 지급됩니다."
+  }
+]
+</script>
+
+<!-- ================= 앱 로직 ================= -->
+<script>
+(function () {
+  'use strict';
+
+  var PART_NAMES = { 1: '인식개선 교육·고용제도', 2: '차별금지·편의제공' };
+  var TOTAL = 15;
+  var CIRCLE = ['①', '②', '③', '④'];
+
+  /* ---------------- 구글 폼 결과 전송 설정 ---------------- */
+  var FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLScaMqotBTVo11SI8KQPsxdz_czveZSndPCFchrFkVZocNfs6w/formResponse';
+  var FORM_FIELDS = {
+    "name": "entry.1690714297",
+    "org": "entry.1785045064",
+    "score": "entry.173416768",
+    "pct": "entry.1521217635",
+    "wrongs": "entry.658403753",
+    "answers": "entry.378032582"
+};
+
+  var QUESTIONS = [];
+  try {
+    QUESTIONS = JSON.parse(document.getElementById('quiz-data').textContent);
+  } catch (e) {
+    QUESTIONS = [];
+  }
+
+  var state = { idx: 0, answers: [], name: '', org: '', result: null, submitted: false };
+
+  function $(id) { return document.getElementById(id); }
+
+  function show(id) {
+    ['screen-start', 'screen-quiz', 'screen-result'].forEach(function (sid) {
+      $(sid).classList.toggle('hidden', sid !== id);
+    });
+  }
+
+  function scrollTop(smooth) {
+    try { window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' }); }
+    catch (e) { window.scrollTo(0, 0); }
+  }
+
+  /* ox → 'O'/'X', mc → '②' */
+  function labelOf(q, index) {
+    if (index === null || index === undefined) return '-';
+    if (q.type === 'mc') return CIRCLE[index] || '-';
+    return q.options[index];
+  }
+
+  /* 4지선다 선택지 전문 */
+  function fullLabelOf(q, index) {
+    if (index === null || index === undefined) return '-';
+    if (q.type === 'mc') return (CIRCLE[index] || '') + ' ' + (q.options[index] || '');
+    return q.options[index];
+  }
+
+  /* ---------------- 시작 ---------------- */
+  function startQuiz() {
+    var n = $('input-name').value || '';
+    var o = $('input-org').value || '';
+    state.name = n.trim();
+    state.org = o.trim();
+
+    if (!state.name) {
+      var nameInput = $('input-name');
+      $('name-error').classList.remove('hidden');
+      nameInput.classList.add('invalid');
+      nameInput.setAttribute('aria-invalid', 'true');
+      try { nameInput.focus(); } catch (e) { /* noop */ }
+      return;
+    }
+    clearNameError();
+
+    state.idx = 0;
+    state.answers = [];
+    state.result = null;
+    state.submitted = false;
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    show('screen-quiz');
+    renderQuestion();
+    scrollTop(false);
+  }
+
+  function clearNameError() {
+    $('name-error').classList.add('hidden');
+    $('input-name').classList.remove('invalid');
+    $('input-name').removeAttribute('aria-invalid');
+  }
+
+  /* ---------------- 문항 렌더 ---------------- */
+  function renderQuestion() {
+    var q = QUESTIONS[state.idx];
+    if (!q) return;
+    var total = QUESTIONS.length;
+    var pct = Math.round(((state.idx + 1) / total) * 100);
+
+    $('progress-count').textContent = (state.idx + 1) + ' / ' + total;
+    $('progress-fill').style.width = pct + '%';
+    $('progress-pct').textContent = pct + '%';
+    $('progress-track').setAttribute('aria-valuenow', String(state.idx + 1));
+    $('progress-track').setAttribute('aria-valuemax', String(total));
+
+    var tag = $('part-tag');
+    tag.textContent = PART_NAMES[q.part];
+    tag.className = 'part-tag' + (q.part === 2 ? ' p2' : '');
+    $('q-part-label').textContent = PART_NAMES[q.part];
+    $('q-type').textContent = (q.type === 'mc') ? '4지선다' : 'O / X';
+
+    $('q-text').textContent = q.question;
+
+    buildOptions(q);
+
+    $('feedback').classList.add('hidden');
+    $('btn-next').classList.add('hidden');
+    $('btn-next').textContent = (state.idx === total - 1) ? '결과 보기 →' : '다음 문제 →';
+
+    var card = $('q-card');
+    card.classList.remove('anim');
+    void card.offsetWidth;
+    card.classList.add('anim');
+  }
+
+  function buildOptions(q) {
+    var box = $('options');
+    box.innerHTML = '';
+    if (q.type === 'mc') {
+      box.className = 'options mc';
+      q.options.forEach(function (label, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'mc-btn';
+        b.setAttribute('aria-label', CIRCLE[i] + ' ' + label);
+        var num = document.createElement('span');
+        num.className = 'mc-num';
+        num.textContent = CIRCLE[i] || String(i + 1);
+        var txt = document.createElement('span');
+        txt.className = 'mc-text';
+        txt.textContent = label;
+        b.appendChild(num);
+        b.appendChild(txt);
+        b.addEventListener('click', function () { choose(i); });
+        box.appendChild(b);
+      });
+      return;
+    }
+    box.className = 'options ox';
+    q.options.forEach(function (label, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ox-btn';
+      b.setAttribute('aria-label', label + (i === 0 ? ' 그렇다' : ' 아니다'));
+      var big = document.createElement('span');
+      big.textContent = label;
+      var small = document.createElement('small');
+      small.textContent = i === 0 ? '그렇다' : '아니다';
+      b.appendChild(big);
+      b.appendChild(small);
+      b.addEventListener('click', function () { choose(i); });
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------------- 답 선택 ---------------- */
+  function choose(index) {
+    var q = QUESTIONS[state.idx];
+    if (!q) return;
+    if (state.answers[state.idx] !== undefined && state.answers[state.idx] !== null) return;
+
+    state.answers[state.idx] = index;
+    var ok = index === q.answer;
+
+    var buttons = Array.prototype.slice.call($('options').children);
+    buttons.forEach(function (b, i) {
+      b.disabled = true;
+      if (i === q.answer) b.classList.add('correct');
+      else if (i === index) b.classList.add('wrong');
+      else b.classList.add('dim');
+    });
+
+    var fb = $('feedback');
+    fb.classList.remove('hidden', 'ok', 'ng');
+    fb.classList.add(ok ? 'ok' : 'ng');
+
+    $('fb-icon').textContent = ok ? '✓' : '!';
+    $('fb-title').textContent = ok ? '정답입니다' : '아쉽습니다';
+    $('fb-sub').textContent = ok
+      ? '정답 ' + fullLabelOf(q, q.answer)
+      : '정답 ' + fullLabelOf(q, q.answer) + ' · 내가 고른 답 ' + labelOf(q, index);
+    $('fb-law').textContent = q.law;
+    $('fb-explain').textContent = q.explain;
+
+    var btn = $('btn-next');
+    btn.classList.remove('hidden');
+
+    window.setTimeout(function () {
+      var rect = fb.getBoundingClientRect();
+      if (rect.bottom > window.innerHeight - 12 || rect.top < 0) {
+        try { fb.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        catch (e) { /* noop */ }
+      }
+    }, 140);
+  }
+
+  function nextQuestion() {
+    if (state.idx < QUESTIONS.length - 1) {
+      state.idx += 1;
+      renderQuestion();
+      scrollTop(true);
+    } else {
+      showResult();
+    }
+  }
+
+  /* ---------------- 결과 ---------------- */
+  function feedbackLine(score) {
+    if (score === 100) return '완벽합니다! 교육 내용을 정확히 이해하고 계십니다. 👏';
+    if (score >= 87) return '아주 잘하셨어요. 틀린 문항의 해설만 확인하면 충분합니다.';
+    if (score >= 73) return '양호합니다. 헷갈리기 쉬운 문항을 한 번 더 복습해 보세요.';
+    if (score >= 53) return '기본 개념은 잡혀 있지만, 헷갈린 부분이 있습니다.';
+    return '핵심 개념부터 다시 정리해 보시길 권합니다. 문항별 해설을 꼭 읽어 보세요.';
+  }
+
+  function showResult() {
+    var total = QUESTIONS.length;
+    var correct = 0;
+    var p1 = 0, p1t = 0, p2 = 0, p2t = 0;
+    var wrongs = [];
+
+    QUESTIONS.forEach(function (q, i) {
+      var a = state.answers[i];
+      if (q.part === 1) p1t += 1; else p2t += 1;
+      if (a === q.answer) {
+        correct += 1;
+        if (q.part === 1) p1 += 1; else p2 += 1;
+      } else {
+        wrongs.push(i);
+      }
+    });
+
+    var score = Math.round((correct / total) * 100);
+    state.result = { total: total, correct: correct, score: score, p1: p1, p1t: p1t, p2: p2, p2t: p2t, wrongs: wrongs.slice() };
+
+    $('result-name').textContent = state.name
+      ? state.name + '님의 결과' + (state.org ? ' · ' + state.org : '')
+      : '퀴즈 결과' + (state.org ? ' · ' + state.org : '');
+    $('score-num').textContent = String(score);
+    $('score-ring').style.setProperty('--pct', String(score));
+    $('correct-count').textContent = String(correct);
+    $('result-line').textContent = feedbackLine(score);
+
+    $('part1-score').textContent = p1 + ' / ' + p1t;
+    $('part2-score').textContent = p2 + ' / ' + p2t;
+    $('part1-fill').style.width = (p1t ? Math.round((p1 / p1t) * 100) : 0) + '%';
+    $('part2-fill').style.width = (p2t ? Math.round((p2 / p2t) * 100) : 0) + '%';
+
+    renderReview(wrongs);
+    show('screen-result');
+    scrollTop(false);
+    submitResult();
+  }
+
+  /* ---------------- 구글 폼 결과 전송 ---------------- */
+  function wrongsLabel(wrongs) {
+    if (!wrongs || !wrongs.length) return '없음';
+    return wrongs.map(function (i) { return QUESTIONS[i] ? QUESTIONS[i].id : (i + 1); }).join(', ');
+  }
+
+  function answersLine() {
+    return QUESTIONS.map(function (q, i) {
+      return (i + 1) + ':' + labelOf(q, state.answers[i]);
+    }).join(', ');
+  }
+
+  function setSendStatus(kind, text) {
+    var box = $('send-status');
+    var retry = $('send-retry');
+    box.classList.remove('hidden', 'sending', 'done', 'fail');
+    box.classList.add(kind);
+    $('send-text').textContent = text;
+    retry.classList.toggle('hidden', kind !== 'fail');
+  }
+
+  function submitResult() {
+    var r = state.result;
+    if (!r || state.submitted) return;
+    state.submitted = true;
+
+    setSendStatus('sending', '결과 전송 중…');
+
+    var pairs = [
+      [FORM_FIELDS.name, state.name],
+      [FORM_FIELDS.org, state.org || '-'],
+      [FORM_FIELDS.score, r.correct + ' / ' + r.total],
+      [FORM_FIELDS.pct, r.score + '%'],
+      [FORM_FIELDS.wrongs, wrongsLabel(r.wrongs)],
+      [FORM_FIELDS.answers, answersLine()]
+    ];
+
+    var body;
+    if (typeof URLSearchParams === 'function') {
+      var params = new URLSearchParams();
+      pairs.forEach(function (kv) { params.append(kv[0], kv[1]); });
+      body = params;
+    } else {
+      body = pairs.map(function (kv) {
+        return encodeURIComponent(kv[0]) + '=' + encodeURIComponent(kv[1]);
+      }).join('&');
+    }
+
+    var opts = { method: 'POST', mode: 'no-cors', body: body };
+    var timer = null;
+    var ctrl = null;
+    try {
+      if (typeof AbortController === 'function') {
+        ctrl = new AbortController();
+        opts.signal = ctrl.signal;
+        timer = window.setTimeout(function () { ctrl.abort(); }, 15000);
+      }
+    } catch (e) { ctrl = null; }
+
+    function settle(ok) {
+      if (timer) window.clearTimeout(timer);
+      if (ok) {
+        setSendStatus('done', '결과가 강사님께 전달되었습니다');
+      } else {
+        state.submitted = false;
+        setSendStatus('fail', '결과 전송이 지연되고 있습니다');
+      }
+    }
+
+    try {
+      if (typeof fetch !== 'function') {
+        settle(false);
+        return;
+      }
+      fetch(FORM_ACTION, opts).then(function () { settle(true); }, function () { settle(false); });
+    } catch (e) {
+      settle(false);
+    }
+  }
+
+  function renderReview(wrongs) {
+    var card = $('review-card');
+    var list = $('review-list');
+    var toggle = $('review-toggle');
+    list.innerHTML = '';
+    toggle.setAttribute('aria-expanded', 'false');
+    list.classList.add('hidden');
+    $('review-count').textContent = String(wrongs.length);
+
+    if (!wrongs.length) {
+      card.classList.add('hidden');
+      return;
+    }
+    card.classList.remove('hidden');
+
+    wrongs.forEach(function (i) {
+      var q = QUESTIONS[i];
+      var mine = state.answers[i];
+      var item = document.createElement('div');
+      item.className = 'review-item';
+
+      var top = document.createElement('div');
+      top.className = 'ri-top';
+      var num = document.createElement('span');
+      num.className = 'ri-num';
+      num.textContent = 'Q' + q.id;
+      var part = document.createElement('span');
+      part.className = 'ri-part';
+      part.textContent = PART_NAMES[q.part] + ' · ' + (q.type === 'mc' ? '4지선다' : 'O/X');
+      top.appendChild(num);
+      top.appendChild(part);
+
+      var qt = document.createElement('p');
+      qt.className = 'ri-q';
+      qt.textContent = q.question;
+
+      var meta = document.createElement('p');
+      meta.className = 'ri-meta';
+      var mineLabel = document.createElement('b');
+      mineLabel.className = 'no';
+      mineLabel.textContent = labelOf(q, mine);
+      var correctLabel = document.createElement('b');
+      correctLabel.className = 'ok';
+      correctLabel.textContent = fullLabelOf(q, q.answer);
+      meta.appendChild(document.createTextNode('내 답 '));
+      meta.appendChild(mineLabel);
+      meta.appendChild(document.createTextNode('   ·   정답 '));
+      meta.appendChild(correctLabel);
+
+      var law = document.createElement('div');
+      law.className = 'ri-law';
+      law.textContent = q.law;
+
+      var exp = document.createElement('p');
+      exp.className = 'ri-exp';
+      exp.textContent = q.explain;
+
+      item.appendChild(top);
+      item.appendChild(qt);
+      item.appendChild(meta);
+      item.appendChild(law);
+      item.appendChild(exp);
+      list.appendChild(item);
+    });
+  }
+
+  function toggleReview() {
+    var list = $('review-list');
+    var open = list.classList.toggle('hidden') === false;
+    $('review-toggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  /* ---------------- 결과 복사 ---------------- */
+  function summaryText() {
+    var r = state.result;
+    if (!r) return '';
+    var lines = [];
+    lines.push('[직장 내 장애인 인식개선 핵심 퀴즈 15선] 결과');
+    if (state.name || state.org) {
+      var who = [];
+      if (state.name) who.push('이름: ' + state.name);
+      if (state.org) who.push('소속: ' + state.org);
+      lines.push(who.join(' / '));
+    }
+    lines.push('점수: ' + r.total + '문항 중 ' + r.correct + '문항 정답 (' + r.score + '점)');
+    lines.push('· ' + PART_NAMES[1] + ': ' + r.p1 + '/' + r.p1t);
+    lines.push('· ' + PART_NAMES[2] + ': ' + r.p2 + '/' + r.p2t);
+    lines.push('조이교육컨설팅');
+    return lines.join('\n');
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    window.clearTimeout(toast._timer);
+    toast._timer = window.setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  function copyResult() {
+    var text = summaryText();
+    if (!text) return;
+    function done() { toast('결과가 복사되었습니다'); }
+    function fail() { toast('복사에 실패했습니다. 화면을 길게 눌러 복사해 주세요.'); }
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        if (legacyCopy(text)) done(); else fail();
+      });
+    } else if (legacyCopy(text)) {
+      done();
+    } else {
+      fail();
+    }
+  }
+
+  function restart() {
+    state.idx = 0;
+    state.answers = [];
+    state.result = null;
+    state.submitted = false;
+    $('send-status').classList.add('hidden');
+    $('send-retry').classList.add('hidden');
+    show('screen-quiz');
+    renderQuestion();
+    scrollTop(false);
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  $('btn-start').addEventListener('click', startQuiz);
+  $('input-name').addEventListener('input', function () {
+    if ($('input-name').value.trim()) clearNameError();
+  });
+  $('input-name').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); $('input-org').focus(); }
+  });
+  $('input-org').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); startQuiz(); }
+  });
+  $('btn-next').addEventListener('click', nextQuestion);
+  $('review-toggle').addEventListener('click', toggleReview);
+  $('btn-copy').addEventListener('click', copyResult);
+  $('btn-restart').addEventListener('click', restart);
+  $('send-retry').addEventListener('click', submitResult);
+
+  if (!QUESTIONS.length) {
+    $('btn-start').disabled = true;
+    $('btn-start').textContent = '문항 데이터를 불러오지 못했습니다';
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#241d4f">
+<meta name="description" content="회의·협업·보고·갈등·휴식 등 직장 생활 36장면으로 보는 나의 업무·성향 유형 진단 (36문항 · 5점 척도 · 16가지 유형) | 조이교육컨설팅">
+<title>직장인 업무·성향 유형 진단 36문항 | 조이교육컨설팅</title>
+<meta property="og:title" content="직장인 업무·성향 유형 진단 36문항">
+<meta property="og:description" content="회의·협업·보고·갈등·휴식, 직장 생활 36장면으로 보는 나의 업무 유형">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235a4bd8'/%3E%3Ctext x='32' y='45' font-family='sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='white'%3EJ%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --a1:#7c6cf5;
+    --a2:#5a4bd8;
+    --a-shadow:rgba(90,75,216,.28);
+    --ink:#191634;
+    --ink2:#4c4a6b;
+    --muted:#8f8dab;
+    --line:#e7e6f5;
+    --bg:#f2f1fb;
+    --badge:#241d4f;
+    --ei:#6c63ff;
+    --sn:#0f9d84;
+    --tf:#e2683c;
+    --jp:#2f7fd4;
+    --ok-bg:#eafaf2; --ok-fg:#0b7a55;
+    --warn-bg:#fff5ea; --warn-fg:#9a5b13;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    background:var(--bg);
+    background-image:radial-gradient(120% 55% at 50% 0%, #e6e2ff 0%, #f3f2fc 55%, #f8f8fd 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+    min-height:100vh;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    word-break:keep-all;
+  }
+  .app{max-width:520px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+  .screen{animation:screenIn .38s cubic-bezier(.22,.75,.3,1) both}
+  @keyframes screenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .hidden{display:none !important}
+
+  .brand{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;letter-spacing:.1px;color:#4b4870;margin-bottom:22px}
+  .brand-mark{width:25px;height:25px;border-radius:7px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;box-shadow:0 4px 10px var(--a-shadow)}
+
+  .card{background:#fff;border-radius:20px;padding:20px;border:1px solid rgba(231,230,245,.95);box-shadow:0 10px 28px rgba(38,30,90,.07)}
+  .btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:56px;border:0;border-radius:15px;font-family:inherit;font-size:17px;font-weight:800;letter-spacing:-.2px;cursor:pointer;touch-action:manipulation;transition:transform .12s ease,box-shadow .2s ease,background .2s ease}
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;box-shadow:0 10px 22px var(--a-shadow)}
+  .btn-secondary{background:#fff;color:#3a3560;border:1.5px solid var(--line)}
+  .btn-ghost{width:auto;min-height:46px;padding:0 18px;background:#fff;color:#5c5880;border:1.5px solid var(--line);font-size:15px;font-weight:800;border-radius:13px;box-shadow:0 2px 8px rgba(38,30,90,.05)}
+  .foot{margin:24px 0 0;text-align:center;font-size:12px;font-weight:700;letter-spacing:1.1px;color:#aaa8c2}
+
+  /* ---------- 시작 ---------- */
+  .hero{padding:2px 4px 0}
+  .hero-badge{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:1.1px;color:#fff;background:var(--badge);padding:7px 14px;border-radius:99px;margin-bottom:14px}
+  .hero h1{font-size:clamp(27px,7.4vw,33px);line-height:1.3;letter-spacing:-.9px;font-weight:800;color:#151233;margin:0 0 10px}
+  .subtitle{margin:0 0 15px;font-size:15.5px;font-weight:700;color:#5b5880;letter-spacing:-.2px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+  .chip{font-size:13px;font-weight:700;color:#4a4570;background:#fff;border:1px solid var(--line);padding:7px 12px;border-radius:99px;box-shadow:0 1px 2px rgba(38,30,90,.04)}
+  .start-card{padding:20px 20px 18px}
+  .field-label{display:block;font-size:14.5px;font-weight:800;color:#3a3560;margin:0 0 7px}
+  .opt{font-weight:600;font-size:12.5px;color:#9c9ab6}
+  .req{font-weight:800;font-size:12.5px;color:#e2705b}
+  .input{width:100%;height:54px;border:1.5px solid var(--line);border-radius:13px;padding:0 15px;font-size:16.5px;font-family:inherit;color:var(--ink);background:#fbfbfe;margin-bottom:15px;outline:none;transition:border-color .18s,box-shadow .18s,background .18s;-webkit-appearance:none;appearance:none}
+  .input::placeholder{color:#b7b5cb}
+  .input:focus{border-color:#8b7ff5;background:#fff;box-shadow:0 0 0 3px rgba(124,108,245,.14)}
+  .input.invalid{border-color:#e8503a;background:#fff8f6;box-shadow:0 0 0 3px rgba(232,80,58,.12)}
+  .field-error{margin:-8px 0 14px;font-size:13.5px;font-weight:700;color:#d1402c}
+  .start-note{margin:12px 0 0;text-align:center;font-size:12.8px;color:#9c9ab6;font-weight:600;line-height:1.5}
+  .start-note2{margin:14px 0 0;text-align:center;font-size:12.2px;color:#aba9c3;font-weight:600;line-height:1.6}
+
+  /* ---------- 문항 ---------- */
+  .quiz-head{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,rgba(243,242,252,.98) 62%,rgba(243,242,252,.86));padding:6px 2px 11px;margin-bottom:8px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .progress-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+  .axis-tag{font-size:13px;font-weight:800;color:#fff;background:#3b3568;padding:6px 13px;border-radius:99px;letter-spacing:-.1px;white-space:nowrap}
+  .axis-tag.ei{background:var(--ei)} .axis-tag.sn{background:var(--sn)}
+  .axis-tag.tf{background:var(--tf)} .axis-tag.jp{background:var(--jp)}
+  .progress-count{font-size:16px;font-weight:800;color:#3b3568;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+  .progress-count b{font-size:18px;color:#241d4f}
+  .progress-track{height:9px;border-radius:99px;background:#e3e0f6;overflow:hidden}
+  .progress-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#8b7ff5,#5a4bd8);transition:width .38s cubic-bezier(.3,.9,.35,1)}
+
+  .q-card{padding:22px 20px 18px;margin-bottom:12px}
+  .q-card.anim{animation:cardIn .3s cubic-bezier(.22,.75,.3,1) both}
+  @keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .q-num{margin:0 0 8px;font-size:12.5px;font-weight:800;letter-spacing:1.2px;color:#a9a6c4;font-variant-numeric:tabular-nums}
+  .q-text{margin:0 0 18px;font-size:19px;line-height:1.5;letter-spacing:-.45px;font-weight:800;color:#1b1838;min-height:57px}
+
+  .options{display:flex;flex-direction:column;gap:8px}
+  .opt-btn{display:flex;align-items:center;gap:11px;width:100%;min-height:54px;padding:10px 14px 10px 11px;text-align:left;background:#fbfbfe;border:1.5px solid var(--line);border-radius:13px;font-family:inherit;font-size:15.5px;font-weight:700;color:#3c3960;cursor:pointer;touch-action:manipulation;transition:border-color .16s,background .16s,box-shadow .16s,transform .1s}
+  .opt-btn:active{transform:scale(.99)}
+  .opt-btn .num{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#eeecfa;color:#6e68a0;display:grid;place-items:center;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+  .opt-btn .txt{flex:1 1 auto;letter-spacing:-.2px}
+  .opt-btn.sel{border-color:#7c6cf5;background:#f4f2ff;box-shadow:0 0 0 3px rgba(124,108,245,.12);color:#312b6e}
+  .opt-btn.sel .num{background:#5a4bd8;color:#fff}
+
+  .quiz-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px}
+  .quiz-hint{font-size:12.2px;font-weight:600;color:#a5a3bd;text-align:right;line-height:1.4}
+  #btn-prev[disabled]{opacity:.4;pointer-events:none}
+
+  /* ---------- 결과 ---------- */
+  .result-head{text-align:center;padding:6px 4px 2px}
+  .result-name{margin:0 0 12px;font-size:14px;font-weight:800;color:#77739c;letter-spacing:-.2px}
+  .type-badge{display:inline-block;font-size:42px;line-height:1;font-weight:800;letter-spacing:2px;color:#fff;background:linear-gradient(135deg,#7c6cf5,#4b3bc4);padding:16px 26px;border-radius:20px;box-shadow:0 12px 26px rgba(90,75,216,.3);font-variant-numeric:tabular-nums}
+  .type-name{margin:14px 0 8px;font-size:22px;font-weight:800;letter-spacing:-.6px;color:#1b1838}
+  .type-summary{margin:0 0 14px;font-size:15px;line-height:1.65;font-weight:600;color:#5b5880}
+
+  .send-status{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 14px;padding:12px 14px;border-radius:13px;font-size:14px;font-weight:800;letter-spacing:-.2px}
+  .send-status.sending{background:#f0eefc;color:#5a4bd8}
+  .send-status.done{background:var(--ok-bg);color:var(--ok-fg)}
+  .send-status.fail{background:var(--warn-bg);color:var(--warn-fg)}
+  .send-dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+  .send-status.sending .send-dot{animation:pulse 1.1s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
+  .retry{display:block;margin:-6px auto 14px;padding:9px 16px;border-radius:11px;border:1.5px solid #eadbc6;background:#fff;color:#8a5a1c;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+
+  .card+.card{margin-top:12px}
+  .card-title{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:16px;font-weight:800;letter-spacing:-.3px;color:#221e42}
+  .card-title .ic{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:13px;color:#fff;background:#5a4bd8}
+  .card-title .ic.s{background:#0f9d84} .card-title .ic.t{background:#e2683c} .card-title .ic.c{background:#2f7fd4}
+
+  .axis{padding:12px 0;border-bottom:1px dashed #eeecf8}
+  .axis:last-child{border-bottom:0;padding-bottom:2px}
+  .axis:first-child{padding-top:0}
+  .axis-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px}
+  .axis-name{font-size:13px;font-weight:800;color:#8b88ab;letter-spacing:-.1px}
+  .axis-pick{font-size:13.5px;font-weight:800;color:#241d4f;letter-spacing:-.1px}
+  .axis-pick .win{font-size:16px;letter-spacing:.4px}
+  .axis-bar{position:relative;display:flex;height:12px;border-radius:99px;overflow:hidden;background:#eceafa}
+  .axis-fill{height:100%}
+  .axis-fill.a{background:linear-gradient(90deg,#8b7ff5,#5a4bd8)}
+  .axis-fill.b{background:#d5d2ea}
+  .axis-legend{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;font-weight:700;color:#9c9ab6;font-variant-numeric:tabular-nums}
+  .axis-legend .on{color:#3b3568;font-weight:800}
+  .axis-note{margin:14px 0 0;padding:11px 12px;border-radius:11px;background:#f7f6fd;font-size:12.5px;line-height:1.6;font-weight:600;color:#7b78a0}
+
+  .ul{list-style:none;margin:0;padding:0}
+  .ul li{position:relative;padding:0 0 0 20px;margin:0 0 9px;font-size:14.6px;line-height:1.62;font-weight:600;color:#403d63;letter-spacing:-.2px}
+  .ul li:last-child{margin-bottom:0}
+  .ul li::before{content:"";position:absolute;left:4px;top:9px;width:7px;height:7px;border-radius:50%;background:#a49bf0}
+  .ul.tips li::before{background:#5fcfae}
+  .ul.caution li::before{background:#f0a878}
+
+  .result-actions{margin-top:16px;display:flex;flex-direction:column;gap:9px}
+  .disclaimer{margin:16px 0 0;text-align:center;font-size:11.8px;line-height:1.6;font-weight:600;color:#b0aec6}
+
+  .toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,10px);background:#241d4f;color:#fff;font-size:14px;font-weight:800;padding:11px 18px;border-radius:12px;box-shadow:0 10px 26px rgba(20,15,60,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:40;white-space:nowrap}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="brand"><span class="brand-mark">J</span>조이교육컨설팅</div>
+
+  <!-- ================= 시작 ================= -->
+  <section id="screen-start" class="screen">
+    <div class="hero">
+      <span class="hero-badge">직장인 업무·성향 진단</span>
+      <h1>나는 회의에서<br>어떤 사람일까?</h1>
+      <p class="subtitle">회의 · 협업 · 보고 · 갈등 · 휴식<br>직장 생활 36장면으로 보는 나의 업무 유형</p>
+      <div class="chips">
+        <span class="chip">36문항</span>
+        <span class="chip">5점 척도</span>
+        <span class="chip">약 5분</span>
+        <span class="chip">16가지 유형</span>
+      </div>
+    </div>
+
+    <div class="card start-card">
+      <label class="field-label" for="input-name">이름 <span class="req">필수</span></label>
+      <input id="input-name" class="input" type="text" inputmode="text" placeholder="예: 홍길동" autocomplete="name" maxlength="20">
+      <p id="name-error" class="field-error hidden">이름을 입력해 주세요.</p>
+
+      <label class="field-label" for="input-org">소속/부서 <span class="opt">선택</span></label>
+      <input id="input-org" class="input" type="text" placeholder="예: 조이교육컨설팅 교육팀" autocomplete="organization" maxlength="40">
+
+      <button id="btn-start" class="btn btn-primary" type="button">진단 시작하기</button>
+      <p class="start-note">문항에 정답은 없습니다. 지금의 나와 가장 가까운 답을 골라 주세요.</p>
+    </div>
+
+    <p class="start-note2">결과는 교육 담당 강사님께 자동 전달됩니다 · 수집 항목: 이름, 소속/부서, 진단 유형, 응답 내용</p>
+    <p class="foot">JOY EDUCATION CONSULTING</p>
+  </section>
+
+  <!-- ================= 문항 ================= -->
+  <section id="screen-quiz" class="screen hidden">
+    <div class="quiz-head">
+      <div class="progress-meta">
+        <span id="axis-tag" class="axis-tag ei">에너지 방향</span>
+        <span class="progress-count"><b id="q-now">1</b> / 36</span>
+      </div>
+      <div class="progress-track" id="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="36" aria-valuenow="1"><div id="progress-fill" class="progress-fill"></div></div>
+    </div>
+
+    <div class="card q-card" id="q-card">
+      <p class="q-num">Q<span id="q-num">1</span></p>
+      <h2 id="q-text" class="q-text">문항을 불러오는 중입니다.</h2>
+      <div id="options" class="options"></div>
+    </div>
+
+    <div class="quiz-foot">
+      <button id="btn-prev" class="btn btn-ghost" type="button" disabled>← 이전</button>
+      <span class="quiz-hint">답을 고르면 다음 문항으로<br>넘어갑니다</span>
+    </div>
+  </section>
+
+  <!-- ================= 결과 ================= -->
+  <section id="screen-result" class="screen hidden">
+    <div class="result-head">
+      <p id="result-name" class="result-name">결과</p>
+      <div id="type-badge" class="type-badge">ENFP</div>
+      <h1 id="type-name" class="type-name">유형</h1>
+      <p id="type-summary" class="type-summary"></p>
+    </div>
+
+    <div id="send-status" class="send-status sending"><span class="send-dot"></span><span id="send-text">결과를 강사님께 전달하는 중입니다…</span></div>
+    <button id="send-retry" class="retry hidden" type="button">결과 다시 전송</button>
+
+    <div class="card">
+      <h3 class="card-title"><span class="ic">%</span>지표별 성향</h3>
+      <div id="axis-bars"></div>
+      <p class="axis-note">36문항의 응답을 4개 지표별로 환산한 비율입니다. 한쪽으로 조금 기울었다고 그 반대 성향이 없는 것은 아니며, 상황에 따라 두 성향을 모두 씁니다.</p>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title"><span class="ic s">✓</span>업무 강점</h3>
+      <ul id="list-strengths" class="ul"></ul>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title"><span class="ic t">↔</span>협업·소통 팁</h3>
+      <ul id="list-tips" class="ul tips"></ul>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title"><span class="ic c">!</span>주의할 점</h3>
+      <ul id="list-cautions" class="ul caution"></ul>
+    </div>
+
+    <div class="result-actions">
+      <button id="btn-copy" class="btn btn-primary" type="button">결과 복사하기</button>
+      <button id="btn-restart" class="btn btn-secondary" type="button">다시 진단하기</button>
+    </div>
+
+    <p class="disclaimer">본 진단은 조이교육컨설팅이 교육·소통 목적으로 자체 제작한 도구이며,<br>공식 MBTI® 검사나 의학적·심리학적 진단이 아닙니다.</p>
+  </section>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     구글 폼 결과 전송 설정
+     (직장인 업무·성향 유형 진단 결과 · 36문항)
+     ========================================================= */
+  var FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSddS-aCEocSzflNH4Ydtkt_AKqIH08vC1BAl2vAJNI7KA4OTg/formResponse';
+  var FORM_FIELDS = {
+    name: 'entry.2139751592',
+    org: 'entry.1957877426',
+    type: 'entry.1721702397',
+    axes: 'entry.608686200',
+    answers: 'entry.173534828'
+  };
+
+  /* =========================================================
+     문항 데이터 (자체 제작 · 공식 검사 문항 미사용)
+     axis: 4개 지표 / d: +1 = 앞쪽 성향(E·S·T·J) 방향, -1 = 반대 성향(I·N·F·P) 방향
+     ========================================================= */
+  var POLE = {
+    EI: ['E', 'I'],
+    SN: ['S', 'N'],
+    TF: ['T', 'F'],
+    JP: ['J', 'P']
+  };
+  var AXIS_META = {
+    EI: { label: '에너지 방향', name: '외향 E · 내향 I', desc: '사람과 관계 속에서, 혹은 혼자만의 정리 속에서 에너지를 얻는 방식' },
+    SN: { label: '인식 방식', name: '감각 S · 직관 N', desc: '구체적인 사실과 경험, 혹은 전체 그림과 가능성 중 무엇을 먼저 보는지' },
+    TF: { label: '판단 기준', name: '사고 T · 감정 F', desc: '기준과 논리, 혹은 사람과 관계의 영향을 더 크게 두는 판단 방식' },
+    JP: { label: '생활 양식', name: '판단 J · 인식 P', desc: '계획과 마감으로 일을 정리하는지, 열어 두고 유연하게 맞추는지' }
+  };
+
+  /* 지표별 9문항 (정방향 5 · 역방향 4) */
+  var BANK = {
+    EI: [
+      { d: 1, t: '회의에서 생각이 정리되기 전이라도 먼저 말을 꺼내는 편이다.' },
+      { d: -1, t: '팀 회의가 길어지면 혼자 조용히 정리할 시간이 간절해진다.' },
+      { d: 1, t: '점심시간에 여러 사람과 어울려 이야기하는 것이 에너지가 된다.' },
+      { d: -1, t: '보고서는 대화로 설명하기보다 문서로 정리해 전달하는 편이 편하다.' },
+      { d: 1, t: '새 프로젝트를 시작할 때 먼저 동료들에게 연락해 의견을 구한다.' },
+      { d: -1, t: '회식이나 워크숍이 끝나면 혼자만의 시간이 있어야 회복된다.' },
+      { d: 1, t: '사무실에서 누군가 말을 걸어오면 반갑게 대화를 이어가는 편이다.' },
+      { d: -1, t: '처음 보는 사람이 많은 자리에서는 먼저 다가가기보다 분위기를 살핀다.' },
+      { d: 1, t: '아이디어가 떠오르면 동료에게 바로 말해 반응을 확인한다.' }
+    ],
+    SN: [
+      { d: 1, t: '업무 지시를 받을 때 구체적인 절차와 예시가 있어야 안심된다.' },
+      { d: -1, t: '세부 사항보다 전체 그림과 앞으로의 가능성을 먼저 본다.' },
+      { d: 1, t: '보고서는 검증된 사실과 데이터 중심으로 쓰는 편이다.' },
+      { d: -1, t: '기존 방식보다 새로운 시도가 더 끌릴 때가 많다.' },
+      { d: 1, t: '회의에서 논의가 추상적으로 흘러가면 실제 사례에서 다시 시작하자고 말한다.' },
+      { d: -1, t: '지금 하는 일이 1년 뒤 어떤 의미가 있을지 자주 상상한다.' },
+      { d: 1, t: '매뉴얼과 체크리스트를 만들어 두고 그대로 따르는 편이다.' },
+      { d: -1, t: '문제를 해결할 때 떠오른 직관을 먼저 믿고 확인하는 편이다.' },
+      { d: 1, t: '새 업무는 직접 해 보면서 감을 잡는 것이 가장 빠르다.' }
+    ],
+    TF: [
+      { d: 1, t: '업무 피드백은 상대의 기분보다 정확성이 우선이라고 생각한다.' },
+      { d: -1, t: '동료가 힘들어 보이면 일이 밀려도 먼저 안부를 묻는다.' },
+      { d: 1, t: '갈등이 생기면 감정보다 원인과 기준을 정리해 해결한다.' },
+      { d: -1, t: '팀 분위기가 어색해지면 내가 먼저 말을 걸어 풀려고 한다.' },
+      { d: 1, t: '결정을 내릴 때 논리적 근거가 부족하면 받아들이기 어렵다.' },
+      { d: -1, t: '평가나 피드백을 들을 때 내용뿐 아니라 표현 방식에도 신경이 쓰인다.' },
+      { d: 1, t: '회의에서 반대 의견이 있으면 돌려 말하기보다 분명히 말한다.' },
+      { d: -1, t: '부탁을 거절해야 할 때 상대가 서운해할까 봐 오래 고민한다.' },
+      { d: 1, t: '상사나 동료의 부탁도 이유가 납득되지 않으면 조정을 요청한다.' }
+    ],
+    JP: [
+      { d: 1, t: '하루 업무는 시작 전에 순서를 정해 두어야 마음이 편하다.' },
+      { d: -1, t: '계획이 갑자기 바뀌어도 그 자리에서 맞춰 가는 편이다.' },
+      { d: 1, t: '마감이 멀어도 미리 끝내 두는 쪽을 선호한다.' },
+      { d: -1, t: '여러 일을 동시에 열어 두고 상황에 따라 옮겨 가며 처리한다.' },
+      { d: 1, t: '여행이나 출장 일정은 시간 단위로 미리 정해 두는 편이다.' },
+      { d: -1, t: '결정을 미룰 수 있으면 더 많은 정보를 본 뒤 정하고 싶다.' },
+      { d: 1, t: '책상과 파일 정리가 되어 있어야 집중이 잘 된다.' },
+      { d: -1, t: '즉흥적으로 떠오른 아이디어를 바로 시도해 보는 편이다.' },
+      { d: 1, t: '회의는 안건과 종료 시간이 정해져 있어야 편하다.' }
+    ]
+  };
+
+  /* 문항 순서: 4지표를 번갈아 배치해 같은 지표가 연속되지 않게 섞는다 */
+  var ORDER = 'EI,SN,TF,JP,SN,TF,JP,EI,TF,JP,EI,SN,JP,EI,TF,SN,JP,TF,SN,EI,TF,JP,EI,SN,JP,EI,TF,SN,JP,EI,TF,SN,JP,EI,TF,SN';
+
+  var QUESTIONS = (function () {
+    var cursor = { EI: 0, SN: 0, TF: 0, JP: 0 };
+    var out = [];
+    ORDER.split(',').forEach(function (axis) {
+      var item = BANK[axis][cursor[axis]++];
+      if (!item) return;
+      out.push({ id: out.length + 1, axis: axis, d: item.d, t: item.t });
+    });
+    return out;
+  })();
+
+  /* 동점(정확히 50:50) 방지용 핵심 문항: 지표별 1개 (해당 지표 문항 index) */
+  var KEY_ITEM = { EI: 0, SN: 2, TF: 4, JP: 2 };
+  var TIE_DEFAULT = { EI: 'E', SN: 'N', TF: 'T', JP: 'J' };
+
+  var CIRCLE = ['①', '②', '③', '④', '⑤'];
+  var LIKERT = ['전혀 그렇지 않다', '그렇지 않다', '보통이다', '그렇다', '매우 그렇다'];
+
+  /* =========================================================
+     16가지 유형 콘텐츠
+     ========================================================= */
+  var TYPES = {
+    ISTJ: {
+      name: '원칙으로 신뢰를 쌓는 관리자',
+      summary: '맡은 일의 기준을 세우고 끝까지 지키는 사람. 약속과 절차를 중시해 주변에서 가장 믿음이 가는 동료로 통합니다.',
+      strengths: ['정확하고 꼼꼼한 업무 처리로 실수를 줄입니다.', '약속과 마감을 반드시 지켜 일정의 기준점이 됩니다.', '기록과 근거를 남겨 같은 일을 다시 할 때도 흔들리지 않습니다.', '위기 상황에서도 감정에 휩쓸리지 않는 안정감을 줍니다.'],
+      tips: ['변경 사항은 미리 공유해 동료가 예측할 수 있게 해 주세요.', '새로운 시도에는 "해 보고 결과 보기"의 여지를 남겨 주세요.', '잘하고 있다는 한마디가 신뢰를 크게 더합니다.'],
+      cautions: ['변화 요구를 원칙 위반으로만 받아들이면 협업이 굳을 수 있습니다.', '완벽을 기다리다 착수가 늦어지지 않도록 첫 단계를 작게 끊어 보세요.']
+    },
+    ISFJ: {
+      name: '조용히 팀을 받치는 지원군',
+      summary: '눈치 빠르게 필요한 일을 먼저 챙기며, 말보다 행동으로 팀을 돕는 사람. 조직의 기억을 지켜 주는 존재입니다.',
+      strengths: ['세심한 배려와 꼼꼼한 마무리로 빈틈을 메웁니다.', '반복 업무에서도 품질을 일정하게 유지합니다.', '갈등을 키우지 않는 안정적인 소통으로 팀을 지킵니다.', '사람과 일의 흐름을 기억해 놓치는 일이 없습니다.'],
+      tips: ['도움을 준 일은 짧게라도 알려 존재감을 남겨 주세요.', '부탁을 받으면 가능한 범위를 먼저 말해 두세요.', '의견이 있을 때 한 번은 먼저 꺼내 보세요.'],
+      cautions: ['혼자 떠안고 소진되기 쉽습니다. 나눠서 요청하는 것도 협업입니다.', '거절을 미루다 일정이 밀리지 않도록 초반에 조율하세요.']
+    },
+    INFJ: {
+      name: '뜻을 세우고 사람을 움직이는 조언자',
+      summary: '사람과 일의 의미를 먼저 읽고, 조용히 방향을 잡아 주는 사람. 신뢰를 쌓아 조직의 판단 기준이 됩니다.',
+      strengths: ['상황과 사람을 깊이 이해하는 통찰이 있습니다.', '장기적인 관점에서 일의 방향을 잡아 줍니다.', '신뢰를 바탕으로 한 조언이 실제 행동을 바꿉니다.', '가치가 분명한 일에는 몰입도가 매우 높습니다.'],
+      tips: ['머릿속 그림을 말이나 문서로 자주 꺼내 주세요.', '완벽한 준비 전에도 초안을 공유해 보세요.', '반대 의견은 관계와 분리해 다루면 훨씬 편안해집니다.'],
+      cautions: ['속마음을 늦게 드러내 오해를 살 수 있습니다.', '이상과 현실의 간극에서 지치지 않도록 중간 성과를 확인하세요.']
+    },
+    INTJ: {
+      name: '구조를 설계하는 전략가',
+      summary: '목표에서 거꾸로 계산해 판을 짜는 사람. 불필요한 절차를 걷어내고 본질에 집중합니다.',
+      strengths: ['장기 계획과 구조 설계가 탁월합니다.', '복잡한 문제에서 핵심을 빠르게 집어냅니다.', '효율을 높이는 개선안을 만들어 냅니다.', '감정에 흔들리지 않는 판단으로 기준을 세웁니다.'],
+      tips: ['결론 전에 과정을 짧게 설명해 주세요.', '동료의 기여를 언어로 인정하면 설득력이 높아집니다.', '계획이 바뀔 때는 이유를 함께 공유해 주세요.'],
+      cautions: ['단호한 표현이 냉정하게 들릴 수 있습니다.', '혼자 결론을 내고 공유를 미루는 습관을 주의하세요.']
+    },
+    ISTP: {
+      name: '현장에서 답을 찾는 해결사',
+      summary: '말보다 손이 먼저 나가는 실전형. 문제가 생기면 그 자리에서 가장 빠른 길을 찾아냅니다.',
+      strengths: ['위기에서 즉각적으로 문제를 해결합니다.', '도구와 시스템에 대한 감각이 뛰어납니다.', '불필요한 논쟁 없이 실행으로 옮깁니다.', '압박 속에서도 침착함을 유지합니다.'],
+      tips: ['처리 과정을 짧게라도 기록해 두면 신뢰가 커집니다.', '회의에서는 의견을 먼저 한마디 꺼내 보세요.', '장기 과제는 중간 점검일을 정해 두세요.'],
+      cautions: ['설명 없이 진행하면 주변은 상황을 알 수 없습니다.', '흥미가 떨어지면 마무리가 약해질 수 있습니다.']
+    },
+    ISFP: {
+      name: '감각으로 완성도를 높이는 실무자',
+      summary: '조용하지만 자기 방식의 완성도를 지키는 사람. 분위기와 사람의 기분을 섬세하게 읽습니다.',
+      strengths: ['섬세한 감각으로 결과물의 완성도를 높입니다.', '솔직하고 부드러운 소통으로 신뢰를 얻습니다.', '팀의 갈등을 자연스럽게 완화합니다.', '자기 페이스로 꾸준히 실행합니다.'],
+      tips: ['작업 중간에 진행 상황을 공유해 보세요.', '의견을 요청받으면 그 자리에서 한 번 답해 보세요.', '성과는 스스로 기록해 두면 평가에 도움이 됩니다.'],
+      cautions: ['갈등을 피하려다 문제를 미룰 수 있습니다.', '평가와 피드백을 개인적으로 받아들이기 쉬우니 한 발 떼어 보세요.']
+    },
+    INFP: {
+      name: '가치를 지키는 이상주의자',
+      summary: '일의 의미와 사람에 대한 신뢰를 바탕으로 움직이는 사람. 자기 기준이 분명해 쉽게 흔들리지 않습니다.',
+      strengths: ['공감과 경청으로 사람의 이야기를 끌어냅니다.', '진정성 있는 관계로 오래 가는 협업을 만듭니다.', '의미 있는 일에는 몰입도가 매우 높습니다.', '익숙한 방식에 갇히지 않은 관점을 제안합니다.'],
+      tips: ['아이디어를 실행 가능한 한 걸음으로 쪼개 말해 보세요.', '마감과 기한은 구조로 관리하면 훨씬 편해집니다.', '불편한 이야기도 미루지 말고 짧게 전하세요.'],
+      cautions: ['현실의 제약에 사기가 꺾이기 쉽습니다.', '결정을 오래 미루다 기회를 놓치지 않도록 기한을 정하세요.']
+    },
+    INTP: {
+      name: '원리를 파고드는 분석가',
+      summary: '"왜 그런지"가 궁금한 사람. 논리로 구조를 뜯어보고 더 나은 방법을 찾아냅니다.',
+      strengths: ['논리적 분석과 문제 정의가 정확합니다.', '새로운 아이디어와 대안을 폭넓게 탐색합니다.', '객관적 근거를 중심으로 판단합니다.', '복잡한 개념을 정리해 설명할 수 있습니다.'],
+      tips: ['분석 결과는 결론과 실행안까지 붙여 전달하세요.', '회의에서는 발언 시간을 미리 정해 두면 좋습니다.', '동료의 감정 신호도 중요한 데이터로 읽어 주세요.'],
+      cautions: ['완벽히 이해하기 전 결론을 유보해 실행이 늦어질 수 있습니다.', '지적 토론이 상대에게는 공격으로 들릴 수 있습니다.']
+    },
+    ESTP: {
+      name: '돌파하는 추진력',
+      summary: '일단 부딪혀 보고 빠르게 배우는 사람. 판이 막혔을 때 길을 여는 역할을 맡습니다.',
+      strengths: ['빠른 판단과 실행으로 일을 진전시킵니다.', '협상과 설득에 강해 이해관계를 풀어냅니다.', '현장 감각과 순발력이 뛰어납니다.', '위험을 감수하고 돌파구를 만듭니다.'],
+      tips: ['결정 전에 근거를 한 번 더 확인하세요.', '세부 마무리는 체크리스트로 보완하세요.', '주변의 속도를 살피는 한마디가 결과를 바꿉니다.'],
+      cautions: ['성급한 결정으로 재작업이 생길 수 있습니다.', '직설적 표현이 부담으로 느껴질 수 있습니다.']
+    },
+    ESFP: {
+      name: '분위기를 바꾸는 에너지',
+      summary: '사람과 현장에서 힘을 내는 타입. 어색한 자리를 자연스럽게 풀어 놓습니다.',
+      strengths: ['밝은 에너지와 친화력으로 팀을 이어 줍니다.', '현실 감각에 맞게 바로 실행합니다.', '어려운 시기에 팀 사기를 끌어올립니다.', '즉흥적인 상황에서 유연하게 대응합니다.'],
+      tips: ['계획과 마감을 눈에 보이게 정리해 두세요.', '중요한 결정은 하루 뒤 한 번 더 확인하세요.', '지루한 반복 업무는 루틴으로 묶으면 편해집니다.'],
+      cautions: ['즉흥성이 일정 관리에 부담이 될 수 있습니다.', '감정 기복이 업무 톤에 영향을 주지 않도록 살펴보세요.']
+    },
+    ENFP: {
+      name: '아이디어를 키우는 발전기',
+      summary: '가능성을 먼저 보는 사람. 사람과 아이디어를 연결해 판을 키웁니다.',
+      strengths: ['아이디어를 발상하고 크게 확장합니다.', '사람을 끌어들이는 추진력이 있습니다.', '변화에 빠르게 적응합니다.', '긍정적인 소통으로 팀의 기대를 높입니다.'],
+      tips: ['시작한 일의 마감일은 캘린더에 못 박아 두세요.', '아이디어는 한 번에 하나씩 실행으로 옮기세요.', '세부 검토를 맡아 줄 파트너를 정해 두면 좋습니다.'],
+      cautions: ['벌여 놓은 일이 많아 마무리가 흩어지기 쉽습니다.', '반복 업무에서는 동기가 급격히 떨어질 수 있습니다.']
+    },
+    ENTP: {
+      name: '토론으로 판을 키우는 혁신가',
+      summary: '당연한 것을 의심하고 더 나은 대안을 찾는 사람. 회의에 늘 새로운 각도를 던집니다.',
+      strengths: ['빠른 사고로 문제를 새롭게 정의합니다.', '설득력 있는 논리로 사람을 움직입니다.', '새로운 시도를 두려워하지 않습니다.', '위기에서 순발력을 발휘합니다.'],
+      tips: ['반대 의견 뒤에는 꼭 대안을 함께 제시하세요.', '상대의 감정 신호를 한 번 더 확인하세요.', '결정된 일은 끝까지 책임지는 모습이 신뢰를 만듭니다.'],
+      cautions: ['논쟁이 목적처럼 보일 수 있습니다.', '시작은 빠르지만 마무리가 약해질 수 있습니다.']
+    },
+    ESTJ: {
+      name: '실행으로 이끄는 지휘자',
+      summary: '목표를 정하고 사람과 자원을 배치해 결과를 만드는 사람. 팀에 기준과 속도를 줍니다.',
+      strengths: ['목표 설정과 실행 관리가 명확합니다.', '지시와 역할 분담이 분명해 일이 빠르게 굴러갑니다.', '책임감과 추진력이 강합니다.', '기준과 절차를 정립해 조직을 안정시킵니다.'],
+      tips: ['지시 전에 배경을 한 줄 덧붙이면 이해가 빨라집니다.', '구성원의 의견을 먼저 묻는 시간을 만들어 보세요.', '속도가 다른 동료의 페이스도 고려해 주세요.'],
+      cautions: ['강한 추진이 압박으로 느껴질 수 있습니다.', '효율 판단이 사람을 지나치지 않도록 주의하세요.']
+    },
+    ESFJ: {
+      name: '관계를 잇는 조율자',
+      summary: '팀의 온도를 살피며 사람 사이를 연결하는 사람. 분위기가 좋아야 일도 잘 된다고 믿습니다.',
+      strengths: ['관계를 형성하고 팀을 세심하게 챙깁니다.', '일정과 자원을 꼼꼼하게 조율합니다.', '맡은 일은 책임 있게 끝냅니다.', '갈등을 중재해 팀을 안정시킵니다.'],
+      tips: ['모두를 만족시키려다 지치지 않도록 우선순위를 정하세요.', '어려운 결정도 정면으로 말하는 연습이 필요합니다.', '변화 제안은 근거와 함께 꺼내면 설득력이 커집니다.'],
+      cautions: ['관계 부담으로 의사결정이 늦어질 수 있습니다.', '비판을 개인적으로 받아들이기 쉬우니 사실과 해석을 나눠 보세요.']
+    },
+    ENFJ: {
+      name: '사람을 키우는 리더',
+      summary: '사람의 가능성을 먼저 보고 끌어올리는 사람. 팀의 방향과 온도를 함께 잡습니다.',
+      strengths: ['동기 부여와 코칭으로 사람을 성장시킵니다.', '설득과 조율로 이해관계를 하나로 모읍니다.', '팀의 비전을 언어로 제시합니다.', '관계 기반 협업으로 오래 가는 성과를 만듭니다.'],
+      tips: ['혼자 다 짊어지지 말고 위임하세요.', '좋은 의도도 일정과 기준으로 확인해 주세요.', '타인을 챙기는 만큼 자기 감정도 돌봐 주세요.'],
+      cautions: ['타인의 기대에 과하게 맞추다 소진되기 쉽습니다.', '결론을 서두르면 세부 검토가 약해질 수 있습니다.']
+    },
+    ENTJ: {
+      name: '목표를 밀어붙이는 지휘자',
+      summary: '큰 그림을 그리고 빠르게 조직을 움직이는 사람. 목표 앞에서 망설임이 적습니다.',
+      strengths: ['전략과 실행을 연결합니다.', '결단력 있는 의사결정으로 일을 진전시킵니다.', '자원 배분과 협상에 강합니다.', '높은 기준으로 팀의 수준을 끌어올립니다.'],
+      tips: ['결론 전에 과정을 공유하면 반발이 줄어듭니다.', '사람의 감정 상태도 중요한 변수로 다루세요.', '속도를 늦춰야 할 구간을 스스로 인식해 두세요.'],
+      cautions: ['속도가 구성원을 지치게 할 수 있습니다.', '피드백이 날카롭게 전달되기 쉬우니 표현을 한 번 더 다듬으세요.']
+    }
+  };
+
+  /* =========================================================
+     상태 · 유틸
+     ========================================================= */
+  var state = { idx: 0, answers: [], name: '', org: '', result: null, submitted: false, locked: false };
+
+  function $(id) { return document.getElementById(id); }
+
+  function show(id) {
+    ['screen-start', 'screen-quiz', 'screen-result'].forEach(function (sid) {
+      $(sid).classList.toggle('hidden', sid !== id);
+    });
+  }
+
+  function scrollTop(smooth) {
+    try { window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' }); }
+    catch (e) { window.scrollTo(0, 0); }
+  }
+
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    window.clearTimeout(toast._t);
+    toast._t = window.setTimeout(function () { t.classList.remove('on'); }, 1900);
+  }
+
+  /* =========================================================
+     시작
+     ========================================================= */
+  function startQuiz() {
+    var nameInput = $('input-name');
+    state.name = (nameInput.value || '').trim();
+    state.org = ($('input-org').value || '').trim();
+
+    if (!state.name) {
+      $('name-error').classList.remove('hidden');
+      nameInput.classList.add('invalid');
+      nameInput.setAttribute('aria-invalid', 'true');
+      try { nameInput.focus(); } catch (e) { /* noop */ }
+      return;
+    }
+    clearNameError();
+
+    state.idx = 0;
+    state.answers = [];
+    state.result = null;
+    state.submitted = false;
+    state.locked = false;
+
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    show('screen-quiz');
+    renderQuestion();
+    scrollTop(false);
+  }
+
+  function clearNameError() {
+    $('name-error').classList.add('hidden');
+    $('input-name').classList.remove('invalid');
+    $('input-name').removeAttribute('aria-invalid');
+  }
+
+  /* =========================================================
+     문항 렌더
+     ========================================================= */
+  function renderQuestion() {
+    var q = QUESTIONS[state.idx];
+    if (!q) return;
+
+    var total = QUESTIONS.length;
+    $('q-num').textContent = String(state.idx + 1);
+    $('q-now').textContent = String(state.idx + 1);
+    $('progress-fill').style.width = Math.round(((state.idx + 1) / total) * 100) + '%';
+    $('progress-track').setAttribute('aria-valuenow', String(state.idx + 1));
+
+    var tag = $('axis-tag');
+    tag.textContent = AXIS_META[q.axis].label;
+    tag.className = 'axis-tag ' + q.axis.toLowerCase();
+
+    $('q-text').textContent = q.t;
+    buildOptions();
+
+    $('btn-prev').disabled = state.idx === 0;
+
+    var card = $('q-card');
+    card.classList.remove('anim');
+    void card.offsetWidth;
+    card.classList.add('anim');
+  }
+
+  function buildOptions() {
+    var box = $('options');
+    box.innerHTML = '';
+    var chosen = state.answers[state.idx];
+
+    for (var i = 0; i < 5; i++) {
+      (function (i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt-btn' + (chosen === i + 1 ? ' sel' : '');
+        b.setAttribute('aria-pressed', chosen === i + 1 ? 'true' : 'false');
+        b.setAttribute('aria-label', CIRCLE[i] + ' ' + LIKERT[i]);
+
+        var num = document.createElement('span');
+        num.className = 'num';
+        num.textContent = String(i + 1);
+        var txt = document.createElement('span');
+        txt.className = 'txt';
+        txt.textContent = LIKERT[i];
+
+        b.appendChild(num);
+        b.appendChild(txt);
+        b.addEventListener('click', function () { choose(i + 1); });
+        box.appendChild(b);
+      })(i);
+    }
+  }
+
+  function choose(value) {
+    if (state.locked) return;
+    state.answers[state.idx] = value;
+
+    var buttons = Array.prototype.slice.call($('options').children);
+    buttons.forEach(function (b, i) {
+      var on = (i + 1) === value;
+      b.classList.toggle('sel', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    state.locked = true;
+    window.setTimeout(function () {
+      state.locked = false;
+      if (state.idx < QUESTIONS.length - 1) {
+        state.idx += 1;
+        renderQuestion();
+        scrollTop(true);
+      } else {
+        showResult();
+      }
+    }, 200);
+  }
+
+  function prevQuestion() {
+    if (state.idx === 0) return;
+    state.idx -= 1;
+    renderQuestion();
+    scrollTop(true);
+  }
+
+  /* =========================================================
+     채점
+     ========================================================= */
+  function scoreAxis(axis) {
+    var idxs = [];
+    QUESTIONS.forEach(function (q, i) { if (q.axis === axis) idxs.push(i); });
+
+    var sum = 0;
+    idxs.forEach(function (i) {
+      var s = (state.answers[i] || 3) - 3;   /* -2 ~ +2 */
+      sum += QUESTIONS[i].d * s;
+    });
+
+    var first = POLE[axis][0];
+    var second = POLE[axis][1];
+    var winner;
+    var tie = false;
+
+    if (sum > 0) {
+      winner = first;
+    } else if (sum < 0) {
+      winner = second;
+    } else {
+      /* 정확히 50:50 → 핵심 문항으로 판정, 그것도 중립이면 기본값 */
+      tie = true;
+      var kItem = idxs[KEY_ITEM[axis]];
+      var kSign = QUESTIONS[kItem].d * ((state.answers[kItem] || 3) - 3);
+      if (kSign > 0) winner = first;
+      else if (kSign < 0) winner = second;
+      else winner = TIE_DEFAULT[axis];
+    }
+
+    var firstPct;
+    if (tie) {
+      firstPct = (winner === first) ? 51 : 49;
+    } else {
+      firstPct = Math.round(50 + (sum / 18) * 50);
+      if (firstPct < 1) firstPct = 1;
+      if (firstPct > 99) firstPct = 99;
+    }
+
+    return {
+      axis: axis,
+      sum: sum,
+      tie: tie,
+      winner: winner,
+      first: first,
+      second: second,
+      firstPct: firstPct,
+      secondPct: 100 - firstPct
+    };
+  }
+
+  function computeResult() {
+    var axes = {
+      EI: scoreAxis('EI'),
+      SN: scoreAxis('SN'),
+      TF: scoreAxis('TF'),
+      JP: scoreAxis('JP')
+    };
+    var code = axes.EI.winner + axes.SN.winner + axes.TF.winner + axes.JP.winner;
+    return { code: code, axes: axes, type: TYPES[code] };
+  }
+
+  /* =========================================================
+     결과 표시
+     ========================================================= */
+  function renderAxisBars(axes) {
+    var box = $('axis-bars');
+    box.innerHTML = '';
+    ['EI', 'SN', 'TF', 'JP'].forEach(function (axis) {
+      var a = axes[axis];
+      var meta = AXIS_META[axis];
+
+      var wrap = document.createElement('div');
+      wrap.className = 'axis';
+
+      var top = document.createElement('div');
+      top.className = 'axis-top';
+      var nm = document.createElement('span');
+      nm.className = 'axis-name';
+      nm.textContent = meta.label + ' · ' + meta.name;
+      var pick = document.createElement('span');
+      pick.className = 'axis-pick';
+      var w = document.createElement('span');
+      w.className = 'win';
+      w.textContent = a.winner;
+      pick.appendChild(w);
+      pick.appendChild(document.createTextNode(' 쪽'));
+      top.appendChild(nm);
+      top.appendChild(pick);
+
+      var bar = document.createElement('div');
+      bar.className = 'axis-bar';
+      bar.setAttribute('role', 'img');
+      bar.setAttribute('aria-label', meta.name + ' : ' + a.first + ' ' + a.firstPct + '%, ' + a.second + ' ' + a.secondPct + '%');
+      var fa = document.createElement('div');
+      fa.className = 'axis-fill a';
+      fa.style.width = a.firstPct + '%';
+      var fb = document.createElement('div');
+      fb.className = 'axis-fill b';
+      fb.style.width = a.secondPct + '%';
+      bar.appendChild(fa);
+      bar.appendChild(fb);
+
+      var legend = document.createElement('div');
+      legend.className = 'axis-legend';
+      var l1 = document.createElement('span');
+      l1.className = (a.winner === a.first) ? 'on' : '';
+      l1.textContent = a.first + ' ' + a.firstPct + '%';
+      var l2 = document.createElement('span');
+      l2.className = (a.winner === a.second) ? 'on' : '';
+      l2.textContent = a.second + ' ' + a.secondPct + '%';
+      legend.appendChild(l1);
+      legend.appendChild(l2);
+
+      wrap.appendChild(top);
+      wrap.appendChild(bar);
+      wrap.appendChild(legend);
+      box.appendChild(wrap);
+    });
+  }
+
+  function fillList(id, items) {
+    var ul = $(id);
+    ul.innerHTML = '';
+    (items || []).forEach(function (text) {
+      var li = document.createElement('li');
+      li.textContent = text;
+      ul.appendChild(li);
+    });
+  }
+
+  function showResult() {
+    var r = computeResult();
+    state.result = r;
+    state.submitted = false;
+
+    $('result-name').textContent = state.name
+      ? state.name + '님의 진단 결과' + (state.org ? ' · ' + state.org : '')
+      : '진단 결과' + (state.org ? ' · ' + state.org : '');
+    $('type-badge').textContent = r.code;
+    $('type-name').textContent = r.type.name;
+    $('type-summary').textContent = r.type.summary;
+
+    renderAxisBars(r.axes);
+    fillList('list-strengths', r.type.strengths);
+    fillList('list-tips', r.type.tips);
+    fillList('list-cautions', r.type.cautions);
+
+    show('screen-result');
+    scrollTop(false);
+    submitResult();
+  }
+
+  /* =========================================================
+     구글 폼 전송
+     ========================================================= */
+  function axesLine() {
+    var a = state.result.axes;
+    return ['EI', 'SN', 'TF', 'JP'].map(function (k) {
+      return a[k].winner + ' ' + (a[k].winner === a[k].first ? a[k].firstPct : a[k].secondPct) + '%';
+    }).join(' · ');
+  }
+
+  function answersLine() {
+    return QUESTIONS.map(function (q, i) {
+      return (i + 1) + ':' + CIRCLE[(state.answers[i] || 3) - 1];
+    }).join(' ');
+  }
+
+  function setSendStatus(kind, text) {
+    var box = $('send-status');
+    box.classList.remove('sending', 'done', 'fail');
+    box.classList.add(kind);
+    $('send-text').textContent = text;
+    $('send-retry').classList.toggle('hidden', kind !== 'fail');
+  }
+
+  function submitResult() {
+    var r = state.result;
+    if (!r || state.submitted) return;
+    state.submitted = true;
+
+    setSendStatus('sending', '결과를 강사님께 전달하는 중입니다…');
+
+    var pairs = [
+      [FORM_FIELDS.name, state.name],
+      [FORM_FIELDS.org, state.org || '-'],
+      [FORM_FIELDS.type, r.code],
+      [FORM_FIELDS.axes, axesLine()],
+      [FORM_FIELDS.answers, answersLine()]
+    ];
+
+    var body;
+    if (typeof URLSearchParams === 'function') {
+      var params = new URLSearchParams();
+      pairs.forEach(function (kv) { params.append(kv[0], kv[1]); });
+      body = params.toString();
+    } else {
+      body = pairs.map(function (kv) {
+        return encodeURIComponent(kv[0]) + '=' + encodeURIComponent(kv[1]);
+      }).join('&');
+    }
+
+    var opts = {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+      body: body
+    };
+    var timer = null;
+    var ctrl = null;
+    try {
+      if (typeof AbortController === 'function') {
+        ctrl = new AbortController();
+        opts.signal = ctrl.signal;
+        timer = window.setTimeout(function () { ctrl.abort(); }, 15000);
+      }
+    } catch (e) { ctrl = null; }
+
+    function settle(ok) {
+      if (timer) window.clearTimeout(timer);
+      if (ok) {
+        setSendStatus('done', '결과가 강사님께 전달되었습니다');
+      } else {
+        state.submitted = false;
+        setSendStatus('fail', '결과 전송이 지연되고 있습니다');
+      }
+    }
+
+    try {
+      if (typeof fetch !== 'function') { settle(false); return; }
+      fetch(FORM_ACTION, opts).then(function () { settle(true); }, function () { settle(false); });
+    } catch (e) {
+      settle(false);
+    }
+  }
+
+  /* =========================================================
+     결과 복사
+     ========================================================= */
+  function resultText() {
+    var r = state.result;
+    if (!r) return '';
+    var a = r.axes;
+    var lines = [];
+    lines.push('직장인 업무·성향 유형 진단 · 조이교육컨설팅');
+    lines.push('이름: ' + state.name + (state.org ? ' (' + state.org + ')' : ''));
+    lines.push('유형: ' + r.code + ' · ' + r.type.name);
+    lines.push('지표: ' + axesLine());
+    lines.push('');
+    lines.push(r.type.summary);
+    lines.push('');
+    lines.push('[업무 강점]');
+    r.type.strengths.forEach(function (s) { lines.push('· ' + s); });
+    lines.push('[협업·소통 팁]');
+    r.type.tips.forEach(function (s) { lines.push('· ' + s); });
+    lines.push('[주의할 점]');
+    r.type.cautions.forEach(function (s) { lines.push('· ' + s); });
+    return lines.join('\n');
+  }
+
+  function copyResult() {
+    var text = resultText();
+    if (!text) return;
+
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      toast(ok ? '결과를 복사했습니다' : '복사가 지원되지 않습니다');
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast('결과를 복사했습니다');
+      }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* =========================================================
+     이벤트 연결
+     ========================================================= */
+  $('btn-start').addEventListener('click', startQuiz);
+  $('input-name').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); startQuiz(); }
+  });
+  $('input-name').addEventListener('input', function () {
+    if ($('input-name').value.trim()) clearNameError();
+  });
+  $('btn-prev').addEventListener('click', prevQuestion);
+  $('send-retry').addEventListener('click', function () { state.submitted = false; submitResult(); });
+  $('btn-copy').addEventListener('click', copyResult);
+  $('btn-restart').addEventListener('click', function () {
+    state.idx = 0;
+    state.answers = [];
+    state.result = null;
+    state.submitted = false;
+    show('screen-start');
+    scrollTop(false);
+  });
+
+  $('progress-track').setAttribute('aria-valuemax', String(QUESTIONS.length));
+})();
+</script>
+</body>
+</html>

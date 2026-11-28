@@ -10,6 +10,9 @@
 <meta property="og:description" content="회의·협업·보고·갈등·휴식, 직장 생활 36장면으로 보는 나의 업무 유형">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235a4bd8'/%3E%3Ctext x='32' y='45' font-family='sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='white'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
 <style>
   :root{
     --a1:#7c6cf5;
@@ -31,7 +34,7 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{
-    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    font-family:'Gowun Dodum','Pretendard',sans-serif;
     background:var(--bg);
     background-image:radial-gradient(120% 55% at 50% 0%, #e6e2ff 0%, #f3f2fc 55%, #f8f8fd 100%);
     background-attachment:fixed;
@@ -76,6 +79,26 @@
   .field-error{margin:-8px 0 14px;font-size:13.5px;font-weight:700;color:#d1402c}
   .start-note{margin:12px 0 0;text-align:center;font-size:12.8px;color:#9c9ab6;font-weight:600;line-height:1.5}
   .start-note2{margin:14px 0 0;text-align:center;font-size:12.2px;color:#aba9c3;font-weight:600;line-height:1.6}
+
+  /* ---------- 개인정보 수집·이용 동의 ---------- */
+  .consent{margin:2px 0 16px;padding:14px 15px 13px;border:1px solid var(--line);border-radius:14px;background:#f8f7fe}
+  .consent-title{display:flex;align-items:center;gap:7px;margin:0 0 9px;font-size:13.5px;font-weight:800;color:#3a3560;letter-spacing:-.1px}
+  .consent-title .ic{flex:0 0 auto;width:20px;height:20px;border-radius:6px;background:#5a4bd8;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800}
+  .consent-list{list-style:none;margin:0;padding:0}
+  .consent-list li{position:relative;padding:0 0 0 9px;margin:0 0 5px;font-size:12.7px;line-height:1.55;font-weight:600;color:#6b6890;letter-spacing:-.15px}
+  .consent-list li:last-child{margin-bottom:0}
+  .consent-list li::before{content:"·";position:absolute;left:1px;top:0;color:#a49bf0;font-weight:800}
+  .consent-list b{color:#4c4877;font-weight:800}
+  .consent-check{position:relative;display:flex;align-items:flex-start;gap:9px;margin:12px 0 0;padding-top:12px;border-top:1px dashed #e2dff5;cursor:pointer}
+  .consent-check input{position:absolute;left:0;top:12px;width:24px;height:24px;margin:0;opacity:0;cursor:pointer}
+  .consent-check .cbox{flex:0 0 auto;width:24px;height:24px;border:1.5px solid #c6c2e6;border-radius:7px;background:#fff;display:grid;place-items:center;transition:background .15s,border-color .15s,box-shadow .15s}
+  .consent-check .cbox::after{content:"";width:12px;height:6.5px;border-left:2.6px solid #fff;border-bottom:2.6px solid #fff;border-radius:1px;transform:rotate(-45deg) translate(1px,-1px) scale(.5);opacity:0;transition:opacity .15s,transform .15s}
+  .consent-check input:checked + .cbox{background:#5a4bd8;border-color:#5a4bd8}
+  .consent-check input:checked + .cbox::after{opacity:1;transform:rotate(-45deg) translate(1px,-1px) scale(1)}
+  .consent-check input:focus-visible + .cbox{box-shadow:0 0 0 3px rgba(124,108,245,.25)}
+  .consent-check .ctext{font-size:13.6px;line-height:1.5;font-weight:800;color:#3a3560;letter-spacing:-.2px}
+  .consent-check.invalid .cbox{border-color:#e8503a;box-shadow:0 0 0 3px rgba(232,80,58,.12)}
+  .consent .field-error{margin:9px 0 0}
 
   /* ---------- 문항 ---------- */
   .quiz-head{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,rgba(243,242,252,.98) 62%,rgba(243,242,252,.86));padding:6px 2px 11px;margin-bottom:8px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
@@ -140,7 +163,11 @@
   .axis-fill.b{background:#d5d2ea}
   .axis-legend{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;font-weight:700;color:#9c9ab6;font-variant-numeric:tabular-nums}
   .axis-legend .on{color:#3b3568;font-weight:800}
+  .axis-pick.tie{color:#4b3bc4}
+  .band-badge{display:inline-block;margin-left:6px;padding:2px 7px 3px;border-radius:99px;background:#fff2e4;color:#a3611a;border:1px solid #f6dfc4;font-size:11px;font-weight:800;letter-spacing:-.1px;vertical-align:1px}
   .axis-note{margin:14px 0 0;padding:11px 12px;border-radius:11px;background:#f7f6fd;font-size:12.5px;line-height:1.6;font-weight:600;color:#7b78a0}
+  .balance-note{margin:10px 0 0;padding:12px 13px;border-radius:12px;background:#f1eeff;border:1px solid #ded7ff;font-size:12.7px;line-height:1.65;font-weight:700;color:#4b3f9e;letter-spacing:-.15px}
+  .balance-note b{font-weight:800;color:#3a2e9c}
 
   .ul{list-style:none;margin:0;padding:0}
   .ul li{position:relative;padding:0 0 0 20px;margin:0 0 9px;font-size:14.6px;line-height:1.62;font-weight:600;color:#403d63;letter-spacing:-.2px}
@@ -182,11 +209,27 @@
       <label class="field-label" for="input-org">소속/부서 <span class="opt">선택</span></label>
       <input id="input-org" class="input" type="text" placeholder="예: 조이교육컨설팅 교육팀" autocomplete="organization" maxlength="40">
 
+      <div class="consent">
+        <p class="consent-title"><span class="ic">✓</span>개인정보 수집·이용 안내</p>
+        <ul class="consent-list">
+          <li><b>수집 목적</b> 교육 진행 및 유형 통계 확인</li>
+          <li><b>수집 항목</b> 이름, 소속·부서, 진단 유형 및 응답 내용</li>
+          <li><b>보유·이용 기간</b> 교육 종료 및 결과 정리 후 파기</li>
+          <li><b>동의 거부 권리</b> 동의를 거부할 수 있으며, 거부 시 진단 이용이 제한됩니다.</li>
+        </ul>
+        <label class="consent-check" id="consent-check" for="chk-consent">
+          <input type="checkbox" id="chk-consent">
+          <span class="cbox" aria-hidden="true"></span>
+          <span class="ctext">개인정보 수집 및 이용에 동의합니다 <span class="req">(필수)</span></span>
+        </label>
+        <p id="consent-error" class="field-error hidden">개인정보 수집 및 이용에 동의해야 진단을 시작할 수 있습니다.</p>
+      </div>
+
       <button id="btn-start" class="btn btn-primary" type="button">진단 시작하기</button>
       <p class="start-note">문항에 정답은 없습니다. 지금의 나와 가장 가까운 답을 골라 주세요.</p>
     </div>
 
-    <p class="start-note2">결과는 교육 담당 강사님께 자동 전달됩니다 · 수집 항목: 이름, 소속/부서, 진단 유형, 응답 내용</p>
+    <p class="start-note2">결과는 교육 담당 강사님께 전송을 요청합니다 · 수집 항목: 이름, 소속/부서, 진단 유형, 응답 내용</p>
     <p class="foot">JOY EDUCATION CONSULTING</p>
   </section>
 
@@ -227,7 +270,8 @@
     <div class="card">
       <h3 class="card-title"><span class="ic">%</span>지표별 성향</h3>
       <div id="axis-bars"></div>
-      <p class="axis-note">36문항의 응답을 4개 지표별로 환산한 비율입니다. 한쪽으로 조금 기울었다고 그 반대 성향이 없는 것은 아니며, 상황에 따라 두 성향을 모두 씁니다.</p>
+      <p id="balance-note" class="balance-note hidden"></p>
+      <p class="axis-note">36문항의 응답을 4개 지표별로 환산한 비율입니다. 정확히 50:50인 지표는 ‘50% · 균형’, 45~55% 구간의 지표는 ‘경계’로 표시했습니다. 한쪽으로 조금 기울었다고 그 반대 성향이 없는 것은 아니며, 상황에 따라 두 성향을 모두 씁니다.</p>
     </div>
 
     <div class="card">
@@ -296,7 +340,7 @@
       { d: 1, t: '회의에서 생각이 정리되기 전이라도 먼저 말을 꺼내는 편이다.' },
       { d: -1, t: '팀 회의가 길어지면 혼자 조용히 정리할 시간이 간절해진다.' },
       { d: 1, t: '점심시간에 여러 사람과 어울려 이야기하는 것이 에너지가 된다.' },
-      { d: -1, t: '보고서는 대화로 설명하기보다 문서로 정리해 전달하는 편이 편하다.' },
+      { d: -1, t: '하루 종일 여러 사람과 협업한 날보다 혼자 집중해 일한 날 에너지가 덜 소모된다.' },
       { d: 1, t: '새 프로젝트를 시작할 때 먼저 동료들에게 연락해 의견을 구한다.' },
       { d: -1, t: '회식이나 워크숍이 끝나면 혼자만의 시간이 있어야 회복된다.' },
       { d: 1, t: '사무실에서 누군가 말을 걸어오면 반갑게 대화를 이어가는 편이다.' },
@@ -304,7 +348,7 @@
       { d: 1, t: '아이디어가 떠오르면 동료에게 바로 말해 반응을 확인한다.' }
     ],
     SN: [
-      { d: 1, t: '업무 지시를 받을 때 구체적인 절차와 예시가 있어야 안심된다.' },
+      { d: 1, t: '새로운 기획을 볼 때 추상적인 비전보다 당장 적용할 구체적인 내용에 먼저 눈이 간다.' },
       { d: -1, t: '세부 사항보다 전체 그림과 앞으로의 가능성을 먼저 본다.' },
       { d: 1, t: '보고서는 검증된 사실과 데이터 중심으로 쓰는 편이다.' },
       { d: -1, t: '기존 방식보다 새로운 시도가 더 끌릴 때가 많다.' },
@@ -312,16 +356,16 @@
       { d: -1, t: '지금 하는 일이 1년 뒤 어떤 의미가 있을지 자주 상상한다.' },
       { d: 1, t: '매뉴얼과 체크리스트를 만들어 두고 그대로 따르는 편이다.' },
       { d: -1, t: '문제를 해결할 때 떠오른 직관을 먼저 믿고 확인하는 편이다.' },
-      { d: 1, t: '새 업무는 직접 해 보면서 감을 잡는 것이 가장 빠르다.' }
+      { d: 1, t: '익숙한 업무에서는 새로운 방식을 실험하기보다 이미 검증된 방법을 그대로 쓰는 편이다.' }
     ],
     TF: [
       { d: 1, t: '업무 피드백은 상대의 기분보다 정확성이 우선이라고 생각한다.' },
       { d: -1, t: '동료가 힘들어 보이면 일이 밀려도 먼저 안부를 묻는다.' },
       { d: 1, t: '갈등이 생기면 감정보다 원인과 기준을 정리해 해결한다.' },
-      { d: -1, t: '팀 분위기가 어색해지면 내가 먼저 말을 걸어 풀려고 한다.' },
+      { d: -1, t: '업무 결정을 내릴 때 효율과 기준만큼 팀원들의 마음과 사기도 중요하게 본다.' },
       { d: 1, t: '결정을 내릴 때 논리적 근거가 부족하면 받아들이기 어렵다.' },
       { d: -1, t: '평가나 피드백을 들을 때 내용뿐 아니라 표현 방식에도 신경이 쓰인다.' },
-      { d: 1, t: '회의에서 반대 의견이 있으면 돌려 말하기보다 분명히 말한다.' },
+      { d: 1, t: '좋은 의견이라도 논리적 허점이 보이면 먼저 짚고 넘어가는 편이다.' },
       { d: -1, t: '부탁을 거절해야 할 때 상대가 서운해할까 봐 오래 고민한다.' },
       { d: 1, t: '상사나 동료의 부탁도 이유가 납득되지 않으면 조정을 요청한다.' }
     ],
@@ -333,8 +377,8 @@
       { d: 1, t: '여행이나 출장 일정은 시간 단위로 미리 정해 두는 편이다.' },
       { d: -1, t: '결정을 미룰 수 있으면 더 많은 정보를 본 뒤 정하고 싶다.' },
       { d: 1, t: '책상과 파일 정리가 되어 있어야 집중이 잘 된다.' },
-      { d: -1, t: '즉흥적으로 떠오른 아이디어를 바로 시도해 보는 편이다.' },
-      { d: 1, t: '회의는 안건과 종료 시간이 정해져 있어야 편하다.' }
+      { d: -1, t: '마감이나 일정이 빡빡할수록 틀을 딱 짜기보다 상황에 맞춰 유연하게 움직이는 편이 낫다.' },
+      { d: 1, t: '해야 할 일 목록이 정해져 있어야 마음이 놓이고 하나씩 지워 나갈 때 보람을 느낀다.' }
     ]
   };
 
@@ -448,7 +492,7 @@
       cautions: ['논쟁이 목적처럼 보일 수 있습니다.', '시작은 빠르지만 마무리가 약해질 수 있습니다.']
     },
     ESTJ: {
-      name: '실행으로 이끄는 지휘자',
+      name: '실행을 이끄는 운영 책임자',
       summary: '목표를 정하고 사람과 자원을 배치해 결과를 만드는 사람. 팀에 기준과 속도를 줍니다.',
       strengths: ['목표 설정과 실행 관리가 명확합니다.', '지시와 역할 분담이 분명해 일이 빠르게 굴러갑니다.', '책임감과 추진력이 강합니다.', '기준과 절차를 정립해 조직을 안정시킵니다.'],
       tips: ['지시 전에 배경을 한 줄 덧붙이면 이해가 빨라집니다.', '구성원의 의견을 먼저 묻는 시간을 만들어 보세요.', '속도가 다른 동료의 페이스도 고려해 주세요.'],
@@ -511,14 +555,37 @@
     state.name = (nameInput.value || '').trim();
     state.org = ($('input-org').value || '').trim();
 
-    if (!state.name) {
+    var okName = !!state.name;
+    var okConsent = !!$('chk-consent').checked;
+
+    if (!okName) {
       $('name-error').classList.remove('hidden');
       nameInput.classList.add('invalid');
       nameInput.setAttribute('aria-invalid', 'true');
+    } else {
+      clearNameError();
+    }
+
+    if (!okConsent) {
+      $('consent-error').classList.remove('hidden');
+      $('consent-check').classList.add('invalid');
+      $('chk-consent').setAttribute('aria-invalid', 'true');
+    } else {
+      clearConsentError();
+    }
+
+    if (!okName) {
       try { nameInput.focus(); } catch (e) { /* noop */ }
       return;
     }
-    clearNameError();
+    if (!okConsent) {
+      var box = $('consent-check');
+      try {
+        if (box.scrollIntoView) box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        $('chk-consent').focus({ preventScroll: true });
+      } catch (e) { /* noop */ }
+      return;
+    }
 
     state.idx = 0;
     state.answers = [];
@@ -536,6 +603,12 @@
     $('name-error').classList.add('hidden');
     $('input-name').classList.remove('invalid');
     $('input-name').removeAttribute('aria-invalid');
+  }
+
+  function clearConsentError() {
+    $('consent-error').classList.add('hidden');
+    $('consent-check').classList.remove('invalid');
+    $('chk-consent').removeAttribute('aria-invalid');
   }
 
   /* =========================================================
@@ -658,18 +731,23 @@
     }
 
     var firstPct;
+    var band = false;
     if (tie) {
-      firstPct = (winner === first) ? 51 : 49;
+      /* 정확히 50:50 → 51:49로 부풀리지 않고 그대로 50%로 표시 */
+      firstPct = 50;
     } else {
       firstPct = Math.round(50 + (sum / 18) * 50);
       if (firstPct < 1) firstPct = 1;
       if (firstPct > 99) firstPct = 99;
+      /* 45~55% 구간은 두 성향을 함께 쓰는 '경계' 구간 */
+      band = (firstPct >= 45 && firstPct <= 55);
     }
 
     return {
       axis: axis,
       sum: sum,
       tie: tie,
+      band: band,
       winner: winner,
       first: first,
       second: second,
@@ -707,20 +785,35 @@
       var nm = document.createElement('span');
       nm.className = 'axis-name';
       nm.textContent = meta.label + ' · ' + meta.name;
+      if (a.band) {
+        var badge = document.createElement('span');
+        badge.className = 'band-badge';
+        badge.textContent = '경계';
+        badge.setAttribute('title', '45~55% 구간으로 두 성향을 유연하게 쓰는 편입니다');
+        nm.appendChild(badge);
+      }
       var pick = document.createElement('span');
-      pick.className = 'axis-pick';
+      pick.className = 'axis-pick' + (a.tie ? ' tie' : '');
       var w = document.createElement('span');
       w.className = 'win';
-      w.textContent = a.winner;
-      pick.appendChild(w);
-      pick.appendChild(document.createTextNode(' 쪽'));
+      if (a.tie) {
+        w.textContent = '50%';
+        pick.appendChild(w);
+        pick.appendChild(document.createTextNode(' · 균형'));
+      } else {
+        w.textContent = a.winner;
+        pick.appendChild(w);
+        pick.appendChild(document.createTextNode(' 쪽'));
+      }
       top.appendChild(nm);
       top.appendChild(pick);
 
       var bar = document.createElement('div');
       bar.className = 'axis-bar';
       bar.setAttribute('role', 'img');
-      bar.setAttribute('aria-label', meta.name + ' : ' + a.first + ' ' + a.firstPct + '%, ' + a.second + ' ' + a.secondPct + '%');
+      bar.setAttribute('aria-label', a.tie
+        ? meta.name + ' : 50% · 균형'
+        : meta.name + ' : ' + a.first + ' ' + a.firstPct + '%, ' + a.second + ' ' + a.secondPct + '%' + (a.band ? ' (경계)' : ''));
       var fa = document.createElement('div');
       fa.className = 'axis-fill a';
       fa.style.width = a.firstPct + '%';
@@ -733,10 +826,10 @@
       var legend = document.createElement('div');
       legend.className = 'axis-legend';
       var l1 = document.createElement('span');
-      l1.className = (a.winner === a.first) ? 'on' : '';
+      l1.className = (a.tie || a.winner === a.first) ? 'on' : '';
       l1.textContent = a.first + ' ' + a.firstPct + '%';
       var l2 = document.createElement('span');
-      l2.className = (a.winner === a.second) ? 'on' : '';
+      l2.className = (a.tie || a.winner === a.second) ? 'on' : '';
       l2.textContent = a.second + ' ' + a.secondPct + '%';
       legend.appendChild(l1);
       legend.appendChild(l2);
@@ -746,6 +839,28 @@
       wrap.appendChild(legend);
       box.appendChild(wrap);
     });
+  }
+
+  /* 정확히 50:50인 지표는 유형 코드를 대표 성향으로 정했다는 안내를 띄운다 */
+  function renderBalanceNote(axes) {
+    var note = $('balance-note');
+    var ties = ['EI', 'SN', 'TF', 'JP'].filter(function (k) { return axes[k].tie; });
+    if (!ties.length) {
+      note.classList.add('hidden');
+      note.textContent = '';
+      return;
+    }
+    var labels = ties.map(function (k) { return AXIS_META[k].label; }).join(', ');
+    var reps = ties.map(function (k) { return axes[k].winner; }).join(', ');
+    note.innerHTML = '';
+    var b = document.createElement('b');
+    b.textContent = '균형 지표 안내 · ';
+    note.appendChild(b);
+    note.appendChild(document.createTextNode(
+      labels + ' 지표가 50% · 균형입니다. 두 성향이 똑같이나타나 전체 유형 코드는 대표 성향(' + reps +
+      ')으로 적었지만, 실제로는 상황에 따라 두 성향을 모두 쓰는 편입니다.'
+    ));
+    note.classList.remove('hidden');
   }
 
   function fillList(id, items) {
@@ -771,6 +886,7 @@
     $('type-summary').textContent = r.type.summary;
 
     renderAxisBars(r.axes);
+    renderBalanceNote(r.axes);
     fillList('list-strengths', r.type.strengths);
     fillList('list-tips', r.type.tips);
     fillList('list-cautions', r.type.cautions);
@@ -786,7 +902,10 @@
   function axesLine() {
     var a = state.result.axes;
     return ['EI', 'SN', 'TF', 'JP'].map(function (k) {
-      return a[k].winner + ' ' + (a[k].winner === a[k].first ? a[k].firstPct : a[k].secondPct) + '%';
+      var x = a[k];
+      var pct = (x.winner === x.first) ? x.firstPct : x.secondPct;
+      var tag = x.tie ? ' 균형(대표 ' + x.winner + ')' : (x.band ? ' 경계' : '');
+      return x.winner + ' ' + pct + '%' + tag;
     }).join(' · ');
   }
 
@@ -849,7 +968,7 @@
     function settle(ok) {
       if (timer) window.clearTimeout(timer);
       if (ok) {
-        setSendStatus('done', '결과가 강사님께 전달되었습니다');
+        setSendStatus('done', '강사님께 결과 전송을 요청했습니다');
       } else {
         state.submitted = false;
         setSendStatus('fail', '결과 전송이 지연되고 있습니다');
@@ -925,6 +1044,9 @@
   $('input-name').addEventListener('input', function () {
     if ($('input-name').value.trim()) clearNameError();
   });
+  $('chk-consent').addEventListener('change', function () {
+    if ($('chk-consent').checked) clearConsentError();
+  });
   $('btn-prev').addEventListener('click', prevQuestion);
   $('send-retry').addEventListener('click', function () { state.submitted = false; submitResult(); });
   $('btn-copy').addEventListener('click', copyResult);
@@ -933,6 +1055,7 @@
     state.answers = [];
     state.result = null;
     state.submitted = false;
+    $('balance-note').classList.add('hidden');
     show('screen-start');
     scrollTop(false);
   });

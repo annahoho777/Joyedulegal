@@ -80,26 +80,6 @@
   .start-note{margin:12px 0 0;text-align:center;font-size:12.8px;color:#9c9ab6;font-weight:600;line-height:1.5}
   .start-note2{margin:14px 0 0;text-align:center;font-size:12.2px;color:#aba9c3;font-weight:600;line-height:1.6}
 
-  /* ---------- 개인정보 수집·이용 동의 ---------- */
-  .consent{margin:2px 0 16px;padding:14px 15px 13px;border:1px solid var(--line);border-radius:14px;background:#f8f7fe}
-  .consent-title{display:flex;align-items:center;gap:7px;margin:0 0 9px;font-size:13.5px;font-weight:800;color:#3a3560;letter-spacing:-.1px}
-  .consent-title .ic{flex:0 0 auto;width:20px;height:20px;border-radius:6px;background:#5a4bd8;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800}
-  .consent-list{list-style:none;margin:0;padding:0}
-  .consent-list li{position:relative;padding:0 0 0 9px;margin:0 0 5px;font-size:12.7px;line-height:1.55;font-weight:600;color:#6b6890;letter-spacing:-.15px}
-  .consent-list li:last-child{margin-bottom:0}
-  .consent-list li::before{content:"·";position:absolute;left:1px;top:0;color:#a49bf0;font-weight:800}
-  .consent-list b{color:#4c4877;font-weight:800}
-  .consent-check{position:relative;display:flex;align-items:flex-start;gap:9px;margin:12px 0 0;padding-top:12px;border-top:1px dashed #e2dff5;cursor:pointer}
-  .consent-check input{position:absolute;left:0;top:12px;width:24px;height:24px;margin:0;opacity:0;cursor:pointer}
-  .consent-check .cbox{flex:0 0 auto;width:24px;height:24px;border:1.5px solid #c6c2e6;border-radius:7px;background:#fff;display:grid;place-items:center;transition:background .15s,border-color .15s,box-shadow .15s}
-  .consent-check .cbox::after{content:"";width:12px;height:6.5px;border-left:2.6px solid #fff;border-bottom:2.6px solid #fff;border-radius:1px;transform:rotate(-45deg) translate(1px,-1px) scale(.5);opacity:0;transition:opacity .15s,transform .15s}
-  .consent-check input:checked + .cbox{background:#5a4bd8;border-color:#5a4bd8}
-  .consent-check input:checked + .cbox::after{opacity:1;transform:rotate(-45deg) translate(1px,-1px) scale(1)}
-  .consent-check input:focus-visible + .cbox{box-shadow:0 0 0 3px rgba(124,108,245,.25)}
-  .consent-check .ctext{font-size:13.6px;line-height:1.5;font-weight:800;color:#3a3560;letter-spacing:-.2px}
-  .consent-check.invalid .cbox{border-color:#e8503a;box-shadow:0 0 0 3px rgba(232,80,58,.12)}
-  .consent .field-error{margin:9px 0 0}
-
   /* ---------- 문항 ---------- */
   .quiz-head{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,rgba(243,242,252,.98) 62%,rgba(243,242,252,.86));padding:6px 2px 11px;margin-bottom:8px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
   .progress-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
@@ -206,30 +186,11 @@
       <input id="input-name" class="input" type="text" inputmode="text" placeholder="예: 홍길동" autocomplete="name" maxlength="20">
       <p id="name-error" class="field-error hidden">이름을 입력해 주세요.</p>
 
-      <label class="field-label" for="input-org">소속/부서 <span class="opt">선택</span></label>
-      <input id="input-org" class="input" type="text" placeholder="예: 조이교육컨설팅 교육팀" autocomplete="organization" maxlength="40">
-
-      <div class="consent">
-        <p class="consent-title"><span class="ic">✓</span>개인정보 수집·이용 안내</p>
-        <ul class="consent-list">
-          <li><b>수집 목적</b> 교육 진행 및 유형 통계 확인</li>
-          <li><b>수집 항목</b> 이름, 소속·부서, 진단 유형 및 응답 내용</li>
-          <li><b>보유·이용 기간</b> 교육 종료 및 결과 정리 후 파기</li>
-          <li><b>동의 거부 권리</b> 동의를 거부할 수 있으며, 거부 시 진단 이용이 제한됩니다.</li>
-        </ul>
-        <label class="consent-check" id="consent-check" for="chk-consent">
-          <input type="checkbox" id="chk-consent">
-          <span class="cbox" aria-hidden="true"></span>
-          <span class="ctext">개인정보 수집 및 이용에 동의합니다 <span class="req">(필수)</span></span>
-        </label>
-        <p id="consent-error" class="field-error hidden">개인정보 수집 및 이용에 동의해야 진단을 시작할 수 있습니다.</p>
-      </div>
-
       <button id="btn-start" class="btn btn-primary" type="button">진단 시작하기</button>
       <p class="start-note">문항에 정답은 없습니다. 지금의 나와 가장 가까운 답을 골라 주세요.</p>
     </div>
 
-    <p class="start-note2">결과는 교육 담당 강사님께 전송을 요청합니다 · 수집 항목: 이름, 소속/부서, 진단 유형, 응답 내용</p>
+    <p class="start-note2">결과는 교육 담당 강사님께 전송을 요청합니다 · 이름, 진단 유형, 응답 내용</p>
     <p class="foot">JOY EDUCATION CONSULTING</p>
   </section>
 
@@ -524,7 +485,7 @@
   /* =========================================================
      상태 · 유틸
      ========================================================= */
-  var state = { idx: 0, answers: [], name: '', org: '', result: null, submitted: false, locked: false };
+  var state = { idx: 0, answers: [], name: '', result: null, submitted: false, locked: false };
 
   function $(id) { return document.getElementById(id); }
 
@@ -553,39 +514,15 @@
   function startQuiz() {
     var nameInput = $('input-name');
     state.name = (nameInput.value || '').trim();
-    state.org = ($('input-org').value || '').trim();
 
-    var okName = !!state.name;
-    var okConsent = !!$('chk-consent').checked;
-
-    if (!okName) {
+    if (!state.name) {
       $('name-error').classList.remove('hidden');
       nameInput.classList.add('invalid');
       nameInput.setAttribute('aria-invalid', 'true');
-    } else {
-      clearNameError();
-    }
-
-    if (!okConsent) {
-      $('consent-error').classList.remove('hidden');
-      $('consent-check').classList.add('invalid');
-      $('chk-consent').setAttribute('aria-invalid', 'true');
-    } else {
-      clearConsentError();
-    }
-
-    if (!okName) {
       try { nameInput.focus(); } catch (e) { /* noop */ }
       return;
     }
-    if (!okConsent) {
-      var box = $('consent-check');
-      try {
-        if (box.scrollIntoView) box.scrollIntoView({ block: 'center', behavior: 'smooth' });
-        $('chk-consent').focus({ preventScroll: true });
-      } catch (e) { /* noop */ }
-      return;
-    }
+    clearNameError();
 
     state.idx = 0;
     state.answers = [];
@@ -603,12 +540,6 @@
     $('name-error').classList.add('hidden');
     $('input-name').classList.remove('invalid');
     $('input-name').removeAttribute('aria-invalid');
-  }
-
-  function clearConsentError() {
-    $('consent-error').classList.add('hidden');
-    $('consent-check').classList.remove('invalid');
-    $('chk-consent').removeAttribute('aria-invalid');
   }
 
   /* =========================================================
@@ -878,9 +809,7 @@
     state.result = r;
     state.submitted = false;
 
-    $('result-name').textContent = state.name
-      ? state.name + '님의 진단 결과' + (state.org ? ' · ' + state.org : '')
-      : '진단 결과' + (state.org ? ' · ' + state.org : '');
+    $('result-name').textContent = state.name ? state.name + '님의 진단 결과' : '진단 결과';
     $('type-badge').textContent = r.code;
     $('type-name').textContent = r.type.name;
     $('type-summary').textContent = r.type.summary;
@@ -932,7 +861,7 @@
 
     var pairs = [
       [FORM_FIELDS.name, state.name],
-      [FORM_FIELDS.org, state.org || '-'],
+      [FORM_FIELDS.org, ''],
       [FORM_FIELDS.type, r.code],
       [FORM_FIELDS.axes, axesLine()],
       [FORM_FIELDS.answers, answersLine()]
@@ -992,7 +921,7 @@
     var a = r.axes;
     var lines = [];
     lines.push('직장인 업무·성향 유형 진단 · 조이교육컨설팅');
-    lines.push('이름: ' + state.name + (state.org ? ' (' + state.org + ')' : ''));
+    lines.push('이름: ' + state.name);
     lines.push('유형: ' + r.code + ' · ' + r.type.name);
     lines.push('지표: ' + axesLine());
     lines.push('');
@@ -1043,9 +972,6 @@
   });
   $('input-name').addEventListener('input', function () {
     if ($('input-name').value.trim()) clearNameError();
-  });
-  $('chk-consent').addEventListener('change', function () {
-    if ($('chk-consent').checked) clearConsentError();
   });
   $('btn-prev').addEventListener('click', prevQuestion);
   $('send-retry').addEventListener('click', function () { state.submitted = false; submitResult(); });

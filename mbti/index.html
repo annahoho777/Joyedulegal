@@ -77,6 +77,11 @@
   .input:focus{border-color:#8b7ff5;background:#fff;box-shadow:0 0 0 3px rgba(124,108,245,.14)}
   .input.invalid{border-color:#e8503a;background:#fff8f6;box-shadow:0 0 0 3px rgba(232,80,58,.12)}
   .field-error{margin:-8px 0 14px;font-size:13.5px;font-weight:700;color:#d1402c}
+  .rank-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:15px}
+  .rank-chip{min-height:50px;padding:0 6px;border:1.5px solid var(--line);border-radius:13px;background:#fbfbfe;color:#3c3960;font-family:inherit;font-size:15px;font-weight:800;letter-spacing:-.3px;cursor:pointer;touch-action:manipulation;transition:border-color .16s,background .16s,box-shadow .16s,transform .1s}
+  .rank-chip:active{transform:scale(.99)}
+  .rank-chip.sel{border-color:#7c6cf5;background:#f4f2ff;box-shadow:0 0 0 3px rgba(124,108,245,.12);color:#312b6e}
+  .rank-chips.invalid .rank-chip{border-color:#e8b3a8}
   .start-note{margin:12px 0 0;text-align:center;font-size:12.8px;color:#9c9ab6;font-weight:600;line-height:1.5}
   .start-note2{margin:14px 0 0;text-align:center;font-size:12.2px;color:#aba9c3;font-weight:600;line-height:1.6}
 
@@ -182,15 +187,28 @@
     </div>
 
     <div class="card start-card">
-      <label class="field-label" for="input-name">이름 <span class="req">필수</span></label>
-      <input id="input-name" class="input" type="text" inputmode="text" placeholder="예: 홍길동" autocomplete="name" maxlength="20">
-      <p id="name-error" class="field-error hidden">이름을 입력해 주세요.</p>
+      <label class="field-label" for="input-name">닉네임 <span class="req">필수</span></label>
+      <input id="input-name" class="input" type="text" inputmode="text" placeholder="예: 닉네임 또는 별명" autocomplete="nickname" maxlength="20">
+      <p id="name-error" class="field-error hidden">닉네임을 입력해 주세요.</p>
+
+      <label class="field-label" for="input-team">소속(팀) <span class="req">필수</span></label>
+      <input id="input-team" class="input" type="text" inputmode="text" placeholder="예: 영업1팀, 인사팀" autocomplete="organization" maxlength="20">
+      <p id="team-error" class="field-error hidden">소속(팀)을 입력해 주세요.</p>
+
+      <span class="field-label" id="rank-label">직급 <span class="req">필수</span></span>
+      <div id="rank-chips" class="rank-chips" role="group" aria-labelledby="rank-label">
+        <button type="button" class="rank-chip" data-rank="사원·주임" aria-pressed="false">사원·주임</button>
+        <button type="button" class="rank-chip" data-rank="대리·과장" aria-pressed="false">대리·과장</button>
+        <button type="button" class="rank-chip" data-rank="차장·부장" aria-pressed="false">차장·부장</button>
+        <button type="button" class="rank-chip" data-rank="임원" aria-pressed="false">임원</button>
+      </div>
+      <p id="rank-error" class="field-error hidden">직급을 선택해 주세요.</p>
 
       <button id="btn-start" class="btn btn-primary" type="button">진단 시작하기</button>
       <p class="start-note">문항에 정답은 없습니다. 지금의 나와 가장 가까운 답을 골라 주세요.</p>
     </div>
 
-    <p class="start-note2">결과는 교육 담당 강사님께 전송을 요청합니다 · 이름, 진단 유형, 응답 내용</p>
+    <p class="start-note2">결과는 교육 담당 강사님께 전송을 요청합니다 · 닉네임, 소속(팀), 직급, 진단 유형, 응답 내용</p>
     <p class="foot">JOY EDUCATION CONSULTING</p>
   </section>
 
@@ -485,7 +503,7 @@
   /* =========================================================
      상태 · 유틸
      ========================================================= */
-  var state = { idx: 0, answers: [], name: '', result: null, submitted: false, locked: false };
+  var state = { idx: 0, answers: [], name: '', team: '', rank: '', result: null, submitted: false, locked: false };
 
   function $(id) { return document.getElementById(id); }
 
@@ -511,18 +529,53 @@
   /* =========================================================
      시작
      ========================================================= */
+  function setFieldInvalid(input, errId, on) {
+    $(errId).classList.toggle('hidden', !on);
+    if (input) {
+      input.classList.toggle('invalid', on);
+      if (on) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+    }
+  }
+
   function startQuiz() {
     var nameInput = $('input-name');
+    var teamInput = $('input-team');
     state.name = (nameInput.value || '').trim();
+    state.team = (teamInput.value || '').trim();
+
+    var focusTarget = null;
 
     if (!state.name) {
-      $('name-error').classList.remove('hidden');
-      nameInput.classList.add('invalid');
-      nameInput.setAttribute('aria-invalid', 'true');
-      try { nameInput.focus(); } catch (e) { /* noop */ }
+      setFieldInvalid(nameInput, 'name-error', true);
+      focusTarget = nameInput;
+    } else {
+      setFieldInvalid(nameInput, 'name-error', false);
+    }
+
+    if (!state.team) {
+      setFieldInvalid(teamInput, 'team-error', true);
+      if (!focusTarget) focusTarget = teamInput;
+    } else {
+      setFieldInvalid(teamInput, 'team-error', false);
+    }
+
+    if (!state.rank) {
+      $('rank-error').classList.remove('hidden');
+      $('rank-chips').classList.add('invalid');
+      if (!focusTarget) focusTarget = $('rank-chips').querySelector('.rank-chip');
+    } else {
+      $('rank-error').classList.add('hidden');
+      $('rank-chips').classList.remove('invalid');
+    }
+
+    if (focusTarget) {
+      try {
+        focusTarget.focus();
+        if (focusTarget.scrollIntoView) focusTarget.scrollIntoView({ block: 'center' });
+      } catch (e) { /* noop */ }
       return;
     }
-    clearNameError();
 
     state.idx = 0;
     state.answers = [];
@@ -537,9 +590,19 @@
   }
 
   function clearNameError() {
-    $('name-error').classList.add('hidden');
-    $('input-name').classList.remove('invalid');
-    $('input-name').removeAttribute('aria-invalid');
+    setFieldInvalid($('input-name'), 'name-error', false);
+  }
+
+  function clearTeamError() {
+    setFieldInvalid($('input-team'), 'team-error', false);
+  }
+
+  /* 소속(팀) / 직급 — 있는 값만 슬래시로 잇는다 */
+  function orgValue() {
+    var parts = [];
+    if (state.team) parts.push(state.team);
+    if (state.rank) parts.push(state.rank);
+    return parts.join(' / ');
   }
 
   /* =========================================================
@@ -861,7 +924,7 @@
 
     var pairs = [
       [FORM_FIELDS.name, state.name],
-      [FORM_FIELDS.org, ''],
+      [FORM_FIELDS.org, orgValue()],
       [FORM_FIELDS.type, r.code],
       [FORM_FIELDS.axes, axesLine()],
       [FORM_FIELDS.answers, answersLine()]
@@ -921,7 +984,9 @@
     var a = r.axes;
     var lines = [];
     lines.push('직장인 업무·성향 유형 진단 · 조이교육컨설팅');
-    lines.push('이름: ' + state.name);
+    lines.push('닉네임: ' + state.name);
+    if (state.team) lines.push('소속(팀): ' + state.team);
+    if (state.rank) lines.push('직급: ' + state.rank);
     lines.push('유형: ' + r.code + ' · ' + r.type.name);
     lines.push('지표: ' + axesLine());
     lines.push('');
@@ -967,11 +1032,28 @@
      이벤트 연결
      ========================================================= */
   $('btn-start').addEventListener('click', startQuiz);
-  $('input-name').addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') { e.preventDefault(); startQuiz(); }
+  ['input-name', 'input-team'].forEach(function (id) {
+    $(id).addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); startQuiz(); }
+    });
   });
   $('input-name').addEventListener('input', function () {
     if ($('input-name').value.trim()) clearNameError();
+  });
+  $('input-team').addEventListener('input', function () {
+    if ($('input-team').value.trim()) clearTeamError();
+  });
+  Array.prototype.slice.call($('rank-chips').querySelectorAll('.rank-chip')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.rank = btn.getAttribute('data-rank') || '';
+      Array.prototype.slice.call($('rank-chips').querySelectorAll('.rank-chip')).forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('sel', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      $('rank-error').classList.add('hidden');
+      $('rank-chips').classList.remove('invalid');
+    });
   });
   $('btn-prev').addEventListener('click', prevQuestion);
   $('send-retry').addEventListener('click', function () { state.submitted = false; submitResult(); });

@@ -727,6 +727,7 @@
      6. 모달 기초
      ------------------------------------------------------------------ */
   const modalStack = [];
+  let suppressingPop = false;
 
   function openModal(html, opts) {
     opts = opts || {};
@@ -736,7 +737,8 @@
     root.appendChild(wrap);
     document.body.classList.add('modal-open');
     modalStack.push(wrap);
-    if (modalStack.length === 1) {
+    // 이미 모달용 엔트리 위에 있으면 또 쌓지 않아요(뒤로가기 한 번에 모든 창을 닫기 위함)
+    if (!(history.state && history.state.jbModal)) {
       try { history.pushState({ jbModal: 1 }, ''); } catch (e) { /* ignore */ }
     }
     wrap.addEventListener('click', function (e) {
@@ -759,19 +761,26 @@
     if (!modalStack.length) {
       document.body.classList.remove('modal-open');
       if (history.state && history.state.jbModal) {
-        try { history.back(); } catch (e) { /* ignore */ }
+        suppressingPop = true;
+        try { history.back(); } catch (e) { suppressingPop = false; }
       }
     }
   }
 
   window.addEventListener('popstate', function () {
-    if (!modalStack.length) return;
-    while (modalStack.length) {
-      const w = modalStack.pop();
-      w.remove();
-      if (w._onClose) { try { w._onClose(); } catch (e) { /* ignore */ } }
+    if (suppressingPop) {
+      suppressingPop = false;
     }
-    document.body.classList.remove('modal-open');
+    if (modalStack.length) {
+      while (modalStack.length) {
+        const w = modalStack.pop();
+        w.remove();
+        if (w._onClose) { try { w._onClose(); } catch (e) { /* ignore */ } }
+      }
+      document.body.classList.remove('modal-open');
+    }
+    // 모달을 닫으며 바뀈 히스토리 엔트리에 보드 주소를 다시 맞춰 둡니다
+    applyDesiredUrl();
   });
 
   function modalHead(title) {

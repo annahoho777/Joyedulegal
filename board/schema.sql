@@ -167,6 +167,13 @@ create policy "likes read"   on public.likes for select using (true);
 create policy "likes insert" on public.likes for insert with check (true);
 create policy "likes delete" on public.likes for delete using (true);
 
+-- 익명(anon) 사용자에게 테이블 권한 부여 (Supabase 기본 권한이 없는 경우 대비)
+grant select, insert, update, delete on public.boards   to anon, authenticated;
+grant select, insert, update, delete on public.columns  to anon, authenticated;
+grant select, insert, update, delete on public.cards    to anon, authenticated;
+grant select, insert, update, delete on public.comments to anon, authenticated;
+grant select, insert, update, delete on public.likes    to anon, authenticated;
+
 -- ----------------------------------------------------------------------------
 -- 5. 스토리지 버킷 (사진 · 동영상 · 파일)
 -- ----------------------------------------------------------------------------

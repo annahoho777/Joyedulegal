@@ -17,7 +17,7 @@
   }, window.JOY_BOARD_CONFIG || {});
 
   const OWNER = '조안나';
-  const SUPABASE_CDN = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
+  const SUPABASE_CDN = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
   const APP_NAME = '조이 보드';
 
   const CARD_COLORS = ['#ffffff', '#fff3b8', '#ffdbe5', '#d9f2e3', '#dcecff', '#ece0ff', '#ffe3cf'];
@@ -2253,7 +2253,7 @@
         '<hr class="sep">' +
         '<div class="field"><label>Supabase 연결 <span>(선택)</span></label>' +
           '<input id="stSbUrl" type="text" value="' + esc(c.url) + '" placeholder="https://xxxx.supabase.co" style="margin-bottom:8px">' +
-          '<input id="stSbKey" type="text" value="' + esc(c.key) + '" placeholder="anon public key" autocomplete="off">' +
+          '<input id="stSbKey" type="text" value="' + esc(c.key) + '" placeholder="anon public 키 또는 publishable 키" autocomplete="off">' +
           '<button class="btn small" id="stSbSave" style="margin-top:9px">저장 후 새로고침</button>' +
           '<p class="hint">Supabase → SQL Editor에서 <b>schema.sql</b>을 먼저 실행해 주세요. ' +
           '키를 비우면 데모 모드로 돌아갑니다.</p>' +

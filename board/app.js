@@ -1456,7 +1456,7 @@
           }).join('') +
         '</div></div>' +
         '<div class="field"><label>이름 <span>(선택)</span></label>' +
-          '<input id="cpAuthor" type="text" value="' + esc(c.author && c.author !== OWNER ? c.author : (myName() || '')) + '" placeholder="익명" maxlength="20"></div>' +
+          '<input id="cpAuthor" type="text" value="' + esc(isEdit ? (c.author || '') : (myName() || (isAdmin() ? OWNER : ''))) + '" placeholder="익명" maxlength="20"></div>' +
       '</div>' +
       '<div class="modal-foot">' +
         '<button class="btn" data-close>취소</button>' +

@@ -768,6 +768,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- 반응형 ---------- */
 @media (min-width: 760px) {
+  .select-bar { left: 50%; right: auto; transform: translateX(-50%); width: min(560px, 92vw); }
   :root { --col-w: 300px; }
   .dash { max-width: 880px; margin: 0 auto; }
   .dash .fab { bottom: 26px; }

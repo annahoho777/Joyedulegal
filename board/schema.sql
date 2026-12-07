@@ -90,6 +90,13 @@ create index if not exists idx_comments_card  on public.comments (card_id);
 create index if not exists idx_likes_board    on public.likes    (board_id);
 create index if not exists idx_likes_card     on public.likes    (card_id);
 
+-- 삭제(DELETE) 이벤트도 Realtime에서 행 정보를 실어 보내려면 REPLICA IDENTITY FULL이 필요합니다.
+alter table public.boards   replica identity full;
+alter table public.columns  replica identity full;
+alter table public.cards    replica identity full;
+alter table public.comments replica identity full;
+alter table public.likes    replica identity full;
+
 -- ----------------------------------------------------------------------------
 -- 3. boards.updated_at 자동 갱신
 -- ----------------------------------------------------------------------------

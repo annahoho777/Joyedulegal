@@ -18,8 +18,8 @@
    ========================================================================== */
 
 window.JOY_BOARD_CONFIG = {
-  SUPABASE_URL: '',
-  SUPABASE_ANON_KEY: '',
+  SUPABASE_URL: 'https://peurtezdswuigbydogum.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_aGanIH4ygGdhQ7PSLtLEGg_ZzaB2UYM',
   ADMIN_PIN: '1234',
   STORAGE_BUCKET: 'board-files'
 };

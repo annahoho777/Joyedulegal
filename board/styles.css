@@ -317,6 +317,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .bt-actions { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
 .board-top .icon-btn { color: var(--ink); }
+.board-top .wide-only { display: none; }
 .board-top .pill { background: rgba(128, 134, 148, .15); color: var(--ink); }
 
 .board-body {
@@ -769,6 +770,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* ---------- 반응형 ---------- */
 @media (min-width: 760px) {
   .select-bar { left: 50%; right: auto; transform: translateX(-50%); width: min(560px, 92vw); }
+  .board-top .wide-only { display: inline-flex; }
   :root { --col-w: 300px; }
   .dash { max-width: 880px; margin: 0 auto; }
   .dash .fab { bottom: 26px; }

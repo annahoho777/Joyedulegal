@@ -1180,6 +1180,7 @@
           '</div>' +
           '<div class="bt-actions">' +
             '<button class="avatar-btn" data-act="my-name" aria-label="내 이름">' + esc(initials(myName() || '?')) + '</button>' +
+            (admin ? '<button class="icon-btn wide-only" data-act="export" aria-label="내보내기" title="CSV · 인쇄로 내보내기">' + I.download + '</button>' : '') +
             '<button class="icon-btn" data-act="share" aria-label="공유">' + I.share + '</button>' +
             (admin ? '<button class="icon-btn" data-act="board-menu" aria-label="보드 메뉴">' + I.dots + '</button>' : '') +
           '</div>' +
@@ -2350,6 +2351,10 @@
 
       case 'share':
         openShare();
+        break;
+
+      case 'export':
+        openExport();
         break;
 
       case 'my-name':

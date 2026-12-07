@@ -938,6 +938,11 @@
   async function boot() {
     deviceId();
     const q = new URLSearchParams(location.search);
+    if (q.get('resetpin') === '1') {
+      localStorage.removeItem(LSKEY.pin);
+      setUrl({ resetpin: null });
+      toast('관리자 PIN을 기본값 1234로 되돌렸어요.');
+    }
     const boardId = q.get('b');
     await initStore();
 
@@ -972,7 +977,9 @@
               '<input id="pinInput" inputmode="numeric" maxlength="6" type="password" placeholder="PIN 입력" autocomplete="off">' +
               '<button class="btn primary" id="pinGo">들어가기</button>' +
             '</div>' +
-            '<p class="hint">처음 기본 PIN은 <b>1234</b>예요. 들어간 뒤 <b>설정</b>에서 바꿀 수 있어요.</p>' +
+            (localStorage.getItem(LSKEY.pin)
+              ? '<p class="hint">PIN을 잊으셨다면 주소 뒤에 <b>?resetpin=1</b>을 붙여 다시 열면 기본값 <b>1234</b>로 되돌릴 수 있어요.</p>'
+              : '<p class="hint">처음 기본 PIN은 <b>1234</b>예요. 들어간 뒤 <b>설정</b>에서 바꿀 수 있어요.</p>') +
           '</div>' +
           '<p class="hint" style="margin:0">수강생은 PIN 없이 선생님이 보내드린 <b>보드 링크</b>로 바로 들어옵니다.</p>' +
         '</div>' +
@@ -2256,7 +2263,7 @@
           '<input id="stSbKey" type="text" value="' + esc(c.key) + '" placeholder="anon public 키 또는 publishable 키" autocomplete="off">' +
           '<button class="btn small" id="stSbSave" style="margin-top:9px">저장 후 새로고침</button>' +
           '<p class="hint">Supabase → SQL Editor에서 <b>schema.sql</b>을 먼저 실행해 주세요. ' +
-          '키를 비우면 데모 모드로 돌아갑니다.</p>' +
+          '키를 비우면 데모 모드로 돌아갑니다. 데모 보드는 Supabase로 옮겨지지 않아요.</p>' +
         '</div>' +
         '<hr class="sep">' +
         '<div class="field"><label>데모 데이터</label>' +

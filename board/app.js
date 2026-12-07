@@ -883,14 +883,28 @@
     if (b) b.remove();
   }
 
+  let desiredUrl = null;
+  let urlTimers = [];
+
   function setUrl(params) {
+    desiredUrl = Object.assign({}, desiredUrl || {}, params);
+    applyDesiredUrl();
+    // 모달을 닫으며 history.back()이 뒤늦게 실행되는 경우가 있어, 몇 번 더 맞춰 둡니다.
+    urlTimers.forEach(clearTimeout);
+    urlTimers = [];
+    [60, 200, 600].forEach(function (ms) { urlTimers.push(setTimeout(applyDesiredUrl, ms)); });
+  }
+
+  function applyDesiredUrl() {
+    if (!desiredUrl) return;
     try {
       const u = new URL(location.href);
-      Object.keys(params).forEach(function (k) {
-        if (params[k] == null || params[k] === '') u.searchParams.delete(k);
-        else u.searchParams.set(k, params[k]);
+      Object.keys(desiredUrl).forEach(function (k) {
+        const v = desiredUrl[k];
+        if (v == null || v === '') u.searchParams.delete(k);
+        else u.searchParams.set(k, v);
       });
-      history.replaceState(history.state, '', u.toString());
+      if (u.toString() !== location.href) history.replaceState(history.state, '', u.toString());
     } catch (e) { /* ignore */ }
   }
 
@@ -1261,6 +1275,16 @@
     const m = String(url || '').match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{6,})/);
     return m ? m[1] : null;
   }
+
+  function safeHref(u) {
+    const s = String(u || '').trim();
+    return /^https?:\/\//i.test(s) ? s : '#';
+  }
+
+  function safeMedia(u) {
+    const s = String(u || '').trim();
+    return /^(https?:|data:|blob:)/i.test(s) ? s : '';
+  }
   function domainOf(url) {
     try { return new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return String(url || ''); }
   }
@@ -1273,20 +1297,20 @@
     const text = c.body ? '<div class="card-text">' + esc(c.body) + '</div>' : '';
 
     if (c.type === 'image') {
-      const u = fileUrl(c);
+      const u = safeMedia(fileUrl(c));
       return '<div class="card-media" data-act="lightbox" data-src="' + esc(u) + '" role="button" tabindex="0">' +
           '<img src="' + esc(u) + '" alt="' + esc(c.title || c.file_name || '사진') + '" loading="lazy">' +
         '</div>' + ((title || text) ? '<div class="card-extra">' + title + text + '</div>' : '');
     }
 
     if (c.type === 'video') {
-      const u = fileUrl(c);
+      const u = safeMedia(fileUrl(c));
       return '<div class="card-media"><video src="' + esc(u) + '" controls playsinline preload="metadata"></video></div>' +
         ((title || text) ? '<div class="card-extra">' + title + text + '</div>' : '');
     }
 
     if (c.type === 'file') {
-      const u = fileUrl(c);
+      const u = safeMedia(fileUrl(c));
       return '<a class="file-row" href="' + esc(u) + '" download="' + esc(c.file_name || '') + '" target="_blank" rel="noopener">' +
           '<span class="file-icon">' + I.file + '</span>' +
           '<span class="file-meta"><span class="file-name">' + esc(c.file_name || c.title || '첨부파일') + '</span>' +
@@ -1571,7 +1595,7 @@
       modalHead(card.title || TYPE_LABEL[card.type] || '카드') +
       '<div class="modal-body" id="detailBody"></div>' +
       '<div class="modal-foot"><button class="btn" data-close>닫기</button>' +
-        (card.type === 'link' && card.url ? '<a class="btn primary auto" href="' + esc(card.url) + '" target="_blank" rel="noopener">링크 열기</a>' : '') +
+        (card.type === 'link' && card.url ? '<a class="btn primary auto" href="' + esc(safeHref(card.url)) + '" target="_blank" rel="noopener">링크 열기</a>' : '') +
       '</div>',
       { cls: 'wide' }
     );
@@ -1595,7 +1619,7 @@
     if (card.type === 'image' && u) media = '<div class="card-detail-media"><img src="' + esc(u) + '" alt=""></div>';
     if (card.type === 'video' && u) media = '<div class="card-detail-media"><video src="' + esc(u) + '" controls playsinline></video></div>';
     if (card.type === 'file' && u) {
-      media = '<a class="file-row" href="' + esc(u) + '" download="' + esc(card.file_name || '') + '" target="_blank" rel="noopener" style="padding:0 0 14px">' +
+      media = '<a class="file-row" href="' + esc(safeMedia(u)) + '" download="' + esc(card.file_name || '') + '" target="_blank" rel="noopener" style="padding:0 0 14px">' +
         '<span class="file-icon">' + I.file + '</span><span class="file-meta">' +
         '<span class="file-name">' + esc(card.file_name || '첨부파일') + '</span>' +
         '<span class="file-size">' + esc(fmtBytes(card.file_size)) + '</span></span></a>';

@@ -672,7 +672,11 @@
       return n;
     },
 
-    async copyColumn(column, cards, targetBoardId) {
+    async copyColumn(column, cards, targetBoardId, wall) {
+      if (wall) {
+        const n = await api.copyCards(cards, targetBoardId, null);
+        return { column: null, count: n };
+      }
       const newCol = await api.addColumn(targetBoardId, column.title);
       const n = await api.copyCards(cards, targetBoardId, newCol.id);
       return { column: newCol, count: n };
@@ -953,6 +957,10 @@
         (demo
           ? '<div class="demo-banner">지금은 <b>데모 모드</b>예요 — 서버 연결 없이 이 브라우저에만 저장되며, 실제 수업에 쓰려면 Supabase를 연결해 주세요.</div>' +
             '<div class="landing-links"><button id="demoEnter">데모 보드 먼저 둘러보기 →</button></div>'
+          : '') +
+        (state.storeError
+          ? '<div class="demo-banner" style="background:rgba(240,57,122,.12);border-color:rgba(240,57,122,.28);color:#ffc3d6">' +
+            'Supabase에 연결하지 못했어요 — ' + esc(state.storeError) + '<br>관리자로 들어가 <b>설정</b>에서 연결을 확인해 주세요.</div>'
           : '') +
       '</div></div>';
 
@@ -1285,12 +1293,12 @@
             'style="background-image:url(\'https://i.ytimg.com/vi/' + esc(yt) + '/hqdefault.jpg\')">' +
             '<span class="play"><span>' + I.play + '</span></span>' +
           '</div>' +
-          '<a class="link-body" href="' + esc(c.url) + '" target="_blank" rel="noopener">' +
+          '<a class="link-body" href="' + esc(safeHref(c.url)) + '" target="_blank" rel="noopener">' +
             '<span class="link-meta"><span class="link-title">' + esc(c.title || 'YouTube 영상') + '</span>' +
             '<span class="link-domain">' + esc(dom) + '</span></span>' +
           '</a>' + (text ? '<div style="padding:0 14px 12px">' + text + '</div>' : '');
       }
-      return '<a class="link-body" href="' + esc(c.url) + '" target="_blank" rel="noopener">' +
+      return '<a class="link-body" href="' + esc(safeHref(c.url)) + '" target="_blank" rel="noopener">' +
           '<span class="link-favicon"><img src="' + esc(faviconFor(dom)) + '" alt="" loading="lazy" ' +
             'onerror="this.style.display=\'none\'"></span>' +
           '<span class="link-meta">' +
@@ -1331,7 +1339,7 @@
       return;
     }
     if (!sb) return;
-    channel = sb.channel('board-' + state.boardId)
+    channel = sb.channel('board-' + state.boardId, { config: { presence: { key: deviceId() } } })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'cards', filter: 'board_id=eq.' + state.boardId }, scheduleRefresh)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'comments', filter: 'board_id=eq.' + state.boardId }, scheduleRefresh)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'likes', filter: 'board_id=eq.' + state.boardId }, scheduleRefresh)
@@ -1584,7 +1592,7 @@
         '<span class="file-size">' + esc(fmtBytes(card.file_size)) + '</span></span></a>';
     }
     if (card.type === 'link' && card.url) {
-      media = '<a class="link-body" href="' + esc(card.url) + '" target="_blank" rel="noopener" style="padding:0 0 14px">' +
+      media = '<a class="link-body" href="' + esc(safeHref(card.url)) + '" target="_blank" rel="noopener" style="padding:0 0 14px">' +
         '<span class="link-favicon"><img src="' + esc(faviconFor(domainOf(card.url))) + '" alt=""></span>' +
         '<span class="link-meta"><span class="link-title">' + esc(card.title || domainOf(card.url)) + '</span>' +
         '<span class="link-domain">' + esc(card.url) + '</span></span></a>';
@@ -1800,7 +1808,7 @@
       btn.textContent = '복사 중…';
       try {
         if (payload.kind === 'column') {
-          await api.copyColumn(payload.column, payload.cards, target);
+          await api.copyColumn(payload.column, payload.cards, target, targetBoard.layout === 'wall');
           toast('칼럼과 카드 ' + payload.cards.length + '개를 복사했어요.');
         } else {
           let colId = targetCol;
@@ -2263,11 +2271,15 @@
      12. 이벤트 위임
      ------------------------------------------------------------------ */
   document.addEventListener('click', function (e) {
+    // 선택(복사) 모드에서는 카드 어디를 눌러도 선택 토글 — 링크 이동도 막아요
+    if (state.select.on) {
+      const picked = e.target.closest('.card');
+      if (picked) { e.preventDefault(); toggleSelect(picked.getAttribute('data-card')); return; }
+    }
     const actEl = e.target.closest('[data-act]');
     if (!actEl) {
       const card = e.target.closest('.card');
       if (!card || e.target.closest('button,a,video,iframe,input,textarea')) return;
-      if (state.select.on) { toggleSelect(card.getAttribute('data-card')); return; }
       openCardDetail(card.getAttribute('data-card'));
       return;
     }
@@ -2538,45 +2550,65 @@
   }
 
   async function duplicateBoardFlow(b) {
-    const title = await askText({
-      title: '보드 통째로 복제',
-      label: '새 보드 이름', value: b.title + ' 복사',
-      placeholder: '예: 26 AI (PC실습반)-한국공학대',
-      hint: '칼럼 구조와 카드(안내·프롬프트 포함)가 그대로 복사돼요. 좋아요·댓글은 새 보드에 담기지 않습니다.',
-      confirm: '복제'
-    });
-    if (!title) return;
-    try {
-      const src = await api.boardData(b.id);
-      if (!src) throw new Error('원본 보드를 읽지 못했어요.');
-      const created = await api.createBoard({
-        title: title, description: src.board.description || '',
-        layout: src.board.layout, theme: src.board.theme,
-        background: src.board.background, cover: src.board.cover
-      });
-      const colMap = {};
-      for (let i = 0; i < src.columns.length; i++) {
-        const nc = await api.addColumn(created.id, src.columns[i].title);
-        colMap[src.columns[i].id] = nc.id;
-      }
-      for (let j = 0; j < src.cards.length; j++) {
-        const c = src.cards[j];
-        await api.addCard({
-          board_id: created.id,
-          column_id: c.column_id ? colMap[c.column_id] || null : null,
-          type: c.type, title: c.title || '', body: c.body || '',
-          url: c.url || null, file_path: c.file_path || null,
-          file_name: c.file_name || null, file_size: c.file_size || null,
-          color: c.color || '#ffffff', author: c.author || OWNER,
-          owner_id: deviceId(), position: j
+    const wrap = openModal(
+      modalHead('보드 통째로 복제') +
+      '<div class="modal-body">' +
+        '<p class="copy-lead">‘' + esc(b.title) + '’의 칼럼 구조와 카드를 새 보드로 복사해요. 업체별로 꺼내 쓰기 좋아요.</p>' +
+        '<div class="field"><label>새 보드 이름</label>' +
+          '<input id="dupTitle" type="text" value="' + esc(b.title + ' 복사') + '" maxlength="80"></div>' +
+        '<label class="check-row"><input type="checkbox" id="dupCards" checked>' +
+          '<span>카드도 함께 복사</span></label>' +
+        '<p class="hint">끄면 칼럼 구조만 복사돼요(지난 수업의 수강생 글을 빼고 새로 시작할 때). 좋아요·댓글은 새 보드에 담기지 않습니다.</p>' +
+      '</div>' +
+      '<div class="modal-foot"><button class="btn" data-close>취소</button>' +
+        '<button class="btn primary" id="dupGo">복제</button></div>'
+    );
+    setTimeout(function () { const t = $('#dupTitle', wrap); if (t) t.focus(); }, 80);
+
+    $('#dupGo', wrap).addEventListener('click', async function () {
+      const title = ($('#dupTitle', wrap).value || '').trim();
+      const withCards = $('#dupCards', wrap).checked;
+      if (!title) { toast('새 보드 이름을 적어 주세요.', 'err'); return; }
+      const btn = $('#dupGo', wrap);
+      btn.disabled = true;
+      btn.textContent = '복제 중…';
+      try {
+        const src = await api.boardData(b.id);
+        if (!src) throw new Error('원본 보드를 읽지 못했어요.');
+        const created = await api.createBoard({
+          title: title, description: src.board.description || '',
+          layout: src.board.layout, theme: src.board.theme,
+          background: src.board.background, cover: src.board.cover
         });
+        const colMap = {};
+        for (let i = 0; i < src.columns.length; i++) {
+          const nc = await api.addColumn(created.id, src.columns[i].title);
+          colMap[src.columns[i].id] = nc.id;
+        }
+        if (withCards) {
+          for (let j = 0; j < src.cards.length; j++) {
+            const c = src.cards[j];
+            await api.addCard({
+              board_id: created.id,
+              column_id: c.column_id ? colMap[c.column_id] || null : null,
+              type: c.type, title: c.title || '', body: c.body || '',
+              url: c.url || null, file_path: c.file_path || null,
+              file_name: c.file_name || null, file_size: c.file_size || null,
+              color: c.color || '#ffffff', author: c.author || OWNER,
+              owner_id: deviceId(), position: j
+            });
+          }
+        }
+        closeModal(wrap);
+        toast('‘' + title + '’ 보드를 만들었어요.');
+        setUrl({ b: created.id });
+        openBoard(created.id, true);
+      } catch (err) {
+        toast(err.message || '복제하지 못했어요.', 'err');
+        btn.disabled = false;
+        btn.textContent = '복제';
       }
-      toast('‘' + title + '’ 보드를 만들었어요.');
-      setUrl({ b: created.id });
-      openBoard(created.id, true);
-    } catch (err) {
-      toast(err.message || '복제하지 못했어요.', 'err');
-    }
+    });
   }
 
   function openNewBoard() {

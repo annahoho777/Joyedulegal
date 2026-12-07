@@ -270,6 +270,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 .fab:active { transform: scale(.94); }
 .fab .icon { width: 28px; height: 28px; }
 
+/* 대시보드의 + 버튼은 하단 탭바 위에 놓습니다 */
+.dash .fab { bottom: calc(88px + var(--safe-b)); }
+
 .bottom-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
   display: flex; justify-content: space-around; align-items: center;
@@ -293,7 +296,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   padding-bottom: calc(90px + var(--safe-b));
   transition: background .2s ease;
 }
-.board.theme-dark { --ink: #f4f5f7; --muted: #9aa3b2; --line: rgba(255, 255, 255, .1); }
+.board.theme-dark { --ink: #f4f5f7; --muted: #9aa3b2; --line: rgba(255, 255, 255, .1); --col-head: #08090c; }
 
 .board-top {
   position: sticky; top: 0; z-index: 25;
@@ -754,10 +757,19 @@ ul { margin: 0; padding: 0; list-style: none; }
   .export-grid { grid-template-columns: 1fr; }
 }
 
+/* 복제 옵션 */
+.check-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; border-radius: 12px; background: #f6f7fa;
+  font-size: 14.5px; font-weight: 700; color: #2c2f36; cursor: pointer;
+}
+.check-row input { width: 18px; height: 18px; accent-color: var(--accent); }
+
 /* ---------- 반응형 ---------- */
 @media (min-width: 760px) {
   :root { --col-w: 300px; }
   .dash { max-width: 880px; margin: 0 auto; }
+  .dash .fab { bottom: 26px; }
   .board-body { padding: 18px 24px 60px; gap: 16px; }
   .wall { padding: 18px 24px 60px; columns: 320px; }
   .bt-title h1 { font-size: 20px; }

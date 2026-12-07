@@ -1275,7 +1275,7 @@
           I.heart + '<span class="like-n">' + (likeN || '') + '</span></button>' +
         '<button class="card-act" data-act="comments" data-card="' + c.id + '" aria-label="댓글">' +
           I.comment + '<span>' + (cmtN || '') + '</span></button>' +
-        (copyable ? '<button class="card-act mini" data-act="copy-card" data-card="' + c.id + '" aria-label="글 복사" title="글 복사">' + I.copy + '</button>' : '') +
+        (copyable ? '<button class="card-act mini copy-act" data-act="copy-card" data-card="' + c.id + '" aria-label="글 복사" title="글 복사">' + I.copy + '</button>' : '') +
         (hasFile ? '<button class="card-act mini" data-act="save-file" data-card="' + c.id + '" aria-label="파일 저장" title="파일 저장">' + I.download + '</button>' : '') +
         '<span class="card-author">' + esc(c.author || '익명') + '</span>' +
         (canManage && !selecting ? '<button class="card-act menu" data-act="card-menu" data-card="' + c.id + '" aria-label="카드 메뉴">' + I.dots + '</button>' : '') +

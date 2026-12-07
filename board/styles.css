@@ -434,6 +434,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .card-act.menu .icon { width: 18px; height: 18px; }
 .card-act.mini { padding: 0 5px; }
 .card-act.mini .icon { width: 17px; height: 17px; }
+.card-act.copy-act { color: var(--accent); background: rgba(240, 57, 122, .09); }
+.card-act.copy-act:hover { background: rgba(240, 57, 122, .16); }
 
 /* 카드 복사·저장 */
 .detail-actions { display: flex; gap: 8px; margin: 0 0 14px; }

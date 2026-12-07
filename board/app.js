@@ -1263,6 +1263,8 @@
     const canManage = isAdmin() || mine;
     const selecting = state.select.on;
     const picked = state.select.ids.has(c.id);
+    const copyable = canCopyCard(c);
+    const hasFile = hasCardFile(c);
 
     return '<article class="card' + (selecting ? ' selectable' : '') + (picked ? ' sel' : '') +
       '" data-card="' + c.id + '" style="--card-bg:' + esc(c.color || '#ffffff') + '">' +
@@ -1273,6 +1275,8 @@
           I.heart + '<span class="like-n">' + (likeN || '') + '</span></button>' +
         '<button class="card-act" data-act="comments" data-card="' + c.id + '" aria-label="댓글">' +
           I.comment + '<span>' + (cmtN || '') + '</span></button>' +
+        (copyable ? '<button class="card-act mini" data-act="copy-card" data-card="' + c.id + '" aria-label="글 복사" title="글 복사">' + I.copy + '</button>' : '') +
+        (hasFile ? '<button class="card-act mini" data-act="save-file" data-card="' + c.id + '" aria-label="파일 저장" title="파일 저장">' + I.download + '</button>' : '') +
         '<span class="card-author">' + esc(c.author || '익명') + '</span>' +
         (canManage && !selecting ? '<button class="card-act menu" data-act="card-menu" data-card="' + c.id + '" aria-label="카드 메뉴">' + I.dots + '</button>' : '') +
       '</div>' +
@@ -1596,7 +1600,7 @@
     });
   }
 
-  function openCardDetail(cardId) {
+  function openCardDetail(cardId, focusComments) {
     const card = state.bd.cards.filter(function (c) { return c.id === cardId; })[0];
     if (!card) return;
     const wrap = openModal(
@@ -1610,6 +1614,14 @@
     state.detail = { cardId: cardId, wrap: wrap };
     wrap._onClose = function () { state.detail = null; };
     renderDetailBody(wrap, cardId);
+    if (focusComments) {
+      setTimeout(function () {
+        const ta = $('#cmtInput', wrap);
+        if (!ta) return;
+        try { ta.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { /* ignore */ }
+        ta.focus();
+      }, 120);
+    }
   }
 
   function renderDetailBody(wrap, cardId) {
@@ -1639,7 +1651,15 @@
         '<span class="link-domain">' + esc(card.url) + '</span></span></a>';
     }
 
-    body.innerHTML = media +
+    const actions =
+      '<div class="detail-actions">' +
+        (canCopyCard(card) ? '<button class="btn small primary copy-cta" data-act="copy-card" data-card="' + card.id + '">' +
+          I.copy + '글 복사</button>' : '') +
+        (hasCardFile(card) ? '<button class="btn small save-cta" data-act="save-file" data-card="' + card.id + '">' +
+          I.download + '파일 저장</button>' : '') +
+      '</div>';
+
+    body.innerHTML = media + actions +
       (card.title ? '<h3 style="font-size:19px;margin-bottom:8px">' + esc(card.title) + '</h3>' : '') +
       (card.body ? '<div class="detail-text">' + esc(card.body) + '</div>' : '') +
       '<div class="detail-meta">' + esc(card.author || '익명') + ' · ' + esc(fmtDateTime(card.created_at)) +
@@ -2081,22 +2101,100 @@
   }
 
   function copyText(text) {
+    copyToClipboard(text, '링크를 복사했어요.', '복사하지 못했어요. 주소를 길게 눌러 복사해 주세요.');
+  }
+
+  function copyToClipboard(text, okMsg, failMsg) {
+    const done = function () { toast(okMsg || '복사했어요.'); };
+    const fail = function () { if (failMsg) toast(failMsg, 'err'); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast('링크를 복사했어요.'); },
-        function () { fallbackCopy(text); });
-    } else fallbackCopy(text);
+      navigator.clipboard.writeText(text).then(done, function () {
+        if (fallbackCopy(text)) done(); else fail();
+      });
+    } else if (fallbackCopy(text)) done();
+    else fail();
   }
 
   function fallbackCopy(text) {
     const ta = document.createElement('textarea');
     ta.value = text;
+    ta.setAttribute('readonly', '');
     ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
     ta.style.opacity = '0';
     document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); toast('링크를 복사했어요.'); }
-    catch (e) { toast('복사하지 못했어요. 주소를 길게 눌러 복사해 주세요.', 'err'); }
+    let ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch (e) { ok = false; }
     ta.remove();
+    return ok;
+  }
+
+  /* --- 카드 글 복사 / 파일 저장 (수강생도 사용) --- */
+  function canCopyCard(c) {
+    if (!c) return false;
+    return !!(String(c.title || '').trim() || String(c.body || '').trim() || String(c.url || '').trim());
+  }
+
+  function cardCopyText(c) {
+    const parts = [];
+    if (String(c.title || '').trim()) parts.push(String(c.title).trim());
+    if (String(c.body || '').trim()) parts.push(String(c.body).trim());
+    if (String(c.url || '').trim()) parts.push(String(c.url).trim());
+    return parts.join('\n\n');
+  }
+
+  function copyCardContent(cardId) {
+    const c = state.bd && state.bd.cards.filter(function (x) { return x.id === cardId; })[0];
+    if (!c) return;
+    const text = cardCopyText(c);
+    if (!text) { toast('복사할 내용이 없어요.', 'err'); return; }
+    copyToClipboard(text, '내용을 복사했어요.', '복사하지 못했어요. 내용을 길게 눌러 복사해 주세요.');
+  }
+
+  function hasCardFile(c) {
+    return !!(c && c.file_path && (c.type === 'image' || c.type === 'video' || c.type === 'file'));
+  }
+
+  function extFromUrl(u) {
+    try {
+      const p = new URL(u, location.href).pathname;
+      const m = p.match(/\.([a-z0-9]{1,8})$/i);
+      return m ? '.' + m[1].toLowerCase() : '';
+    } catch (e) { return ''; }
+  }
+
+  function saveFileName(card) {
+    const base = safeFile(card.file_name || card.title || '보드파일');
+    if (/\.[a-z0-9]{1,8}$/i.test(base)) return base;
+    return base + extFromUrl(fileUrl(card));
+  }
+
+  async function saveCardFile(cardId) {
+    const c = state.bd && state.bd.cards.filter(function (x) { return x.id === cardId; })[0];
+    if (!c) return;
+    const u = fileUrl(c);
+    if (!u) { toast('저장할 파일이 없어요.', 'err'); return; }
+    const name = saveFileName(c);
+    try {
+      // Supabase Storage는 cross-origin이라 <a download>가 새 탭으로 열릴 수 있어
+      // fetch → blob → downloadBlob 순서로 실제 파일 저장을 시도합니다.
+      const res = await fetch(u, { mode: 'cors' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const blob = await res.blob();
+      if (!blob || !blob.size) throw new Error('빈 파일');
+      downloadBlob(name, blob.type ? blob : new Blob([blob], { type: 'application/octet-stream' }));
+      toast('파일을 저장했어요.');
+    } catch (err) {
+      const w = window.open(u, '_blank', 'noopener');
+      if (w) toast('저장을 지원하지 않는 형식이에요. 새 탭에서 길게 눌러 저장해 주세요.');
+      else toast('파일을 저장하지 못했어요. 새 탭이 차단되었는지 확인해 주세요.', 'err');
+    }
   }
 
   function svgToPng(svgEl, filename) {
@@ -2402,7 +2500,17 @@
 
       case 'comments':
         e.stopPropagation();
-        openCardDetail(actEl.getAttribute('data-card'));
+        openCardDetail(actEl.getAttribute('data-card'), true);
+        break;
+
+      case 'copy-card':
+        e.stopPropagation();
+        copyCardContent(actEl.getAttribute('data-card'));
+        break;
+
+      case 'save-file':
+        e.stopPropagation();
+        saveCardFile(actEl.getAttribute('data-card'));
         break;
 
       case 'lightbox':

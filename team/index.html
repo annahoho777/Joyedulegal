@@ -601,7 +601,9 @@
 
   async function doClear(roundNo){
     try {
-      var res = await rpc('team_clear', { p_pin: A.pin, p_round: roundNo });
+      var res = roundNo
+        ? await rpc('team_clear', { p_pin: A.pin, p_round: roundNo })
+        : await rpc('team_clear_all', { p_pin: A.pin });
       toast((roundNo ? roundInfo(roundNo).title + ' ' : '전체 ') + (res && res.deleted ? res.deleted + '건 비웠습니다' : '비울 답안이 없습니다'));
       refresh();
     } catch(e){

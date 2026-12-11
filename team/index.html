@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>조별 정답 제출 · 조이교육컨설팅</title>
+<style>
+  :root{
+    --ink:#14212b; --ink-soft:#4b5f6d; --line:#e3e8ef; --bg:#f2f5f9;
+    --brand:#2f6f63; --brand-dark:#245a50; --accent:#ff7a45; --card:#ffffff;
+    --ok:#1f8a5b;
+    --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    font-family:var(--font); color:var(--ink); background:var(--bg);
+    line-height:1.5; -webkit-text-size-adjust:100%;
+  }
+  button{font-family:inherit; cursor:pointer;}
+  .wrap{max-width:520px; margin:0 auto; padding:18px 16px 60px;}
+  .wrap.wide{max-width:1280px;}
+
+  /* ---------- header ---------- */
+  .top{display:flex; align-items:center; gap:10px; margin:4px 0 16px;}
+  .logo{width:38px;height:38px;border-radius:12px;background:var(--brand);color:#fff;
+        display:grid;place-items:center;font-weight:800;font-size:18px;flex:0 0 auto;}
+  .top h1{font-size:19px; margin:0; font-weight:800; letter-spacing:-.02em;}
+  .top p{margin:2px 0 0; font-size:12.5px; color:var(--ink-soft);}
+
+  /* ---------- cards ---------- */
+  .card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px; margin-bottom:14px;
+        box-shadow:0 1px 2px rgba(16,32,45,.04);}
+  .label{font-size:13px; font-weight:800; color:var(--ink-soft); margin:0 0 10px; letter-spacing:.01em;}
+  .label .req{color:var(--accent);}
+
+  /* ---------- chips ---------- */
+  .chips{display:grid; grid-template-columns:repeat(5,1fr); gap:8px;}
+  .chip{border:1.5px solid var(--line); background:#fff; color:var(--ink); border-radius:13px;
+        padding:13px 0; font-size:16px; font-weight:700; transition:.14s; }
+  .chip:active{transform:scale(.97);}
+  .chip.on{background:var(--brand); border-color:var(--brand); color:#fff; box-shadow:0 4px 12px rgba(47,111,99,.25);}
+  .chip.custom{grid-column:span 5; padding:12px 0; font-size:15px; color:var(--ink-soft);}
+  .chip.custom.on{color:#fff;}
+
+  /* ---------- round tabs ---------- */
+  .rounds{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px;}
+  .rtab{border:1.5px solid var(--line); background:#fff; border-radius:14px; padding:12px 6px; text-align:center;
+        font-weight:800; font-size:15px; color:var(--ink-soft); transition:.14s;}
+  .rtab small{display:block; font-weight:600; font-size:11.5px; opacity:.85; margin-top:2px;}
+  .rtab.on{background:var(--ink); border-color:var(--ink); color:#fff;}
+
+  /* ---------- inputs ---------- */
+  .field{display:flex; align-items:center; gap:12px; margin-bottom:10px;}
+  .num{flex:0 0 30px; height:30px; border-radius:50%; background:#eef3f1; color:var(--brand-dark);
+       display:grid; place-items:center; font-weight:800; font-size:14px;}
+  .field input, .field textarea{
+    flex:1; width:100%; border:1.5px solid var(--line); border-radius:13px; padding:13px 14px;
+    font-size:17px; font-family:inherit; color:var(--ink); background:#fbfcfe; outline:none; transition:.14s;
+  }
+  .field input:focus, .field textarea:focus{border-color:var(--brand); background:#fff; box-shadow:0 0 0 3px rgba(47,111,99,.12);}
+  .field.big textarea{min-height:120px; font-size:18px; resize:vertical; line-height:1.55;}
+
+  .teaminput{margin-top:10px; display:none;}
+  .teaminput.show{display:block;}
+  .teaminput input{width:100%; border:1.5px solid var(--line); border-radius:13px; padding:13px 14px; font-size:17px; font-family:inherit; outline:none;}
+  .teaminput input:focus{border-color:var(--brand); box-shadow:0 0 0 3px rgba(47,111,99,.12);}
+
+  /* ---------- buttons ---------- */
+  .btn{display:block; width:100%; border:0; border-radius:15px; padding:17px; font-size:18px; font-weight:800;
+       background:var(--brand); color:#fff; box-shadow:0 6px 16px rgba(47,111,99,.24); transition:.14s;}
+  .btn:active{transform:translateY(1px); box-shadow:none;}
+  .btn:disabled{opacity:.6;}
+  .btn.ghost{background:#fff; color:var(--ink); border:1.5px solid var(--line); box-shadow:none; font-size:16px; padding:14px;}
+  .btn.danger{background:#fff; color:#c0392b; border:1.5px solid #f0c7c2; box-shadow:none; font-size:15px; padding:13px;}
+  .hint{font-size:12.5px; color:var(--ink-soft); text-align:center; margin:12px 0 0; line-height:1.6;}
+
+  /* ---------- success ---------- */
+  .success{text-align:center; padding:26px 8px 10px;}
+  .success .mark{font-size:54px; line-height:1;}
+  .success h2{font-size:22px; margin:14px 0 6px; letter-spacing:-.02em;}
+  .success p{color:var(--ink-soft); font-size:14.5px; margin:0 0 22px;}
+
+  .toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(20px); opacity:0;
+         background:#1a2b36; color:#fff; padding:12px 18px; border-radius:12px; font-size:14px; font-weight:700;
+         pointer-events:none; transition:.2s; z-index:80; max-width:88vw; text-align:center;}
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  /* ---------- admin ---------- */
+  .pinbox{max-width:360px; margin:12vh auto 0; text-align:center;}
+  .pinbox h2{font-size:21px; margin:0 0 6px;}
+  .pinbox p{color:var(--ink-soft); font-size:14px; margin:0 0 18px;}
+  .pinbox input{width:100%; text-align:center; letter-spacing:.4em; font-size:24px; font-weight:800;
+    border:1.5px solid var(--line); border-radius:15px; padding:15px; outline:none; font-family:inherit;}
+  .pinbox input:focus{border-color:var(--brand); box-shadow:0 0 0 3px rgba(47,111,99,.12);}
+  .pinbox .err{color:#c0392b; font-size:13.5px; font-weight:700; height:20px; margin-top:10px;}
+
+  .admin-bar{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:14px;}
+  .admin-bar .rounds{flex:1 1 420px; margin:0;}
+  .live{font-size:12.5px; color:var(--ink-soft); display:flex; align-items:center; gap:6px; white-space:nowrap;}
+  .live i{width:8px;height:8px;border-radius:50%;background:#2ecc71;display:inline-block; animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+  .status{display:flex; flex-wrap:wrap; align-items:center; gap:14px; justify-content:space-between;
+          background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 18px; margin-bottom:14px;}
+  .status .count{font-size:clamp(20px,2vw,30px); font-weight:900; letter-spacing:-.02em;}
+  .status .count b{color:var(--brand);}
+  .status .miss{font-size:13.5px; color:var(--ink-soft);}
+  .tools{display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
+  .tool{border:1.5px solid var(--line); background:#fff; border-radius:12px; padding:11px 16px; font-size:14.5px; font-weight:800; color:var(--ink);}
+  .tool.on{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .tool.warn{color:#c0392b; border-color:#f0c7c2;}
+
+  .board{background:#fff; border:1px solid var(--line); border-radius:18px; padding:8px; overflow-x:auto;}
+  table{width:100%; border-collapse:separate; border-spacing:0;}
+  thead th{position:sticky; top:0; background:#f7f9fc; font-size:clamp(14px,1.3vw,18px); color:var(--ink-soft);
+    font-weight:800; padding:14px 12px; text-align:left; border-bottom:1.5px solid var(--line); white-space:nowrap;}
+  tbody td{padding:16px 12px; border-bottom:1px solid #eef1f6; font-size:clamp(19px,2vw,30px); font-weight:700;
+    vertical-align:middle; letter-spacing:-.01em;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.team{white-space:nowrap; font-weight:900; color:var(--brand-dark); font-size:clamp(18px,1.9vw,28px); width:1%;}
+  td.ans{min-width:110px;}
+  td.ans .txt{display:block; max-width:26ch; word-break:break-word;}
+  tr.pending td.ans{color:#b9c3cd; font-weight:600;}
+
+  .cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px;}
+  .tcard{background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px 20px;}
+  .tcard .head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:10px;}
+  .tcard .name{font-size:clamp(22px,2vw,30px); font-weight:900; color:var(--brand-dark);}
+  .tcard .time{font-size:12px; color:#9aa8b5;}
+  .tcard .row{display:flex; gap:10px; padding:7px 0; align-items:flex-start; border-top:1px dashed #eef1f6;}
+  .tcard .row:first-of-type{border-top:0;}
+  .tcard .q{flex:0 0 auto; font-size:13px; font-weight:800; color:var(--ink-soft); background:#f2f5f9;
+            border-radius:8px; padding:3px 8px; margin-top:4px;}
+  .tcard .a{font-size:clamp(18px,1.7vw,24px); font-weight:700; word-break:break-word;}
+
+  .hidden-mode .maskable{filter:blur(11px); user-select:none;}
+  .hidden-mode .maskable:hover{filter:blur(11px);}
+  .badge-hide{display:inline-flex; align-items:center; gap:6px; background:#fff4e8; color:#b4541f;
+    border:1px solid #ffd8bb; border-radius:999px; padding:6px 12px; font-size:13px; font-weight:800;}
+  .badge-show{display:inline-flex; align-items:center; gap:6px; background:#e9f7ef; color:#1f7a4d;
+    border:1px solid #bfe6d0; border-radius:999px; padding:6px 12px; font-size:13px; font-weight:800;}
+  .empty{padding:40px 16px; text-align:center; color:var(--ink-soft); font-size:15px;}
+  @media (max-width:560px){
+    .chips{grid-template-columns:repeat(4,1fr);}
+    .chip.custom{grid-column:span 4;}
+    thead th{padding:10px 8px;}
+    tbody td{padding:12px 8px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================ 참여자 화면 ============================ -->
+<div class="wrap" id="studentApp" hidden>
+  <div class="top">
+    <div class="logo">조</div>
+    <div>
+      <h1>조별 정답 제출</h1>
+      <p>조이교육컨설팅 · 우리 조 답만 보여요</p>
+    </div>
+  </div>
+
+  <div id="studentForm">
+    <div class="card">
+      <p class="label">우리 조 <span class="req">*</span></p>
+      <div class="chips" id="teamChips"></div>
+      <div class="teaminput" id="teamCustomWrap">
+        <input id="teamCustom" type="text" maxlength="12" placeholder="조 이름 직접 입력 (예: A조, 11조)" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="rounds" id="roundTabs"></div>
+
+    <div class="card">
+      <p class="label" id="roundLabel"></p>
+      <div id="answerFields"></div>
+    </div>
+
+    <button class="btn" id="submitBtn">제출하기</button>
+    <p class="hint">제출 후에도 같은 조에서 다시 제출하면 <b>마지막 답안으로 덮어써요.</b><br>다른 조의 답안은 볼 수 없습니다.</p>
+  </div>
+
+  <div id="studentDone" hidden></div>
+</div>
+
+<!-- ============================ 강사 화면 ============================ -->
+<div class="wrap wide" id="adminApp" hidden>
+  <div class="top">
+    <div class="logo">조</div>
+    <div style="flex:1">
+      <h1>조별 정답 취합 · 강사</h1>
+      <p>조이교육컨설팅 · 프로젝터 화면</p>
+    </div>
+    <div class="live" id="liveDot"><i></i><span>연결 중</span></div>
+  </div>
+
+  <div id="pinGate" class="pinbox">
+    <h2>강사 화면 잠금</h2>
+    <p>PIN 번호를 입력해 주세요.</p>
+    <input id="pinInput" type="tel" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off">
+    <div class="err" id="pinErr"></div>
+    <button class="btn" id="pinBtn" style="margin-top:8px">들어가기</button>
+  </div>
+
+  <div id="adminBody" hidden>
+    <div class="admin-bar">
+      <div class="rounds" id="adminRounds"></div>
+    </div>
+
+    <div class="status">
+      <div>
+        <div class="count" id="countLine">제출 완료: <b>0</b>개 조</div>
+        <div class="miss" id="missLine"></div>
+      </div>
+      <div class="tools">
+        <button class="tool" id="hideBtn">🙈 답안 가리기</button>
+        <button class="tool on" id="viewTable">표 보기</button>
+        <button class="tool" id="viewCards">카드 보기</button>
+        <button class="tool warn" id="clearRound">현재 라운드 비우기</button>
+        <button class="tool warn" id="clearAll" style="opacity:.75">전체 비우기</button>
+      </div>
+    </div>
+
+    <div id="boardArea"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ------------------------------------------------------------------
+     설정
+     ------------------------------------------------------------------ */
+  var SB_URL = 'https://peurtezdswuigbydogum.supabase.co';
+  var SB_KEY = 'sb_publishable_aGanIH4ygGdhQ7PSLtLEGg_ZzaB2UYM';
+
+  var ROUNDS = [
+    { no: 1, q: 4, title: '1라운드', sub: '4문제' },
+    { no: 2, q: 5, title: '2라운드', sub: '5문제' },
+    { no: 3, q: 1, title: '3라운드', sub: '1문제' }
+  ];
+  var DEFAULT_TEAMS = 10;
+
+  var $ = function(sel){ return document.querySelector(sel); };
+  var el = function(tag, cls, txt){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(txt !== undefined) n.textContent = txt;
+    return n;
+  };
+
+  function toast(msg){
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2400);
+  }
+
+  function deviceId(){
+    var k = 'joieteam_device_v1';
+    var v = null;
+    try { v = localStorage.getItem(k); } catch(e){}
+    if(!v){
+      v = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+      try { localStorage.setItem(k, v); } catch(e){}
+    }
+    return v;
+  }
+
+  function lsGet(k, d){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
+  function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+
+  async function rpc(fn, body){
+    var res = await fetch(SB_URL + '/rest/v1/rpc/' + fn, {
+      method: 'POST',
+      headers: {
+        'apikey': SB_KEY,
+        'Authorization': 'Bearer ' + SB_KEY,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(body || {})
+    });
+    var text = await res.text();
+    var data = null;
+    try { data = text ? JSON.parse(text) : null; } catch(e){}
+    if(!res.ok){
+      var m = (data && data.message) ? data.message : ('오류 ' + res.status);
+      var err = new Error(m);
+      err.code = m;
+      throw err;
+    }
+    return data;
+  }
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function hhmm(iso){
+    if(!iso) return '';
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return '';
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  var isAdmin = new URLSearchParams(location.search).has('admin');
+
+  /* ==================================================================
+     참여자 화면
+     ================================================================== */
+  var S = {
+    team: '',
+    customTeam: '',
+    round: 1,
+    answers: {},          // round -> { "1": "...", ... }
+    submitting: false
+  };
+
+  function initStudent(){
+    $('#studentApp').hidden = false;
+
+    var savedTeam = lsGet('joieteam_team', '');
+    var savedAnswers = lsGet('joieteam_answers', {});
+
+    S.answers = savedAnswers || {};
+
+    // 조 칩
+    var chipBox = $('#teamChips');
+    for(var i = 1; i <= DEFAULT_TEAMS; i++){
+      (function(n){
+        var b = el('button', 'chip', n + '조');
+        b.type = 'button';
+        b.dataset.team = n + '조';
+        b.addEventListener('click', function(){ selectTeam(n + '조'); });
+        chipBox.appendChild(b);
+      })(i);
+    }
+    var cb = el('button', 'chip custom', '직접 입력');
+    cb.type = 'button';
+    cb.dataset.team = '__custom__';
+    cb.addEventListener('click', function(){
+      $('#teamCustomWrap').classList.add('show');
+      $('#teamCustom').focus();
+      if(S.customTeam) selectTeam(S.customTeam);
+      else { S.team = ''; paintTeamChips(cb); }
+    });
+    chipBox.appendChild(cb);
+
+    if(savedTeam){
+      var isDefault = /^([1-9]|10)조$/.test(savedTeam);
+      if(isDefault){ selectTeam(savedTeam); }
+      else {
+        $('#teamCustomWrap').classList.add('show');
+        $('#teamCustom').value = savedTeam;
+        S.customTeam = savedTeam;
+        selectTeam(savedTeam);
+      }
+    }
+
+    $('#teamCustom').addEventListener('input', function(){
+      var v = this.value.trim();
+      S.customTeam = v;
+      S.team = v;
+      paintTeamChips(cb);
+    });
+
+    // 라운드 탭
+    var rt = $('#roundTabs');
+    ROUNDS.forEach(function(r){
+      var b = el('button', 'rtab');
+      b.type = 'button';
+      b.innerHTML = r.title + '<small>' + r.sub + '</small>';
+      b.dataset.round = r.no;
+      b.addEventListener('click', function(){ setRound(r.no); });
+      rt.appendChild(b);
+    });
+
+    setRound(S.round);
+    paintTeamChips();
+    bindSubmit();
+  }
+
+  function selectTeam(name){
+    S.team = name;
+    if(name && !/^([1-9]|10)조$/.test(name)){ S.customTeam = name; }
+    paintTeamChips();
+  }
+
+  function paintTeamChips(customBtn){
+    var chips = document.querySelectorAll('#teamChips .chip');
+    chips.forEach(function(c){
+      var t = c.dataset.team;
+      var on = (t === '__custom__')
+        ? (!!S.team && !/^([1-9]|10)조$/.test(S.team))
+        : (S.team === t);
+      c.classList.toggle('on', on);
+    });
+  }
+
+  function roundInfo(no){
+    for(var i=0;i<ROUNDS.length;i++) if(ROUNDS[i].no === no) return ROUNDS[i];
+    return ROUNDS[0];
+  }
+
+  function setRound(no){
+    S.round = no;
+    document.querySelectorAll('#roundTabs .rtab').forEach(function(b){
+      b.classList.toggle('on', Number(b.dataset.round) === no);
+    });
+    var info = roundInfo(no);
+    $('#roundLabel').textContent = info.title + ' (' + info.q + '문제) · 정답만 적어 주세요';
+
+    var box = $('#answerFields');
+    box.innerHTML = '';
+    var data = (S.answers[no] || {});
+    for(var i = 1; i <= info.q; i++){
+      var wrap = el('div', 'field' + (info.q === 1 ? ' big' : ''));
+      wrap.appendChild(el('div', 'num', String(i)));
+      var input;
+      if(info.q === 1){
+        input = el('textarea');
+        input.rows = 3;
+        input.placeholder = '답을 적어 주세요';
+      } else {
+        input = el('input');
+        input.type = 'text';
+        input.placeholder = i + '번 답';
+        input.autocomplete = 'off';
+      }
+      input.dataset.q = String(i);
+      input.value = data[String(i)] || '';
+      input.addEventListener('input', function(){
+        var r = S.round;
+        if(!S.answers[r]) S.answers[r] = {};
+        S.answers[r][this.dataset.q] = this.value;
+        lsSet('joieteam_answers', S.answers);
+      });
+      wrap.appendChild(input);
+      box.appendChild(wrap);
+    }
+  }
+
+  function bindSubmit(){
+    $('#submitBtn').addEventListener('click', async function(){
+      var btn = this;
+      if(S.submitting) return;
+
+      var team = (S.team || '').trim();
+      if(!team){ toast('먼저 우리 조를 선택해 주세요'); return; }
+
+      var info = roundInfo(S.round);
+      var collected = {};
+      var filled = 0;
+      document.querySelectorAll('#answerFields [data-q]').forEach(function(inp){
+        var v = inp.value.trim();
+        if(v) filled++;
+        collected[inp.dataset.q] = v;
+      });
+      if(filled === 0){ toast('답을 한 개 이상 적어 주세요'); return; }
+
+      S.submitting = true;
+      btn.disabled = true;
+      btn.textContent = '제출 중…';
+      try {
+        var res = await rpc('team_submit', {
+          p_round: S.round,
+          p_team: team,
+          p_answers: collected,
+          p_device: deviceId()
+        });
+        lsSet('joieteam_team', team);
+        lsSet('joieteam_answers', S.answers);
+        showDone(team, S.round, res && res.count);
+      } catch(e){
+        toast('제출하지 못했어요. 연결을 확인하고 다시 눌러 주세요.');
+      } finally {
+        S.submitting = false;
+        btn.disabled = false;
+        btn.textContent = '제출하기';
+      }
+    });
+  }
+
+  function showDone(team, roundNo, count){
+    var info = roundInfo(roundNo);
+    $('#studentForm').hidden = true;
+    var d = $('#studentDone');
+    d.hidden = false;
+    d.innerHTML = '';
+
+    var wrap = el('div', 'card success');
+    wrap.appendChild(el('div', 'mark', '✅'));
+    var h = el('h2', null, '[' + team + '] ' + info.title + ' 답안이 제출되었습니다');
+    wrap.appendChild(h);
+    wrap.appendChild(el('p', null, '선생님이 취합하고 있어요. 다른 조 답안은 보이지 않습니다.'));
+
+    var again = el('button', 'btn ghost', '✓ 제출 완료 · 다시 수정하기');
+    again.style.marginBottom = '10px';
+    again.addEventListener('click', function(){
+      d.hidden = true;
+      $('#studentForm').hidden = false;
+    });
+    wrap.appendChild(again);
+
+    var next = el('button', 'btn', '다음 라운드 제출하기');
+    next.addEventListener('click', function(){
+      d.hidden = true;
+      $('#studentForm').hidden = false;
+      var nxt = roundNo < 3 ? roundNo + 1 : 1;
+      setRound(nxt);
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+    wrap.appendChild(next);
+
+    d.appendChild(wrap);
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  /* ==================================================================
+     강사 화면
+     ================================================================== */
+  var A = {
+    pin: '',
+    round: 1,
+    rows: [],
+    counts: {'1':0,'2':0,'3':0},
+    hidden: true,
+    view: 'table',
+    timer: null,
+    lastOk: null
+  };
+
+  function initAdmin(){
+    $('#adminApp').hidden = false;
+
+    var rt = $('#adminRounds');
+    ROUNDS.forEach(function(r){
+      var b = el('button', 'rtab');
+      b.type = 'button';
+      b.innerHTML = r.title + '<small>' + r.sub + '</small>';
+      b.dataset.round = r.no;
+      b.addEventListener('click', function(){ setAdminRound(r.no); });
+      rt.appendChild(b);
+    });
+
+    var savedPin = null;
+    try { savedPin = sessionStorage.getItem('joieteam_pin'); } catch(e){}
+    if(savedPin){
+      A.pin = savedPin;
+      enterAdmin();
+    } else {
+      $('#pinBtn').addEventListener('click', tryPin);
+      $('#pinInput').addEventListener('keydown', function(e){ if(e.key === 'Enter') tryPin(); });
+      $('#pinInput').focus();
+    }
+  }
+
+  async function tryPin(){
+    var v = ($('#pinInput').value || '').trim();
+    if(!v){ $('#pinErr').textContent = 'PIN을 입력해 주세요'; return; }
+    $('#pinErr').textContent = '';
+    try {
+      await rpc('team_counts', { p_pin: v });
+      A.pin = v;
+      try { sessionStorage.setItem('joieteam_pin', v); } catch(e){}
+      enterAdmin();
+    } catch(e){
+      $('#pinErr').textContent = (e.code === 'bad_pin') ? 'PIN이 맞지 않습니다' : '연결이 원활하지 않습니다. 다시 시도해 주세요.';
+    }
+  }
+
+  function enterAdmin(){
+    $('#pinGate').hidden = true;
+    $('#adminBody').hidden = false;
+
+    $('#hideBtn').addEventListener('click', function(){
+      A.hidden = !A.hidden;
+      paintHideBtn();
+      render();
+    });
+    $('#viewTable').addEventListener('click', function(){ A.view = 'table'; paintView(); render(); });
+    $('#viewCards').addEventListener('click', function(){ A.view = 'cards'; paintView(); render(); });
+    $('#clearRound').addEventListener('click', async function(){
+      var info = roundInfo(A.round);
+      if(!confirm(info.title + ' 답안을 모두 지울까요?\n\n지금 제출된 ' + (A.counts[String(A.round)] || 0) + '개 조의 답안이 사라집니다. 되돌릴 수 없어요.')) return;
+      await doClear(A.round);
+    });
+    $('#clearAll').addEventListener('click', async function(){
+      if(!confirm('모든 라운드(1·2·3)의 답안을 전부 지울까요?\n\n되돌릴 수 없어요.')) return;
+      await doClear(null);
+    });
+
+    setAdminRound(A.round);
+    paintHideBtn();
+    paintView();
+    refresh();
+    A.timer = setInterval(refresh, 2000);
+  }
+
+  async function doClear(roundNo){
+    try {
+      var res = await rpc('team_clear', { p_pin: A.pin, p_round: roundNo });
+      toast((roundNo ? roundInfo(roundNo).title + ' ' : '전체 ') + (res && res.deleted ? res.deleted + '건 비웠습니다' : '비울 답안이 없습니다'));
+      refresh();
+    } catch(e){
+      toast('비우지 못했어요. 다시 시도해 주세요.');
+    }
+  }
+
+  function setAdminRound(no){
+    A.round = no;
+    document.querySelectorAll('#adminRounds .rtab').forEach(function(b){
+      b.classList.toggle('on', Number(b.dataset.round) === no);
+    });
+    A.rows = [];
+    render();
+    refresh();
+  }
+
+  function paintHideBtn(){
+    var b = $('#hideBtn');
+    b.textContent = A.hidden ? '🙈 답안 가림 (취합 중)' : '👀 답안 공개 중';
+    b.classList.toggle('on', !A.hidden);
+    document.body.classList.toggle('hidden-mode', A.hidden);
+  }
+
+  function paintView(){
+    $('#viewTable').classList.toggle('on', A.view === 'table');
+    $('#viewCards').classList.toggle('on', A.view === 'cards');
+  }
+
+  async function refresh(){
+    try {
+      var rows = await rpc('team_list', { p_pin: A.pin, p_round: A.round });
+      var counts = await rpc('team_counts', { p_pin: A.pin });
+      A.rows = Array.isArray(rows) ? rows : [];
+      A.counts = counts || {};
+      A.lastOk = new Date();
+      $('#liveDot').innerHTML = '<i></i><span>' + pad2(A.lastOk.getHours()) + ':' + pad2(A.lastOk.getMinutes()) + ':' + pad2(A.lastOk.getSeconds()) + ' 실시간</span>';
+      render();
+    } catch(e){
+      if(e.code === 'bad_pin'){
+        try { sessionStorage.removeItem('joieteam_pin'); } catch(err){}
+        location.reload();
+        return;
+      }
+      $('#liveDot').innerHTML = '<i style="background:#e74c3c"></i><span>연결 재시도 중</span>';
+    }
+  }
+
+  function answerOf(row, q){
+    var a = row.answers || {};
+    return (a[String(q)] != null ? String(a[String(q)]) : '');
+  }
+
+  function submittedTeams(){
+    var map = {};
+    A.rows.forEach(function(r){ map[r.team] = true; });
+    return map;
+  }
+
+  function render(){
+    var info = roundInfo(A.round);
+    var n = A.rows.length;
+    var total = A.counts[String(A.round)] || 0;
+    if(total < n) total = n;
+
+    $('#countLine').innerHTML = '제출 완료: <b>' + n + '</b>개 조';
+
+    var sub = submittedTeams();
+    var missing = [];
+    for(var i = 1; i <= DEFAULT_TEAMS; i++){
+      if(!sub[i + '조']) missing.push(i + '조');
+    }
+    var miss = $('#missLine');
+    if(missing.length === 0){
+      miss.textContent = '10개 조 모두 제출했습니다 · ' + (A.hidden ? '한꺼번에 공개해 보세요' : '공개 중');
+    } else {
+      miss.textContent = '미제출: ' + missing.join(', ');
+    }
+
+    var area = $('#boardArea');
+    area.innerHTML = '';
+
+    if(n === 0){
+      var e = el('div', 'board');
+      e.appendChild(el('div', 'empty', info.title + ' 답안을 기다리고 있어요. 수강생이 제출하면 2초 안에 여기에 나타납니다.'));
+      area.appendChild(e);
+      return;
+    }
+
+    if(A.view === 'table') area.appendChild(buildTable(info));
+    else area.appendChild(buildCards(info));
+  }
+
+  function buildTable(info){
+    var board = el('div', 'board');
+    var table = el('table');
+    var thead = el('thead');
+    var tr = el('tr');
+    tr.appendChild(el('th', null, '조'));
+    for(var q = 1; q <= info.q; q++) tr.appendChild(el('th', null, q + '번'));
+    thead.appendChild(tr);
+    table.appendChild(thead);
+
+    var tbody = el('tbody');
+    A.rows.forEach(function(row){
+      var r = el('tr');
+      r.appendChild(el('td', 'team', row.team));
+      for(var q = 1; q <= info.q; q++){
+        var td = el('td', 'ans');
+        var v = answerOf(row, q);
+        var span = el('span', 'txt' + (A.hidden ? ' maskable' : ''), v || '—');
+        td.appendChild(span);
+        r.appendChild(td);
+      }
+      tbody.appendChild(r);
+    });
+    table.appendChild(tbody);
+    board.appendChild(table);
+    return board;
+  }
+
+  function buildCards(info){
+    var wrap = el('div', 'cards');
+    A.rows.forEach(function(row){
+      var c = el('div', 'tcard');
+      var head = el('div', 'head');
+      head.appendChild(el('div', 'name', row.team));
+      head.appendChild(el('div', 'time', hhmm(row.updated_at) + ' 제출'));
+      c.appendChild(head);
+      for(var q = 1; q <= info.q; q++){
+        var line = el('div', 'row');
+        line.appendChild(el('div', 'q', q + '번'));
+        line.appendChild(el('div', 'a' + (A.hidden ? ' maskable' : ''), answerOf(row, q) || '—'));
+        c.appendChild(line);
+      }
+      wrap.appendChild(c);
+    });
+    return wrap;
+  }
+
+  /* ==================================================================
+     시작
+     ================================================================== */
+  if(isAdmin) initAdmin();
+  else initStudent();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b2a4a">
+<title>히든워드 · 조이교육컨설팅</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --ink:#111c2b; --ink2:#5c6b7c; --mute:#93a1b1;
+    --line:#e3e9f0; --bg:#eef2f7; --card:#ffffff;
+    --navy:#1b2a4a; --navy2:#25375e; --gold:#f5b731; --gold2:#ffe8a8;
+    --teal:#127a63; --teal2:#e6f5f1; --red:#c0392b; --red2:#fdecea;
+    --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{font-family:var(--font); color:var(--ink); background:var(--bg); line-height:1.5;
+       -webkit-text-size-adjust:100%; word-break:keep-all;}
+  button{font-family:inherit; cursor:pointer; border:0; background:none; color:inherit;}
+  input,select,textarea{font-family:inherit;}
+  h1,h2,h3,h4{margin:0; letter-spacing:-.02em;}
+  .wrap{max-width:560px; margin:0 auto; padding:0 14px 70px;}
+  .wrap.wide{max-width:1340px;}
+  .hide{display:none !important;}
+
+  /* ---------- header ---------- */
+  .top{background:var(--navy); color:#fff; margin:0 -14px 14px; padding:14px 16px;
+       display:flex; align-items:center; gap:12px; position:sticky; top:0; z-index:20;
+       box-shadow:0 2px 10px rgba(17,28,43,.16);}
+  .logo{width:38px;height:38px;border-radius:11px;background:var(--gold);color:var(--navy);
+        display:grid;place-items:center;font-weight:900;font-size:19px;flex:0 0 auto;}
+  .top .ttl{flex:1; min-width:0;}
+  .top h1{font-size:18px; font-weight:900;}
+  .top p{margin:1px 0 0; font-size:12px; color:#b9c6da;}
+  .live{font-size:11.5px; color:#c8d4e6; display:flex; align-items:center; gap:5px; white-space:nowrap;}
+  .live i{width:7px;height:7px;border-radius:50%;background:#3ddc84;display:inline-block;animation:pulse 1.6s infinite;}
+  .live.bad i{background:#ff6b6b; animation:none;}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+  /* ---------- cards ---------- */
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:15px; margin-bottom:12px;
+        box-shadow:0 1px 2px rgba(17,28,43,.04);}
+  .label{font-size:12.5px; font-weight:800; color:var(--ink2); margin:0 0 9px; letter-spacing:.01em;}
+  .label .req{color:var(--red);}
+  .muted{color:var(--ink2); font-size:13.5px; margin:0;}
+  .tiny{font-size:12px; color:var(--mute);}
+
+  /* ---------- chips / segmented ---------- */
+  .chips{display:grid; grid-template-columns:repeat(5,1fr); gap:7px;}
+  .chip{border:1.5px solid var(--line); background:#fff; border-radius:12px; padding:12px 0;
+        font-size:15px; font-weight:800; color:var(--ink); transition:.12s;}
+  .chip:active{transform:scale(.97);}
+  .chip.on{background:var(--navy); border-color:var(--navy); color:#fff; box-shadow:0 4px 12px rgba(27,42,74,.22);}
+  .chip .cnt{display:block; font-size:10.5px; font-weight:700; opacity:.6; margin-top:1px;}
+
+  .seg{display:flex; gap:6px; flex-wrap:wrap;}
+  .seg button{border:1.5px solid var(--line); background:#fff; border-radius:11px; padding:9px 13px;
+              font-size:13.5px; font-weight:800; color:var(--ink2); transition:.12s;}
+  .seg button.on{background:var(--navy); border-color:var(--navy); color:#fff;}
+  .seg.gold button.on{background:var(--gold); border-color:var(--gold); color:#4a3400;}
+
+  /* ---------- status strip ---------- */
+  .strip{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;}
+  .tag{display:inline-flex; align-items:center; gap:6px; background:#fff; border:1px solid var(--line);
+       border-radius:999px; padding:7px 13px; font-size:13px; font-weight:800; color:var(--ink2);}
+  .tag b{color:var(--ink);}
+  .tag.gold{background:#fff8e6; border-color:#f6dfa2; color:#7a5a04;}
+  .tag.teal{background:var(--teal2); border-color:#bfe4da; color:#0c614e;}
+  .tag.navy{background:var(--navy); border-color:var(--navy); color:#fff;}
+  .tag.navy b{color:#fff;}
+
+  /* ---------- role banner ---------- */
+  .role{border-radius:14px; padding:13px 15px; margin-bottom:12px; font-size:14px; font-weight:800; line-height:1.45;}
+  .role small{display:block; font-weight:600; font-size:12.5px; margin-top:3px; opacity:.85;}
+  .role.setter{background:linear-gradient(135deg,#1b2a4a,#31507f); color:#fff;}
+  .role.guesser{background:#fff; border:1px solid var(--line); color:var(--ink);}
+
+  /* ---------- hints ---------- */
+  .hint-list{display:flex; flex-direction:column; gap:8px;}
+  .hint-row{display:flex; align-items:center; gap:10px; background:#f8fafc; border:1px solid var(--line);
+            border-radius:12px; padding:10px 12px;}
+  .hint-row .w{flex:1; font-size:17px; font-weight:800; word-break:break-all;}
+  .hint-row .pct{font-variant-numeric:tabular-nums; font-weight:900; font-size:16px; padding:3px 9px;
+                 border-radius:9px; background:#eaeff6; color:var(--navy2);}
+  .hint-row .pct.hot{background:#fdecea; color:var(--red);}
+  .hint-row .pct.mid{background:#fff8e6; color:#8a6400;}
+  .hint-row .pct.low{background:#eef2f7; color:#5c6b7c;}
+  .hint-row .att{font-size:11px; font-weight:800; color:var(--mute); min-width:26px;}
+  .bomb{background:var(--red2); border:1px solid #f5c6c0; color:var(--red); border-radius:12px;
+        padding:9px 12px; font-size:12.5px; font-weight:800; margin-top:8px; text-align:center;}
+  .empty{color:var(--mute); font-size:13.5px; text-align:center; padding:14px 6px;}
+
+  /* ---------- inputs ---------- */
+  .field{display:flex; gap:8px;}
+  .field input{flex:1; border:1.5px solid var(--line); border-radius:12px; padding:13px 14px;
+               font-size:17px; background:#fbfcfe; outline:none; transition:.12s; min-width:0;}
+  .field input:focus{border-color:var(--navy); background:#fff; box-shadow:0 0 0 3px rgba(27,42,74,.1);}
+  .btn{border-radius:12px; padding:13px 18px; font-size:16px; font-weight:800; background:var(--navy);
+       color:#fff; white-space:nowrap; transition:.12s; box-shadow:0 4px 12px rgba(27,42,74,.18);}
+  .btn:active{transform:translateY(1px); box-shadow:none;}
+  .btn:disabled{opacity:.5; box-shadow:none;}
+  .btn.gold{background:var(--gold); color:#4a3400; box-shadow:0 4px 12px rgba(245,183,49,.3);}
+  .btn.ghost{background:#fff; color:var(--ink); border:1.5px solid var(--line); box-shadow:none;}
+  .btn.danger{background:#fff; color:var(--red); border:1.5px solid #f0c7c2; box-shadow:none;}
+  .btn.sm{font-size:13.5px; padding:9px 12px; border-radius:10px; box-shadow:none;}
+  .btn.block{display:block; width:100%;}
+  .row{display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+  .preview{margin-top:9px; font-size:13px; color:var(--ink2); background:#f8fafc; border:1px dashed var(--line);
+           border-radius:11px; padding:9px 11px;}
+  .preview b{color:var(--navy);}
+  .preview .big{font-size:15px;}
+
+  /* ---------- scores ---------- */
+  .score-list{display:flex; flex-direction:column; gap:6px;}
+  .score-row{display:flex; align-items:center; gap:10px; padding:9px 11px; border-radius:11px; background:#f8fafc;
+             border:1px solid var(--line);}
+  .score-row.mine{background:var(--gold2); border-color:#f2d68a;}
+  .score-row .n{width:24px; text-align:center; font-weight:900; color:var(--mute); font-size:12.5px;}
+  .score-row .t{flex:1; font-weight:800; font-size:15px;}
+  .score-row .p{font-weight:900; font-size:17px; font-variant-numeric:tabular-nums; color:var(--navy);}
+  .score-row .p.zero{color:var(--mute);}
+
+  /* ---------- admin ---------- */
+  .pinbox{max-width:340px; margin:12vh auto 0; text-align:center;}
+  .pinbox h2{font-size:20px; margin-bottom:6px;}
+  .pinbox input{width:100%; text-align:center; letter-spacing:.35em; font-size:24px; font-weight:900;
+                border:1.5px solid var(--line); border-radius:14px; padding:14px; margin-top:14px; outline:none;}
+  .pinbox .err{color:var(--red); font-size:13px; font-weight:800; height:20px; margin-top:8px;}
+  .ctl{background:#fff; border:1px solid var(--line); border-radius:16px; padding:13px 15px; margin-bottom:12px;
+       display:flex; flex-wrap:wrap; gap:18px; align-items:flex-end;}
+  .ctl .grp{display:flex; flex-direction:column; gap:6px;}
+  .ctl .gl{font-size:11.5px; font-weight:800; color:var(--mute); letter-spacing:.02em;}
+  .ctl select{border:1.5px solid var(--line); border-radius:10px; padding:9px 10px; font-size:14px; font-weight:800; background:#fff;}
+  .num{display:flex; align-items:center; gap:6px;}
+  .num button{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line);font-size:18px;font-weight:900;
+              background:#fff; color:var(--navy); display:grid; place-items:center;}
+  .num input{width:56px; text-align:center; border:1.5px solid var(--line); border-radius:10px; padding:8px;
+             font-size:16px; font-weight:900; background:#fff;}
+  .grid{display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:12px; align-items:start;}
+  @media (max-width:980px){ .grid{grid-template-columns:1fr;} }
+
+  .wordbox{display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+  .wordbig{font-size:clamp(26px,3.2vw,44px); font-weight:900; letter-spacing:-.01em; color:var(--navy);
+           padding:6px 14px; border-radius:12px; background:#f6f8fc; border:1px solid var(--line);}
+  .wordbig.none{color:var(--mute); font-size:20px; font-weight:700;}
+  .mask{filter:blur(11px); user-select:none;}
+  .mask-blk .mask{filter:blur(9px);}
+
+  table{width:100%; border-collapse:collapse;}
+  th{font-size:12px; color:var(--ink2); font-weight:800; text-align:left; padding:8px 8px; border-bottom:1.5px solid var(--line); white-space:nowrap;}
+  td{padding:10px 8px; border-bottom:1px solid #eef2f7; font-size:15px; font-weight:700; vertical-align:middle;}
+  tr:last-child td{border-bottom:0;}
+  td.tm{white-space:nowrap; font-weight:900; color:var(--navy2);}
+  td.wd{font-size:17px; word-break:break-all;}
+  td.pc{font-variant-numeric:tabular-nums; font-weight:900;}
+  .mark{display:inline-flex; align-items:center; justify-content:center; min-width:34px; height:30px; border-radius:9px;
+        font-size:14px; font-weight:900; border:1.5px solid var(--line); background:#fff; color:var(--mute);}
+  .mark.ok{background:var(--teal); border-color:var(--teal); color:#fff;}
+  .mark.no{background:#fff; border-color:#f0c7c2; color:#c9a29c;}
+  .auto{font-size:10.5px; font-weight:800; color:var(--teal); background:var(--teal2); border-radius:6px; padding:2px 5px; margin-left:5px;}
+
+  .awardbox{font-size:14px; font-weight:700; color:var(--ink2); line-height:1.6;}
+  .awardbox b{color:var(--navy);}
+  .big-pts{font-size:clamp(22px,2.4vw,32px); font-weight:900; color:var(--navy); letter-spacing:-.02em;}
+
+  /* ---------- modal ---------- */
+  .mask-layer{position:fixed; inset:0; background:rgba(15,23,35,.5); display:flex; align-items:center;
+              justify-content:center; padding:20px; z-index:90;}
+  .modal{background:#fff; border-radius:18px; padding:22px; max-width:400px; width:100%; box-shadow:0 20px 50px rgba(0,0,0,.25);}
+  .modal h3{font-size:18px; margin-bottom:8px;}
+  .modal p{font-size:14px; color:var(--ink2); margin:0 0 16px; line-height:1.6; white-space:pre-line;}
+  .modal .acts{display:flex; gap:8px;}
+  .modal .acts .btn{flex:1; text-align:center;}
+
+  .toast{position:fixed; left:50%; bottom:20px; transform:translateX(-50%) translateY(16px); opacity:0;
+         background:#111c2b; color:#fff; padding:11px 17px; border-radius:11px; font-size:13.5px; font-weight:800;
+         pointer-events:none; transition:.2s; z-index:95; max-width:90vw; text-align:center;}
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+  @media (max-width:560px){
+    .chips{grid-template-columns:repeat(4,1fr);}
+    .ctTop .grp{flex:1 1 45%;}
+  }
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- ==================================================================== -->
+<!--  참여자 화면                                                          -->
+<!-- ==================================================================== -->
+<div class="wrap hide" id="studentApp">
+  <header class="top">
+    <div class="logo">◆</div>
+    <div class="ttl">
+      <h1>히든워드</h1>
+      <p>조이교육컨설팅 · 우리 조 화면</p>
+    </div>
+    <div class="live" id="sLive"><i></i><span>연결 중</span></div>
+  </header>
+
+  <div class="strip" id="sStrip"></div>
+
+  <section class="card" id="teamCard">
+    <p class="label">우리 조 <span class="req">*</span></p>
+    <div class="chips" id="teamChips"></div>
+  </section>
+
+  <div class="role guesser hide" id="roleBanner"></div>
+
+  <section class="card hide" id="hintsCard">
+    <p class="label">공개된 힌트 <span class="tiny" id="hintCount"></span></p>
+    <div class="hint-list" id="hintList"></div>
+  </section>
+
+  <section class="card" id="actionCard"></section>
+
+  <section class="card">
+    <p class="label">현재 점수</p>
+    <div class="score-list" id="scoreList"></div>
+  </section>
+
+  <p class="tiny" style="text-align:center; margin-top:14px">
+    로그인 없이 조만 고르면 참여할 수 있어요 · 다른 조의 정답은 공개 전까지 보이지 않습니다
+  </p>
+</div>
+
+<!-- ==================================================================== -->
+<!--  강사 화면                                                            -->
+<!-- ==================================================================== -->
+<div class="wrap wide hide" id="adminApp">
+  <header class="top">
+    <div class="logo">◆</div>
+    <div class="ttl">
+      <h1>히든워드 · 강사</h1>
+      <p>조이교육컨설팅 · 진행 화면</p>
+    </div>
+    <div class="live" id="aLive"><i></i><span>연결 중</span></div>
+  </header>
+
+  <div class="pinbox" id="pinGate">
+    <h2>강사 화면</h2>
+    <p class="muted">PIN 번호를 입력해 주세요.</p>
+    <input id="pinInput" type="tel" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off">
+    <div class="err" id="pinErr"></div>
+    <button class="btn block" id="pinBtn">들어가기</button>
+  </div>
+
+  <div id="adminBody" class="hide">
+    <div class="ctl">
+      <div class="grp">
+        <span class="gl">라운드</span>
+        <div class="seg" id="segRound">
+          <button data-r="1">1라운드</button>
+          <button data-r="2">2라운드</button>
+        </div>
+      </div>
+      <div class="grp">
+        <span class="gl">배점</span>
+        <div class="seg gold" id="segMult">
+          <button data-m="1">×1</button>
+          <button data-m="2">×2</button>
+          <button data-m="3">×3</button>
+        </div>
+      </div>
+      <div class="grp">
+        <span class="gl">차수</span>
+        <div class="seg" id="segAttempt">
+          <button data-a="1">1차</button>
+          <button data-a="2">2차</button>
+          <button data-a="3">3차</button>
+        </div>
+      </div>
+      <div class="grp">
+        <span class="gl">단계</span>
+        <div class="seg" id="segPhase">
+          <button data-p="setter">힌트 제시 중</button>
+          <button data-p="guess">정답 입력 중</button>
+          <button data-p="reveal">결과 공개</button>
+        </div>
+      </div>
+      <div class="grp">
+        <span class="gl">출제조</span>
+        <select id="setterSel"></select>
+      </div>
+      <div class="grp">
+        <span class="gl">조 개수</span>
+        <div class="num">
+          <button id="tcMinus">−</button>
+          <input id="tcInput" type="tel" inputmode="numeric" value="10">
+          <button id="tcPlus">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <section class="card">
+          <div class="row" style="justify-content:space-between">
+            <p class="label" style="margin:0">정답 · 힌든워드</p>
+            <div class="row" style="gap:6px">
+              <button class="btn sm ghost" id="wordEye">🙈 가림</button>
+              <button class="btn sm ghost" id="wordProject">프로젝터 공개</button>
+            </div>
+          </div>
+          <div class="wordbox" id="wordBox" style="margin-top:10px"></div>
+
+          <p class="label" style="margin:16px 0 8px">힌트 <span class="tiny" id="adminHintCount"></span></p>
+          <div id="adminHints"></div>
+        </section>
+
+        <section class="card">
+          <div class="row" style="justify-content:space-between; margin-bottom:6px">
+            <p class="label" style="margin:0">추리조 제출 답안 <span class="tiny" id="guessCount"></span></p>
+            <div class="row" style="gap:6px">
+              <button class="btn sm ghost" id="guessEye">🙈 답안 가림</button>
+              <button class="btn sm ghost" id="autoMark">자동 일치 반영</button>
+            </div>
+          </div>
+          <div id="guessTable"></div>
+        </section>
+      </div>
+
+      <div>
+        <section class="card">
+          <p class="label">채점</p>
+          <div class="awardbox" id="awardBox"></div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn gold" id="awardBtn" style="flex:1">채점하기</button>
+            <button class="btn ghost" id="undoBtn">되돌리기</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="row" style="justify-content:space-between; margin-bottom:9px">
+            <p class="label" style="margin:0">점수판</p>
+            <button class="btn sm ghost" id="resetScores">점수 초기화</button>
+          </div>
+          <div id="adminScores"></div>
+        </section>
+
+        <section class="card">
+          <p class="label">진행</p>
+          <div class="row">
+            <button class="btn sm" id="nextAttempt" style="flex:1">다음 차수 →</button>
+            <button class="btn sm" id="nextRound" style="flex:1">다음 라운드 →</button>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <button class="btn sm ghost" id="resetRound" style="flex:1">이번 라운드 비우기</button>
+            <button class="btn sm danger" id="resetAll" style="flex:1">전체 초기화</button>
+          </div>
+          <p class="tiny" style="margin-top:10px; line-height:1.65">
+            · 힌트 95% 이상 → 힌트 단계가 자동 종료됩니다.<br>
+            · 채점: 정답 조가 있으면 각 +1점, 없으면 출제조 +차수 점수 (배점 반영).<br>
+            · 참여자 주소: <b>/hidden-word/</b> · 이 화면: <b>?admin=1</b>
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="sim.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  var SB_URL = 'https://peurtezdswuigbydogum.supabase.co';
+  var SB_KEY = 'sb_publishable_aGanIH4ygGdhQ7PSLtLEGg_ZzaB2UYM';
+  var POLL_MS = 1800;
+
+  var $ = function(s){ return document.querySelector(s); };
+  function h(tag, cls, txt){ var n=document.createElement(tag); if(cls) n.className=cls; if(txt!=null) n.textContent=txt; return n; }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function toast(msg){
+    var t=$('#toast'); t.textContent=msg; t.classList.add('show');
+    clearTimeout(toast._t); toast._t=setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+  function hhmm(iso){ if(!iso) return ''; var d=new Date(iso); if(isNaN(d)) return '';
+    return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
+  function pad2(n){ return (n<10?'0':'')+n; }
+
+  async function rpc(fn, body){
+    var res = await fetch(SB_URL + '/rest/v1/rpc/' + fn, {
+      method:'POST',
+      headers:{ 'apikey':SB_KEY, 'Authorization':'Bearer '+SB_KEY, 'Content-Type':'application/json' },
+      body: JSON.stringify(body||{})
+    });
+    var text = await res.text(); var data=null;
+    try{ data = text ? JSON.parse(text) : null; }catch(e){}
+    if(!res.ok){
+      var m = (data && data.message) ? data.message : ('오류 '+res.status);
+      var err = new Error(m); err.code = m; throw err;
+    }
+    return data;
+  }
+
+  var PHASE_TXT = { setter:'힌트 제시 중', guess:'정답 입력 중', reveal:'결과 공개' };
+  var PHASE_SUB = { setter:'출제조가 힌트를 내는 중이에요', guess:'추리조가 정답을 입력하는 중이에요', reveal:'결과가 공개되었습니다' };
+
+  function simPctClass(p){
+    if(p == null) return 'pct low';
+    if(p >= 90) return 'pct hot';
+    if(p >= 60) return 'pct mid';
+    return 'pct low';
+  }
+  function fmtPct(p){
+    if(p == null) return '—';
+    return (Math.round(p*10)/10).toFixed(1) + '%';
+  }
+
+  /* ================================================================== */
+  /*  참여자                                                             */
+  /* ================================================================== */
+  var P = { team:'', data:null, sig:'', busy:false, draft:{word:'',hint:'',guess:''}, lastTeamCount:0, polling:false, alive:false };
+
+  function initStudent(){
+    $('#studentApp').classList.remove('hide');
+    try{ P.team = localStorage.getItem('hw_team') || ''; }catch(e){}
+    $('#teamChips').addEventListener('click', function(e){
+      var b = e.target.closest('.chip'); if(!b) return;
+      P.team = b.dataset.team;
+      try{ localStorage.setItem('hw_team', P.team); }catch(err){}
+      P.draft = {word:'',hint:'',guess:''};
+      P.sig = '';
+      paintTeamChips();
+      refresh();
+    });
+    refresh();
+    setInterval(function(){ if(!document.hidden) refresh(); }, POLL_MS);
+  }
+
+  function paintTeamChips(){
+    var teams = (P.data && P.data.teams) || [];
+    if(!teams.length){ for(var i=1;i<=10;i++) teams.push(i+'조'); }
+    var box = $('#teamChips');
+    box.innerHTML = '';
+    teams.forEach(function(t){
+      var b = h('button','chip', t); b.type='button'; b.dataset.team = t;
+      if(t === P.team) b.classList.add('on');
+      box.appendChild(b);
+    });
+  }
+
+  async function refresh(){
+    try{
+      var d = await rpc('hw_public', { p_team: P.team || '' });
+      P.alive = true;
+      var sig = JSON.stringify(d);
+      var first = !P.data;
+      P.data = d;
+      if(first || d.state.team_count !== P.lastTeamCount){ P.lastTeamCount = d.state.team_count; paintTeamChips(); }
+      if(sig !== P.sig){ P.sig = sig; renderStudent(); }
+      setLive($('#sLive'), true, '실시간');
+    }catch(e){
+      setLive($('#sLive'), false, '연결 재시도 중');
+    }
+  }
+
+  function setLive(el, ok, txt){
+    if(!el) return;
+    el.classList.toggle('bad', !ok);
+    el.innerHTML = '<i></i><span></span>';
+    el.querySelector('span').textContent = txt + (ok ? ' ' + hhmm(new Date().toISOString()) : '');
+  }
+
+  function renderStudent(){
+    var d = P.data; if(!d) return;
+    var st = d.state;
+    var isSetter = (P.team && P.team === st.setter_team);
+
+    /* 상태 스트립 */
+    var strip = $('#sStrip');
+    strip.innerHTML = '';
+    strip.appendChild(tag(st.round_no + '라운드', st.round_mult > 1 ? '배점 ×' + st.round_mult : '배점 ×1'));
+    strip.appendChild(tag(st.attempt + '차', ''));
+    strip.appendChild(tag(PHASE_TXT[st.phase] || st.phase, st.phase === 'reveal' ? 'teal' : (st.phase === 'guess' ? 'gold' : '')));
+    strip.appendChild(tag('출제조', st.setter_team));
+    if(P.team){
+      var myPts = Number((d.scores||{})[P.team] || 0);
+      strip.appendChild(tag('우리 조 ' + P.team + (isSetter ? ' · 출제' : ' · 추리'), myPts + '점', 'gold'));
+    }
+
+    /* 역할 배너 */
+    var rb = $('#roleBanner');
+    if(!P.team){
+      rb.classList.remove('hide'); rb.className = 'role guesser';
+      rb.innerHTML = '우리 조를 먼저 선택해 주세요<small>조를 고르면 지금 할 일이 여기에 나옵니다.</small>';
+    } else if(isSetter){
+      rb.classList.remove('hide'); rb.className = 'role setter';
+      rb.innerHTML = '우리 조가 <b>출제조</b>입니다<small>정답 단어를 정하고 힌트를 한 단어씩 내 주세요. 다른 조에는 힌트만 보입니다.</small>';
+    } else {
+      rb.classList.remove('hide'); rb.className = 'role guesser';
+      rb.innerHTML = '우리 조는 <b>추리조</b>입니다<small>' + esc(PHASE_SUB[st.phase] || '') + '</small>';
+    }
+
+    /* 힌트 */
+    var hc = $('#hintsCard');
+    if(d.hints && d.hints.length){
+      hc.classList.remove('hide');
+      $('#hintCount').textContent = d.hints.length + '개';
+      var hl = $('#hintList'); hl.innerHTML = '';
+      d.hints.forEach(function (x) {
+        var row = h('div','hint-row');
+        row.appendChild(h('span','att', x.attempt + '차'));
+        row.appendChild(h('span','w', x.word));
+        var pct = h('span', simPctClass(Number(x.sim)), fmtPct(Number(x.sim)));
+        row.appendChild(pct);
+        hl.appendChild(row);
+      });
+    } else {
+      hc.classList.add('hide');
+    }
+
+    renderAction(d, isSetter);
+    renderScores(d);
+  }
+
+  function tag(label, value, cls){
+    var t = h('span','tag' + (cls ? ' ' + cls : ''));
+    t.innerHTML = '<span>' + esc(label) + '</span>' + (value ? ' <b>' + esc(value) + '</b>' : '');
+    return t;
+  }
+
+  function renderScores(d){
+    var box = $('#scoreList'); box.innerHTML='';
+    var teams = d.teams || [];
+    var scores = d.scores || {};
+    var rows = teams.map(function(t){ return { team:t, pts: Number(scores[t] || 0) }; });
+    rows.sort(function(a,b){ return b.pts - a.pts || (parseInt(a.team)||0) - (parseInt(b.team)||0); });
+    rows.forEach(function(r, i){
+      var row = h('div','score-row' + (r.team === P.team ? ' mine' : ''));
+      row.appendChild(h('span','n', String(i+1)));
+      row.appendChild(h('span','t', r.team));
+      row.appendChild(h('span','p' + (r.pts ? '' : ' zero'), r.pts + '점'));
+      box.appendChild(row);
+    });
+  }
+
+  /* ---------- 할 일 카드 ---------- */
+  function renderAction(d, isSetter){
+    var st = d.state;
+    var card = $('#actionCard');
+    var focusId = document.activeElement ? document.activeElement.id : '';
+    var draftGuess = ($('#guessInput')||{}).value || P.draft.guess;
+    var draftHint  = ($('#hintInput')||{}).value || P.draft.hint;
+    var draftWord  = ($('#wordInput')||{}).value || P.draft.word;
+    P.draft.guess = draftGuess; P.draft.hint = draftHint; P.draft.word = draftWord;
+
+    card.innerHTML = '';
+
+    if(!P.team){
+      card.appendChild(h('p','muted','위에서 우리 조를 선택하면 할 일이 나타납니다.'));
+      return;
+    }
+
+    /* ---- 결과 공개 ---- */
+    if(st.phase === 'reveal'){
+      var rev = d.reveal || {};
+      var box = h('div');
+      var title = h('p','label','결과');
+      box.appendChild(title);
+
+      var wordShown = !!rev.word;
+      var wb = h('div','wordbox');
+      var wbEl = h('div','wordbig' + (wordShown ? '' : ' none'), wordShown ? rev.word : '정답 비공개');
+      wb.appendChild(wbEl);
+      box.appendChild(wb);
+
+      if(rev.correct_teams && rev.correct_teams.length){
+        box.appendChild(h('p','preview big','정답 조: <b>' + rev.correct_teams.join(', ') + '</b>'));
+      } else if(isSetter){
+        box.appendChild(h('p','preview big','이번 차수 정답 조가 없습니다. <b>' + P.team + ' 방어 성공!</b>'));
+      } else if(rev.correct_teams){
+        box.appendChild(h('p','preview big','이번 차수 정답 조가 없습니다.'));
+      }
+
+      if(!isSetter && d.my && d.my.guess){
+        box.appendChild(h('p','preview','우리 조 제출: <b>' + esc(d.my.guess.word) + '</b>' +
+          (d.my.guess.correct ? ' ✓ 정답' : ' ✗')));
+      }
+      if(isSetter && st.hidden_set){
+        box.appendChild(h('p','preview','우리 조 정답: <b>' + esc(d.my.word) + '</b>'));
+      }
+
+      if(rev.guesses && rev.guesses.length){
+        var wrap = h('div'); wrap.style.marginTop='10px';
+        var tb = h('table');
+        var th = h('tr');
+        th.appendChild(h('th',null,'조')); th.appendChild(h('th',null,'제출 답안')); th.appendChild(h('th',null,'결과'));
+        tb.appendChild(th);
+        rev.guesses.forEach(function(g){
+          var tr = h('tr');
+          tr.appendChild(h('td','tm', g.team));
+          tr.appendChild(h('td','wd', g.word));
+          var td = h('td'); td.innerHTML = g.correct ? '<span class="mark ok">✓</span>' : '<span class="mark no">✗</span>';
+          tr.appendChild(td);
+          tb.appendChild(tr);
+        });
+        wrap.appendChild(tb);
+        box.appendChild(wrap);
+      }
+      card.appendChild(box);
+      return;
+    }
+
+    /* ---- 출제조 ---- */
+    if(isSetter){
+      if(!st.hidden_set){
+        card.appendChild(h('p','label','정답 단어 정하기'));
+        var f = h('div','field');
+        var inp = h('input'); inp.id='wordInput'; inp.type='text'; inp.maxLength=20;
+        inp.placeholder='우리 조의 히든워드 (예: 나무)'; inp.value = P.draft.word || '';
+        inp.autocomplete='off';
+        inp.addEventListener('input', function(){ P.draft.word = this.value; });
+        var btn = h('button','btn','저장'); btn.type='button';
+        btn.addEventListener('click', function(){
+          var v = (inp.value||'').trim();
+          if(!v) return toast('정답 단어를 입력해 주세요');
+          btn.disabled = true; btn.textContent = '저장 중…';
+          rpc('hw_set_word', { p_team:P.team, p_word:v }).then(function(){
+            P.draft.word=''; toast('정답 단어를 저장했습니다'); refresh();
+          }).catch(function(e){
+            toast(e.code === 'hints_exist' ? '힌트가 시작되어 정답을 바꿀 수 없어요' : '저장하지 못했어요. 다시 시도해 주세요');
+          }).finally(function(){ btn.disabled=false; btn.textContent='저장'; });
+        });
+        f.appendChild(inp); f.appendChild(btn);
+        card.appendChild(f);
+        card.appendChild(h('p','preview','정답은 강사님이 공개하기 전까지 <b>다른 조에 절대 보이지 않습니다.</b>'));
+        bindEnter(inp, btn);
+        restoreFocus(focusId);
+        return;
+      }
+
+      /* 정답 확정 + 힌트 입력 */
+      var head = h('div','row'); head.style.justifyContent='space-between';
+      head.appendChild(h('p','label','우리 조 정답'));
+      var badge = h('span','tag navy',''); badge.innerHTML='<b>' + esc(d.my.word) + '</b>';
+      head.appendChild(badge);
+      card.appendChild(head);
+      card.appendChild(h('p','label','힌트 한 단어'));
+
+      var hf = h('div','field');
+      var hin = h('input'); hin.id='hintInput'; hin.type='text'; hin.maxLength=20;
+      hin.placeholder='힌트 단어 (예: 숲)'; hin.value = P.draft.hint || ''; hin.autocomplete='off';
+      var hbtn = h('button','btn gold','힌트 내기'); hbtn.type='button';
+      hf.appendChild(hin); hf.appendChild(hbtn);
+      card.appendChild(hf);
+
+      var pv = h('div','preview','유사도를 계산하는 중…');
+      card.appendChild(pv);
+
+      var enginePct = null;
+      function preview(){
+        var v = (hin.value||'').trim();
+        if(!v){ pv.innerHTML = '힌트 단어를 입력하면 <b>정답과의 유사도</b>가 자동으로 계산됩니다.'; enginePct=null; return; }
+        if(!window.HWSim || !HWSim.ready()){
+          pv.innerHTML = '유사도 엔진을 준비하는 중입니다… (잠시 후 다시 입력해 주세요)';
+          return;
+        }
+        var r = HWSim.similarity(d.my.word, v);
+        enginePct = r.pct;
+        var cls = r.pct >= 95 ? 'color:#c0392b' : (r.pct >= 60 ? 'color:#8a6400' : '');
+        pv.innerHTML = '유사도 <b style="font-size:16px;' + cls + '">' + fmtPct(r.pct) + '</b>' +
+          (r.pct >= 95 ? ' · <b style="color:#c0392b">95% 이상, 힌트 단계가 자동 종료됩니다</b>' : '');
+      }
+      hin.addEventListener('input', function(){ P.draft.hint = this.value; preview(); });
+
+      HWSim.load().then(function(){ preview(); }).catch(function(){
+        pv.innerHTML = '유사도 엔진을 불러오지 못했습니다. 아래에 직접 %를 적어 힌트를 낼 수 있어요.';
+        var mf = h('div','field'); mf.style.marginTop='8px';
+        var mi = h('input'); mi.id='manualPct'; mi.type='tel'; mi.inputMode='numeric'; mi.placeholder='유사도 % 직접 입력 (0~100)';
+        mf.appendChild(mi); card.appendChild(mf);
+        mi.addEventListener('input', function(){ enginePct = this.value === '' ? null : Number(this.value); });
+      });
+
+      hbtn.addEventListener('click', function(){
+        var v = (hin.value||'').trim();
+        if(!v) return toast('힌트 단어를 입력해 주세요');
+        var pct = enginePct;
+        if(pct == null){ return toast('유사도를 계산할 수 없어요. 잠시 후 다시 시도해 주세요'); }
+        hbtn.disabled = true; hbtn.textContent='보내는 중…';
+        rpc('hw_add_hint', { p_team:P.team, p_word:v, p_sim:Number(pct) }).then(function(r){
+          P.draft.hint=''; hin.value='';
+          if(r && r.auto_closed) toast('힌트 95% 이상 · 힌트 단계가 자동 종료되었습니다');
+          else toast('힌트를 공개했습니다 (' + fmtPct(Number(pct)) + ')');
+          preview(); refresh();
+        }).catch(function(e){
+          toast(e.code === 'phase_closed' ? '이미 결과 공개 단계입니다' : '힌트를 보내지 못했어요');
+        }).finally(function(){ hbtn.disabled=false; hbtn.textContent='힌트 내기'; });
+      });
+      bindEnter(hin, hbtn);
+      preview();
+
+      if(d.hints && d.hints.length){
+        var mine = h('div'); mine.style.marginTop='12px';
+        mine.appendChild(h('p','label','우리 조가 낸 힌트'));
+        d.hints.forEach(function(x){
+          var row = h('div','hint-row');
+          row.appendChild(h('span','att', x.attempt+'차'));
+          row.appendChild(h('span','w', x.word));
+          row.appendChild(h('span', simPctClass(Number(x.sim)), fmtPct(Number(x.sim))));
+          mine.appendChild(row);
+        });
+        card.appendChild(mine);
+      }
+      restoreFocus(focusId);
+      return;
+    }
+
+    /* ---- 추리조 ---- */
+    if(st.phase === 'guess'){
+      card.appendChild(h('p','label','우리 조 예상 정답 · ' + st.attempt + '차'));
+      var gf = h('div','field');
+      var gin = h('input'); gin.id='guessInput'; gin.type='text'; gin.maxLength=30;
+      gin.placeholder='정답이라고 생각하는 단어'; gin.value = P.draft.guess || ''; gin.autocomplete='off';
+      gin.addEventListener('input', function(){ P.draft.guess = this.value; });
+      var gbtn = h('button','btn', d.my && d.my.guess ? '수정 제출' : '제출');
+      gbtn.type='button';
+      var gLabel = gbtn.textContent;
+      gbtn.addEventListener('click', function(){
+        var v = (gin.value||'').trim();
+        if(!v) return toast('예상 정답을 입력해 주세요');
+        gbtn.disabled=true; gbtn.textContent='제출 중…';
+        rpc('hw_guess', { p_team:P.team, p_word:v }).then(function(){
+          P.draft.guess=''; toast('제출 완료 · 결과 공개 전까지 수정할 수 있어요'); refresh();
+        }).catch(function(e){
+          toast(e.code === 'phase_closed' ? '지금은 정답 입력 시간이 아니에요' : '제출하지 못했어요');
+        }).finally(function(){ gbtn.disabled=false; gbtn.textContent=gLabel; });
+      });
+      gf.appendChild(gin); gf.appendChild(gbtn);
+      card.appendChild(gf);
+      bindEnter(gin, gbtn);
+      if(d.my && d.my.guess){
+        card.appendChild(h('p','preview','제출 완료 · <b>' + esc(d.my.guess.word) + '</b> <span class="tiny">(' + hhmm(d.my.guess.updated_at) + ' 제출)</span>'));
+      } else {
+        card.appendChild(h('p','preview','아직 제출하지 않았어요. 결과 공개 전까지 여러 번 고칠 수 있습니다.'));
+      }
+      restoreFocus(focusId);
+      return;
+    }
+
+    /* hint 제시 중 (추리조) */
+    card.appendChild(h('p','label','지금은 힌트를 기다리는 중'));
+    card.appendChild(h('p','muted','출제조가 힌트를 내면 위에 공개됩니다. 강사님이 <b>정답 입력</b>을 열면 여기에서 답을 낼 수 있어요.'));
+    if(d.my && d.my.guess){
+      card.appendChild(h('p','preview','이전 차수에 낸 답: <b>' + esc(d.my.guess.word) + '</b> <span class="tiny">(이번 차수 아님)</span>'));
+    }
+  }
+
+  function bindEnter(input, btn){
+    input.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); btn.click(); } });
+  }
+  function restoreFocus(id){
+    if(!id) return;
+    var el = document.getElementById(id);
+    if(el && el.tagName === 'INPUT'){ var v = el.value; el.focus(); el.value = v; }
+  }
+
+  /* ================================================================== */
+  /*  강사                                                              */
+  /* ================================================================== */
+  var A = { pin:'', data:null, hideWord:true, hideGuess:false, correct:{}, sims:{}, editing:null, timer:null, sig:'' };
+
+  function initAdmin(){
+    $('#adminApp').classList.remove('hide');
+    var saved=null; try{ saved = sessionStorage.getItem('hw_pin'); }catch(e){}
+    if(saved){ A.pin = saved; enterAdmin(); }
+    else {
+      $('#pinBtn').addEventListener('click', tryPin);
+      $('#pinInput').addEventListener('keydown', function(e){ if(e.key==='Enter') tryPin(); });
+      $('#pinInput').focus();
+    }
+  }
+
+  async function tryPin(){
+    var v = ($('#pinInput').value||'').trim();
+    if(!v){ $('#pinErr').textContent='PIN을 입력해 주세요'; return; }
+    $('#pinErr').textContent='';
+    try{
+      await rpc('hw_admin_state', { p_pin:v });
+      A.pin = v; try{ sessionStorage.setItem('hw_pin', v); }catch(e){}
+      enterAdmin();
+    }catch(e){
+      $('#pinErr').textContent = (e.code === 'bad_pin') ? 'PIN이 맞지 않습니다' : '연결이 원활하지 않습니다';
+    }
+  }
+
+  function enterAdmin(){
+    $('#pinGate').classList.add('hide');
+    $('#adminBody').classList.remove('hide');
+
+    $('#segRound').addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      var r = Number(b.dataset.r);
+      cfg({ p_round_no:r, p_round_mult: r >= 2 ? 2 : 1 });
+    });
+    $('#segMult').addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      cfg({ p_round_mult:Number(b.dataset.m) });
+    });
+    $('#segAttempt').addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      cfg({ p_attempt:Number(b.dataset.a) });
+    });
+    $('#segPhase').addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      cfg({ p_phase:b.dataset.p });
+    });
+    $('#setterSel').addEventListener('change', function(){ cfg({ p_setter:this.value }); });
+    $('#tcMinus').addEventListener('click', function(){ setTeamCount(Number($('#tcInput').value||10) - 1); });
+    $('#tcPlus').addEventListener('click', function(){ setTeamCount(Number($('#tcInput').value||10) + 1); });
+    $('#tcInput').addEventListener('change', function(){ setTeamCount(Number(this.value||10)); });
+
+    $('#wordEye').addEventListener('click', function(){ A.hideWord = !A.hideWord; renderAdmin(); });
+    $('#wordProject').addEventListener('click', function(){
+      cfg({ p_show_word: !(A.data && A.data.state.show_word) });
+    });
+    $('#guessEye').addEventListener('click', function(){ A.hideGuess = !A.hideGuess; renderAdmin(); });
+    $('#autoMark').addEventListener('click', applyAutoMark);
+
+    $('#awardBtn').addEventListener('click', doAward);
+    $('#undoBtn').addEventListener('click', doUndo);
+    $('#resetScores').addEventListener('click', function(){
+      askConfirm('점수 초기화','모든 조의 점수를 0점으로 되돌립니다.\n계속할까요?','초기화', true).then(function(ok){
+        if(!ok) return;
+        var teams = (A.data && A.data.teams) || [];
+        var sc = (A.data && A.data.scores) || {};
+        var jobs = teams.filter(function(t){ return Number(sc[t]||0) !== 0; })
+          .map(function(t){ return rpc('hw_adjust', { p_pin:A.pin, p_team:t, p_delta:-Number(sc[t]||0) }); });
+        Promise.all(jobs).then(function(){ toast('점수를 0점으로 되돌렸습니다'); refreshAdmin(); })
+          .catch(function(){ toast('초기화하지 못했어요'); });
+      });
+    });
+
+    $('#nextAttempt').addEventListener('click', function(){
+      askConfirm('다음 차수','지금 차수를 마치고 다음 차수로 넘어갑니다.\n힌트와 답안은 차수별로 남습니다.','넘어가기').then(function(ok){
+        if(!ok) return;
+        rpc('hw_next_attempt', { p_pin:A.pin }).then(function(){ toast('다음 차수로 넘어갔습니다'); refreshAdmin(); })
+          .catch(function(){ toast('진행하지 못했어요'); });
+      });
+    });
+    $('#nextRound').addEventListener('click', function(){
+      askConfirm('다음 라운드','새 라운드를 시작합니다. 출제조가 다음 조로 넘어가고\n힌트·답안이 비워지며 배점이 ×2가 됩니다. (점수는 유지)','시작').then(function(ok){
+        if(!ok) return;
+        rpc('hw_next_round', { p_pin:A.pin }).then(function(){ toast('새 라운드를 시작했습니다'); refreshAdmin(); })
+          .catch(function(){ toast('진행하지 못했어요'); });
+      });
+    });
+    $('#resetRound').addEventListener('click', function(){
+      askConfirm('이번 라운드 비우기','현재 라운드의 힌트와 답안을 모두 지웁니다.\n점수는 그대로 남습니다.','비우기', true).then(function(ok){
+        if(!ok) return;
+        rpc('hw_reset_round', { p_pin:A.pin }).then(function(){ toast('이번 라운드를 비웠습니다'); refreshAdmin(); })
+          .catch(function(){ toast('비우지 못했어요'); });
+      });
+    });
+    $('#resetAll').addEventListener('click', function(){
+      askConfirm('전체 초기화','힌트·답안·점수를 모두 지우고 1라운드 1차, 1조 출제로 되돌립니다.\n되돌릴 수 없습니다.','전체 초기화', true).then(function(ok){
+        if(!ok) return;
+        rpc('hw_reset_all', { p_pin:A.pin }).then(function(){ toast('전체 초기화했습니다'); refreshAdmin(); })
+          .catch(function(){ toast('초기화하지 못했어요'); });
+      });
+    });
+
+    HWSim.load().catch(function(){});
+    refreshAdmin();
+    A.timer = setInterval(function(){ if(!document.hidden) refreshAdmin(); }, POLL_MS);
+  }
+
+  function cfg(body){
+    body.p_pin = A.pin;
+    rpc('hw_config', body).then(function(){ refreshAdmin(); })
+      .catch(function(e){ toast(e.code === 'bad_pin' ? 'PIN이 만료되었습니다. 새로고침해 주세요' : '설정을 바꾸지 못했어요'); });
+  }
+  function setTeamCount(n){
+    if(isNaN(n)) n = 10;
+    n = Math.max(2, Math.min(16, n));
+    cfg({ p_team_count:n });
+  }
+
+  async function refreshAdmin(){
+    try{
+      var d = await rpc('hw_admin_state', { p_pin:A.pin });
+      A.data = d;
+      A.correct = {};
+      (d.guesses||[]).forEach(function(g){ if(g.correct) A.correct[g.team] = true; });
+      setLive($('#aLive'), true, '실시간');
+      renderAdmin();
+    }catch(e){
+      if(e.code === 'bad_pin'){
+        try{ sessionStorage.removeItem('hw_pin'); }catch(err){}
+        location.reload(); return;
+      }
+      setLive($('#aLive'), false, '연결 재시도 중');
+    }
+  }
+
+  function renderAdmin(){
+    var d = A.data; if(!d) return;
+    var st = d.state;
+    var teams = d.teams || [];
+
+    /* segmented */
+    mark('#segRound', 'r', String(st.round_no));
+    mark('#segMult', 'm', String(st.round_mult));
+    mark('#segAttempt', 'a', String(st.attempt));
+    mark('#segPhase', 'p', st.phase);
+
+    var sel = $('#setterSel');
+    if(sel.dataset.n !== String(teams.length) || sel.value !== st.setter_team){
+      sel.innerHTML=''; sel.dataset.n = String(teams.length);
+      teams.forEach(function(t){
+        var o = document.createElement('option'); o.value = t; o.textContent = t + ' (출제)';
+        if(t === st.setter_team) o.selected = true;
+        sel.appendChild(o);
+      });
+    }
+    if(document.activeElement !== $('#tcInput')) $('#tcInput').value = st.team_count;
+
+    /* 정답 단어 */
+    var wb = $('#wordBox'); wb.innerHTML='';
+    if(!st.hidden_word){
+      wb.appendChild(h('div','wordbig none','아직 정답이 정해지지 않았습니다'));
+    } else {
+      var w = h('div','wordbig' + (A.hideWord ? ' mask' : ''), st.hidden_word);
+      wb.appendChild(w);
+      wb.appendChild(h('span','tiny', '글자 수 ' + st.hidden_word.length));
+      wb.appendChild(h('span','tag ' + (st.show_word ? 'teal' : ''), st.show_word ? '참가자에게 공개 중' : '참가자에게 비공개'));
+    }
+    $('#wordEye').textContent = A.hideWord ? '🙈 가림' : '👀 보임';
+    $('#guessEye').textContent = A.hideGuess ? '🙈 답안 가림' : '👀 답안 보임';
+    document.body.classList.toggle('mask-blk', A.hideGuess);
+
+    /* 힌트 */
+    var hb = $('#adminHints'); hb.innerHTML='';
+    $('#adminHintCount').textContent = (d.hints||[]).length + '개';
+    if(!(d.hints||[]).length){
+      hb.appendChild(h('div','empty','아직 힌트가 없습니다'));
+    } else {
+      var list = h('div','hint-list');
+      d.hints.forEach(function(x){
+        var row = h('div','hint-row');
+        row.appendChild(h('span','att', x.attempt+'차'));
+        row.appendChild(h('span','w', x.word));
+        var pct = h('span', simPctClass(Number(x.sim)), fmtPct(Number(x.sim)));
+        pct.style.cursor = 'pointer';
+        pct.title = '눌러서 수정';
+        pct.addEventListener('click', function(){ editHintSim(x, row); });
+        row.appendChild(pct);
+        var del = h('button','btn sm danger','삭제'); del.type='button';
+        del.addEventListener('click', function(){
+          rpc('hw_del_hint', { p_pin:A.pin, p_id:x.id }).then(refreshAdmin).catch(function(){ toast('삭제하지 못했어요'); });
+        });
+        if(!A.editing) row.appendChild(del);
+        list.appendChild(row);
+      });
+      hb.appendChild(list);
+    }
+
+    /* 답안 */
+    var gb = $('#guessTable'); gb.innerHTML='';
+    var guesses = (d.guesses||[]).filter(function(g){ return g.attempt === st.attempt; });
+    var allGuesses = d.guesses || [];
+    $('#guessCount').textContent = guesses.length + '개 조 / ' + st.attempt + '차';
+    if(!allGuesses.length){
+      gb.appendChild(h('div','empty','아직 제출된 답안이 없습니다'));
+    } else {
+      var tb = h('table');
+      var head = h('tr');
+      head.appendChild(h('th',null,'조')); head.appendChild(h('th',null,'제출 답안'));
+      head.appendChild(h('th',null,'유사도')); head.appendChild(h('th',null,'정답'));
+      tb.appendChild(head);
+      var rows = allGuesses.slice().sort(function(a,b){
+        return (parseInt(a.team)||0)-(parseInt(b.team)||0) || a.attempt-b.attempt;
+      });
+      var normTarget = HWSim.normalize(st.hidden_word || '');
+      rows.forEach(function(g){
+        var tr = h('tr');
+        tr.appendChild(h('td','tm', g.team + (g.attempt>1? ' ·'+g.attempt+'차' : '')));
+        var wd = h('td','wd'); wd.className = 'wd' + (A.hideGuess ? ' mask' : ''); wd.textContent = g.word;
+        tr.appendChild(wd);
+
+        var sim = null;
+        if(st.hidden_word && window.HWSim && HWSim.ready()){
+          var ck = g.id + ':' + g.word;
+          if(A.sims[ck] == null) A.sims[ck] = HWSim.similarity(st.hidden_word, g.word);
+          sim = A.sims[ck].pct;
+        }
+        var pc = h('td','pc'); pc.textContent = sim == null ? '—' : fmtPct(sim);
+        if(sim != null){ pc.style.color = sim >= 90 ? '#127a63' : (sim >= 60 ? '#8a6400' : '#93a1b1'); }
+        tr.appendChild(pc);
+
+        var td = h('td');
+        var auto = normTarget && HWSim.normalize(g.word) === normTarget;
+        var isC = !!A.correct[g.team];
+        var b = h('button','mark' + (isC ? ' ok' : ''), isC ? '✓' : '·');
+        b.type='button';
+        b.addEventListener('click', function(){
+          A.correct[g.team] = !A.correct[g.team];
+          saveCorrect();
+        });
+        td.appendChild(b);
+        if(auto && !isC) td.insertAdjacentHTML('beforeend','<span class="auto">자동</span>');
+        tr.appendChild(td);
+        tb.appendChild(tr);
+      });
+      gb.appendChild(tb);
+    }
+
+    /* 채점 미리보기 */
+    var correctTeams = Object.keys(A.correct).filter(function(t){ return A.correct[t]; });
+    var box = $('#awardBox'); box.innerHTML='';
+    if(correctTeams.length){
+      var pts = 1 * st.round_mult;
+      box.innerHTML = '정답 조 <b>' + correctTeams.join(', ') + '</b> → 각 <b>+' + pts + '점</b>' +
+        (st.round_mult > 1 ? ' <span class="tiny">(1점 × 배점 ' + st.round_mult + ')</span>' : '');
+    } else {
+      var sp = st.attempt * st.round_mult;
+      box.innerHTML = '정답 조 없음 → 출제조 <b>' + st.setter_team + ' +' + sp + '점</b>' +
+        ' <span class="tiny">(' + st.attempt + '차 ' + st.attempt + '점 × 배점 ' + st.round_mult + ')</span>';
+    }
+
+    /* 점수판 */
+    var sc = $('#adminScores'); sc.innerHTML='';
+    var scores = d.scores || {};
+    var rows2 = teams.map(function(t){ return {team:t, pts:Number(scores[t]||0)}; });
+    rows2.sort(function(a,b){ return b.pts-a.pts || (parseInt(a.team)||0)-(parseInt(b.team)||0); });
+    rows2.forEach(function(r,i){
+      var row = h('div','score-row');
+      row.appendChild(h('span','n', String(i+1)));
+      row.appendChild(h('span','t', r.team));
+      row.appendChild(h('span','p' + (r.pts?'':' zero'), r.pts + '점'));
+      var m = h('button','btn sm ghost','−1'); m.type='button'; m.style.padding='5px 9px';
+      m.addEventListener('click', function(){ adjust(r.team, -1); });
+      var p = h('button','btn sm ghost','+1'); p.type='button'; p.style.padding='5px 9px';
+      p.addEventListener('click', function(){ adjust(r.team, +1); });
+      row.appendChild(m); row.appendChild(p);
+      sc.appendChild(row);
+    });
+  }
+
+  function mark(sel, attr, val){
+    document.querySelectorAll(sel + ' button').forEach(function(b){
+      b.classList.toggle('on', b.dataset[attr] === val);
+    });
+  }
+
+  function editHintSim(x, row){
+    if(A.editing) return;
+    A.editing = x.id;
+    var holder = row.querySelector('.pct');
+    var inp = document.createElement('input');
+    inp.type = 'tel'; inp.inputMode='numeric'; inp.value = String(Number(x.sim));
+    inp.style.width = '64px'; inp.style.textAlign='center'; inp.style.fontWeight='900';
+    inp.style.fontSize='15px'; inp.style.border='1.5px solid #1b2a4a'; inp.style.borderRadius='8px'; inp.style.padding='5px';
+    holder.replaceWith(inp);
+    inp.focus(); inp.select();
+    function done(save){
+      if(!A.editing) return;
+      var v = Number(inp.value);
+      A.editing = null;
+      if(save && !isNaN(v)){
+        rpc('hw_set_hint_sim', { p_pin:A.pin, p_id:x.id, p_sim:Math.max(0,Math.min(100,v)) })
+          .then(function(){ toast('유사도를 수정했습니다'); refreshAdmin(); })
+          .catch(function(){ toast('수정하지 못했어요'); renderAdmin(); });
+      } else renderAdmin();
+    }
+    inp.addEventListener('blur', function(){ done(true); });
+    inp.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); done(true); }
+      if(e.key === 'Escape'){ e.preventDefault(); done(false); }
+    });
+  }
+
+  function applyAutoMark(){
+    if(!A.data || !A.data.state.hidden_word) return toast('먼저 정답 단어가 정해져야 합니다');
+    var target = HWSim.normalize(A.data.state.hidden_word);
+    var n = 0;
+    (A.data.guesses||[]).forEach(function(g){
+      if(HWSim.normalize(g.word) === target && !A.correct[g.team]){ A.correct[g.team] = true; n++; }
+    });
+    if(!n) return toast('자동으로 일치하는 답안이 없습니다');
+    saveCorrect();
+  }
+
+  function saveCorrect(){
+    var list = Object.keys(A.correct).filter(function(t){ return A.correct[t]; });
+    rpc('hw_set_correct', { p_pin:A.pin, p_teams:list })
+      .then(function(){ renderAdmin(); })
+      .catch(function(){ toast('정답 표시를 저장하지 못했어요'); });
+  }
+
+  function doAward(){
+    if(!A.data) return;
+    var st = A.data.state;
+    var correctTeams = Object.keys(A.correct).filter(function(t){ return A.correct[t]; });
+    var msg;
+    if(correctTeams.length){
+      msg = '정답 조: ' + correctTeams.join(', ') + '\n각 +' + (1*st.round_mult) + '점을 지급합니다.';
+    } else {
+      msg = '정답 조가 없습니다.\n출제조 ' + st.setter_team + '에 +' + (st.attempt*st.round_mult) + '점을 지급합니다.';
+    }
+    askConfirm('채점', msg + '\n\n채점하면 정답과 답안이 참가자 화면에 공개됩니다.', '채점하기').then(function(ok){
+      if(!ok) return;
+      rpc('hw_award', { p_pin:A.pin, p_teams:correctTeams }).then(function(r){
+        toast(r.total + '점을 반영했습니다');
+        refreshAdmin();
+      }).catch(function(){ toast('채점하지 못했어요'); });
+    });
+  }
+
+  function doUndo(){
+    rpc('hw_undo', { p_pin:A.pin }).then(function(r){
+      toast('마지막 채점을 되돌렸습니다'); refreshAdmin();
+    }).catch(function(e){
+      toast(e.code === 'nothing_to_undo' ? '되돌릴 채점이 없습니다' : '되돌리지 못했어요');
+    });
+  }
+
+  function adjust(team, delta){
+    rpc('hw_adjust', { p_pin:A.pin, p_team:team, p_delta:delta })
+      .then(refreshAdmin).catch(function(){ toast('점수를 바꾸지 못했어요'); });
+  }
+
+  /* ---------- 확인 모달 ---------- */
+  function askConfirm(title, text, okLabel, danger){
+    return new Promise(function(resolve){
+      var layer = h('div','mask-layer');
+      var modal = h('div','modal');
+      modal.appendChild(h('h3',null,title));
+      modal.appendChild(h('p',null,text));
+      var acts = h('div','acts');
+      var cancel = h('button','btn ghost','취소'); cancel.type='button';
+      var ok = h('button','btn' + (danger ? ' danger' : ''), okLabel || '확인'); ok.type='button';
+      acts.appendChild(cancel); acts.appendChild(ok);
+      modal.appendChild(acts); layer.appendChild(modal);
+      document.body.appendChild(layer);
+      function close(v){ document.body.removeChild(layer); resolve(v); }
+      cancel.addEventListener('click', function(){ close(false); });
+      ok.addEventListener('click', function(){ close(true); });
+      layer.addEventListener('click', function(e){ if(e.target === layer) close(false); });
+      ok.focus();
+    });
+  }
+
+  /* ================================================================== */
+  var isAdmin = new URLSearchParams(location.search).has('admin');
+  if(isAdmin) initAdmin(); else initStudent();
+})();
+</script>
+</body>
+</html>

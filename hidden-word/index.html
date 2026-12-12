@@ -502,7 +502,7 @@
 
     /* 힌트 */
     var hc = $('#hintsCard');
-    if(d.hints && d.hints.length){
+    if(d.hints && d.hints.length && !isSetter){
       hc.classList.remove('hide');
       $('#hintCount').textContent = d.hints.length + '개';
       var hl = $('#hintList'); hl.innerHTML = '';

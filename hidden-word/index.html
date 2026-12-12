@@ -553,6 +553,9 @@
       (d.my && d.my.guess ? d.my.guess.word : ''), (isSetter ? (d.hints || []).length : 0)].join('|');
     if(akey === lastActionKey) return;
     lastActionKey = akey;
+    var roundKey = st.round_no + '|' + st.attempt;
+    if(P.lastRoundKey && P.lastRoundKey !== roundKey){ P.draft = {word:'',hint:'',guess:''}; }
+    P.lastRoundKey = roundKey;
     var focusId = document.activeElement ? document.activeElement.id : '';
     var draftGuess = ($('#guessInput')||{}).value || P.draft.guess;
     var draftHint  = ($('#hintInput')||{}).value || P.draft.hint;
@@ -765,7 +768,9 @@
 
     /* hint 제시 중 (추리조) */
     card.appendChild(h('p','label','지금은 힌트를 기다리는 중'));
-    card.appendChild(h('p','muted','출제조가 힌트를 내면 위에 공개됩니다. 강사님이 <b>정답 입력</b>을 열면 여기에서 답을 낼 수 있어요.'));
+    var wait = h('p','muted');
+    wait.innerHTML = '출제조가 힌트를 내면 위에 공개됩니다. 강사님이 <b>정답 입력</b>을 열면 여기에서 답을 낼 수 있어요.';
+    card.appendChild(wait);
     if(d.my && d.my.guess){
       var pg = h('p','preview');
       pg.innerHTML = '이번 차수에 낸 답: <b>' + esc(d.my.guess.word) + '</b>';

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2027 기업교육 제안서 | 조이교육컨설팅 — 직급별 성장 로드맵 · 주제별 맞춤 교육</title>
-<meta name="description" content="조이교육컨설팅 2027 기업교육 제안서. 신입부터 임원까지 7단계 SHIP 시리즈 직급별 성장 로드맵과 소프트스킬·인문학·강사양성·AI 주제별 커리큘럼, PBL 실습 중심 교육 설계·운영 프로세스. 2020~2026년 143개 업체 288건 교육 실적.">
+<meta name="description" content="조이교육컨설팅 2027 기업교육 제안서. 2005년부터 이어온 22년 차 기업·공공기관 교육 전문가 조안나 박사가 신입부터 임원까지 7단계 SHIP 시리즈 직급별 성장 로드맵과 소프트스킬·인문학·강사양성·AI 주제별 커리큘럼, PBL 실습 중심 교육 설계·운영 프로세스를 제안합니다. 143개 업체 288건 교육 실적.">
 <meta name="theme-color" content="#0F2342">
 <meta property="og:type" content="website">
 <meta property="og:title" content="2027 기업교육 제안서 | 조이교육컨설팅">
-<meta property="og:description" content="직급별 성장 로드맵(SHIP 시리즈)과 주제별 맞춤 교육 — 조이교육컨설팅 조안나 박사. 2020~2026년 143개 업체 · 288건 교육.">
+<meta property="og:description" content="직급별 성장 로드맵(SHIP 시리즈)과 주제별 맞춤 교육 — 조이교육컨설팅 조안나 박사. 2005년부터 이어온 22년 차 기업·공공기관 교육 전문가 · 143개 업체 · 288건 교육.">
 <meta property="og:url" content="https://annahoho777.github.io/Joyedulegal/2027/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2342'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' font-weight='700' text-anchor='middle' fill='%23D97706'%3EJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -370,18 +370,42 @@
   .proc-side .card p b{color:var(--navy-soft);font-weight:800}
 
   /* ---------- Record ---------- */
-  .rec-band{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-  .rec{
-    background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px;
-    position:relative;overflow:hidden;
+  .client-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+  .client-card{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    min-height:104px;padding:16px 10px;
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 8px 20px rgba(15,35,66,.05);
+    font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1.35;
+    transition:transform .2s var(--ease),box-shadow .2s ease,border-color .2s ease;
   }
-  .rec::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--gold),rgba(217,119,6,.2))}
-  .rec .lab{font-size:12.5px;font-weight:800;color:var(--gold);letter-spacing:.02em}
-  .rec .val{font-family:var(--serif);font-size:40px;font-weight:700;color:var(--navy);line-height:1.15;margin-top:8px;letter-spacing:-.03em}
-  .rec .val small{font-family:var(--sans);font-size:15px;font-weight:700;color:var(--navy-soft);margin-left:3px}
-  .rec .desc{font-size:13px;color:var(--muted);margin-top:5px}
+  .client-card:hover{transform:translateY(-2px);border-color:#D5DCE7;box-shadow:0 14px 28px rgba(15,35,66,.09)}
+  .client-more{color:#A3ACBA;font-size:17px;font-weight:600;letter-spacing:.02em}
+  .client-more:hover{color:#7C8798}
+
+  .metric-bar{
+    margin-top:22px;display:grid;grid-template-columns:repeat(4,1fr);
+    background:linear-gradient(180deg,#1D273C 0%,#1B2437 100%);
+    border-radius:24px;padding:28px 18px 26px;
+    box-shadow:0 20px 44px rgba(15,24,43,.18);
+  }
+  .metric{padding:0 14px;text-align:center}
+  .metric + .metric{border-left:1px solid rgba(255,255,255,.1)}
+  .metric-num{
+    display:block;font-family:var(--sans);font-weight:900;
+    font-size:clamp(34px,4.1vw,50px);line-height:1.08;letter-spacing:-.03em;
+    color:#F59E0B;white-space:nowrap;
+  }
+  .metric-num em{font-style:normal;font-size:.6em;font-weight:800;margin-left:1px;letter-spacing:0}
+  .metric-label{display:block;margin-top:9px;font-size:14px;font-weight:500;line-height:1.45;color:#D5DCE8}
+
+  .rec-subhead{margin-top:44px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .rec-subhead h3{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--navy);letter-spacing:-.02em}
+  .rec-subhead span{font-size:13.5px;color:var(--muted);font-weight:500}
 
   .rec-table{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .rec-subhead + .rec-table{margin-top:14px}
+  .rec-subhead + .roster-wrap{margin-top:14px}
   .rec-table table{width:100%;border-collapse:collapse;font-size:14.5px}
   .rec-table th{
     background:var(--navy);color:#fff;font-weight:700;font-size:13px;letter-spacing:.04em;
@@ -536,7 +560,8 @@
     .stat:nth-child(n+3){border-top:1px solid var(--line)}
     .topic-grid,.prog-grid{grid-template-columns:1fr;max-width:640px}
     .about-grid{grid-template-columns:1fr}
-    .rec-band{grid-template-columns:repeat(2,1fr)}
+    .client-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .client-card{min-height:88px;font-size:14.5px}
     .comp-strip{grid-template-columns:repeat(2,1fr)}
     .roster-wrap{grid-template-columns:1fr}
     .quote-card{min-height:320px}
@@ -576,8 +601,15 @@
     .proc-panel{padding:30px 24px 26px;border-radius:20px}
     .proc-step{grid-template-columns:38px 1fr;gap:13px}
     .proc-step .no{width:34px;height:34px;font-size:14px}
-    .rec{padding:22px 18px}
-    .rec .val{font-size:32px}
+    .client-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .client-card{min-height:66px;padding:10px 8px;font-size:13.8px;border-radius:12px}
+    .client-more{font-size:15px}
+    .metric-bar{grid-template-columns:repeat(2,1fr);gap:20px 0;padding:22px 8px;border-radius:18px}
+    .metric{padding:0 8px}
+    .metric:nth-child(odd){border-left:0}
+    .metric:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1);padding-top:20px}
+    .metric-num{font-size:32px}
+    .metric-label{font-size:12.5px;margin-top:6px}
     .rec-table table{font-size:13.5px}
     .rec-table th,.rec-table td{padding:11px 14px}
     .rec-table td:first-child{width:42%;white-space:normal}
@@ -626,7 +658,7 @@
       <div class="hero-copy">
         <p class="eyebrow">2027 기업교육 제안서 · JOY E&amp;C</p>
         <h1 id="hero-title">직급의 전환점마다,<br>주제마다<br><span class="accent">맞춤 교육</span></h1>
-        <p class="hero-lead">신입부터 임원까지 <strong>7단계 성장 로드맵(SHIP 시리즈)</strong>과<br>주제별 커리큘럼으로 조직의 지금에 맞춘 교육을 설계합니다.</p>
+        <p class="hero-lead"><strong>2005년부터 이어온 22년 차</strong> 기업·공공기관 교육 전문가가<br>신입부터 임원까지 <strong>7단계 성장 로드맵(SHIP 시리즈)</strong>과 주제별 커리큘럼으로 조직의 지금에 맞춘 교육을 설계합니다.</p>
         <p class="hero-mission"><i aria-hidden="true"></i>즐거운 배움으로 의미를 찾고, 나눔으로 함께 성장합니다</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#contact">
@@ -651,7 +683,7 @@
           <li><span>+</span>설계 → 운영 → 사후관리 4단계</li>
         </ul>
         <div class="hero-card-foot">
-          <span>2020~2026 실적</span>
+          <span>2005년~ 22년 차 교육 전문가</span>
           <strong>143개 업체 · 288건</strong>
         </div>
       </aside>
@@ -663,19 +695,19 @@
     <div class="wrap">
       <div class="stats-band reveal" role="list" aria-label="조이교육컨설팅 주요 지표">
         <div class="stat" role="listitem">
-          <div class="stat-label">CAREER</div>
+          <div class="stat-label">CAREER · SINCE 2005</div>
           <div class="stat-value">22<small>년 차</small></div>
-          <div class="stat-desc">기업·공공기관 교육 경력</div>
+          <div class="stat-desc">2005년부터 이어온 기업·공공기관 교육 경력</div>
         </div>
         <div class="stat" role="listitem">
-          <div class="stat-label">2020~2026 누적 업체</div>
+          <div class="stat-label">누적 교육 업체</div>
           <div class="stat-value">143<small>개 업체</small></div>
-          <div class="stat-desc">중복 통합 기준 교육 업체</div>
+          <div class="stat-desc">중복 통합 기준 누적 업체</div>
         </div>
         <div class="stat" role="listitem">
-          <div class="stat-label">2020~2026 누적 건수</div>
+          <div class="stat-label">누적 교육 건수</div>
           <div class="stat-value">288<small>건</small></div>
-          <div class="stat-desc">교육 진행 건수</div>
+          <div class="stat-desc">누적 교육 진행 건수</div>
         </div>
         <div class="stat" role="listitem">
           <div class="stat-label">PARTNER</div>
@@ -1070,32 +1102,54 @@
   <section class="section" id="record" aria-labelledby="record-title">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="eyebrow">05 · TRACK RECORD 2020–2026</p>
+        <p class="eyebrow">05 · TRACK RECORD · SINCE 2005</p>
         <h2 id="record-title">교육 실적</h2>
-        <p>2020년부터 2026년까지 민간기업과 공공기관을 가리지 않고 현장을 지켜 왔습니다. 동일 업체를 통합한 기준으로 143개 업체, 288건의 교육을 진행했습니다.</p>
+        <p>2005년부터 강의 현장을 지켜온 <strong>22년 차 기업·공공기관 교육 전문가</strong>가 이끄는 조이교육컨설팅이 민간기업과 공공기관을 가리지 않고 함께해 왔습니다. 동일 업체를 통합한 기준으로 143개 업체, 288건의 교육을 진행했습니다.</p>
       </div>
 
-      <div class="rec-band">
-        <div class="rec reveal" style="--d:.03s">
-          <div class="lab">교육 업체</div>
-          <div class="val">143<small>개</small></div>
-          <div class="desc">중복 통합 기준</div>
+      <div class="client-grid reveal" role="list" aria-label="주요 출강 기관·기업">
+        <div class="client-card" role="listitem">에쓰오일</div>
+        <div class="client-card" role="listitem">삼성전자반도체</div>
+        <div class="client-card" role="listitem">삼성디스플레이</div>
+        <div class="client-card" role="listitem">현대자동차</div>
+        <div class="client-card" role="listitem">현대중공업</div>
+        <div class="client-card" role="listitem">한솔그룹</div>
+        <div class="client-card" role="listitem">LG유플러스</div>
+        <div class="client-card" role="listitem">SK오션플랜트</div>
+        <div class="client-card" role="listitem">한국항공우주산업</div>
+        <div class="client-card" role="listitem">한국종합기술</div>
+        <div class="client-card" role="listitem">성우하이텍</div>
+        <div class="client-card" role="listitem">국민건강보험공단</div>
+        <div class="client-card" role="listitem">한국도로공사</div>
+        <div class="client-card" role="listitem">코레일</div>
+        <div class="client-card" role="listitem">한국주택금융공사</div>
+        <div class="client-card" role="listitem">지방자치인재개발원</div>
+        <div class="client-card" role="listitem">광주광역시인재개발원</div>
+        <a class="client-card client-more" href="#roster" id="moreClients" role="listitem" aria-label="전체 출강 목록 보기">More..</a>
+      </div>
+
+      <div class="metric-bar reveal" role="list" aria-label="조이교육컨설팅 주요 지표">
+        <div class="metric" role="listitem">
+          <b class="metric-num">2005<em>~</em></b>
+          <span class="metric-label">22년 차 기업·공공기관 교육 경력</span>
         </div>
-        <div class="rec reveal" style="--d:.06s">
-          <div class="lab">교육 진행</div>
-          <div class="val">288<small>건</small></div>
-          <div class="desc">2020~2026 누적</div>
+        <div class="metric" role="listitem">
+          <b class="metric-num">143<em>+</em></b>
+          <span class="metric-label">누적 협력 기관·기업</span>
         </div>
-        <div class="rec reveal" style="--d:.09s">
-          <div class="lab">민간기업</div>
-          <div class="val">54<small>개사</small></div>
-          <div class="desc">제조·에너지·IT·서비스</div>
+        <div class="metric" role="listitem">
+          <b class="metric-num">288<em>+</em></b>
+          <span class="metric-label">누적 교육 프로젝트 수행</span>
         </div>
-        <div class="rec reveal" style="--d:.12s">
-          <div class="lab">공공 · 기관</div>
-          <div class="val">89<small>개</small></div>
-          <div class="desc">지자체·인재개발원·공공기관</div>
+        <div class="metric" role="listitem">
+          <b class="metric-num">4.5<em> / 5.0</em></b>
+          <span class="metric-label">조이 파트너 평균 강의 만족도</span>
         </div>
+      </div>
+
+      <div class="rec-subhead reveal">
+        <h3>분야별 주요 고객</h3>
+        <span>10개 교육 분야별 대표 고객</span>
       </div>
 
       <div class="rec-table reveal">
@@ -1119,23 +1173,28 @@
         </table>
       </div>
 
+      <div class="rec-subhead reveal" id="roster">
+        <h3>전체 출강 목록</h3>
+        <span>민간기업 57개사 · 공공기관·유관기관 85개 기관</span>
+      </div>
+
       <div class="roster-wrap">
         <details class="roster reveal" style="--d:.03s">
-          <summary>민간기업 주요 출강 <span class="cnt">57개사 · 2023~2026</span></summary>
+          <summary>민간기업 주요 출강 <span class="cnt">57개사</span></summary>
           <div class="roster-list">
             <span>에쓰오일</span><span>덕양산업</span><span>한국종합기술</span><span>성우하이텍</span><span>한솔그룹</span><span>린나이코리아</span><span>삼성디스플레이</span><span>와이즈교육</span><span>해성디에스</span><span>삼성전자반도체</span><span>신동아건설</span><span>아름다운가게</span><span>여천NCC</span><span>유니투스</span><span>코스맥스</span><span>타타대우자동차</span><span>한국선급</span><span>현대이엔티</span><span>SK오션플랜트</span><span>건화</span><span>세르비에</span><span>광주시티병원</span><span>스펙스페이드</span><span>느린새싹 세종</span><span>신세계F&amp;B</span><span>다이렉트컴즈</span><span>신한라이프</span><span>모트라스</span><span>엘지유플러스</span><span>발렉스</span><span>우진일렉트로나이트</span><span>비엠스마일</span><span>충남에너지세미나</span><span>삼성</span><span>컨티넨탈</span><span>서울지앤컴퍼니</span><span>케이알엔지니어링</span><span>선인</span><span>태영상선</span><span>AT</span><span>퍼스트키퍼스</span><span>FA 자동차</span><span>필에너지</span><span>K모빌리티브릿지</span><span>한국알프스</span><span>KTC 본사</span><span>한라시멘트 노조</span><span>SK머티리얼즈</span><span>한성자동차</span><span>SK에너지</span><span>현대미포</span><span>새마을금고</span><span>현대자동차</span><span>한국항공우주산업</span><span>현대중공업</span><span>안산농협</span><span>UST 대학원</span>
           </div>
         </details>
 
         <details class="roster reveal" style="--d:.06s">
-          <summary>공공기관 · 유관기관 주요 출강 <span class="cnt">85개 기관 · 2023~2026</span></summary>
+          <summary>공공기관 · 유관기관 주요 출강 <span class="cnt">85개 기관</span></summary>
           <div class="roster-list">
             <span>광주광역시인재개발원</span><span>지방자치인재개발원</span><span>국가인재개발원</span><span>감사교육원</span><span>경북인재개발원</span><span>전남인재개발원</span><span>충북인재개발원</span><span>국토교통인재개발원</span><span>국립생태원</span><span>국립고궁박물관</span><span>국방부</span><span>국회사무처</span><span>대구지방국세청</span><span>여수시청</span><span>고양시청</span><span>은평구청</span><span>강진군청</span><span>김천시청</span><span>남해시</span><span>보은군청</span><span>성남시청</span><span>시흥시청</span><span>연천군청</span><span>종로구청</span><span>증평군청</span><span>파주시청</span><span>평택시</span><span>춘천시교육</span><span>춘천도시재생</span><span>경남도청</span><span>경기도여성협의회</span><span>경기도자원봉사센터</span><span>광주광역시 급식센터</span><span>국가과학기술연구회</span><span>담양군지역협의체</span><span>서울여성재단</span><span>세종문화회관</span><span>송탄소방서</span><span>인천여성권익시설협의회</span><span>과천여성비전센터</span><span>광명시립소화노인종합복지관</span><span>동탄아르딤복지관</span><span>서울중구장애인자립센터</span><span>아산시장애인체육회</span><span>아산시장애인협회</span><span>양주시옥정사회복지관</span><span>양주시정신건강센터</span><span>양주회암사지박물관</span><span>한국공학대학교</span><span>한국보훈교육연구원</span><span>한국보훈복지의료공단</span><span>가축위생방역지원본부</span><span>원광대병원</span><span>한국교통안전공단</span><span>국민건강보험공단</span><span>신용보증재단</span><span>신용보증기금</span><span>충남신용보증재단</span><span>숭의여자대학교</span><span>울산대학교</span><span>호서대학교</span><span>대구반도체마이스터고</span><span>일동중학교</span><span>한국공항공사 항공기술훈련</span><span>한국산업시험기술원</span><span>한국여성과학기술인육성재단</span><span>한국주택금융공사</span><span>국제문화교류진흥원</span><span>대구도시개발공사</span><span>대전사회서비스원</span><span>도박문제예방치유원</span><span>생산성본부</span><span>세이브더칠드런</span><span>관악시설관리공단</span><span>광명도시공사</span><span>인천시설관리공단</span><span>한국승강기안전공단</span><span>한국에너지기술평가원</span><span>한국인터넷진흥원</span><span>한국환경공단</span><span>코레일</span><span>한전KDN</span><span>한국남부발전</span><span>한주공</span><span>한국도로공사</span>
           </div>
         </details>
       </div>
 
-      <p class="rec-note reveal">※ 누적 수치는 2020~2026년 교육 진행 자료를 동일 업체 통합·비교육 항목 제외 기준으로 정리한 것입니다(2024~2026 회차 240건 + 2020~2025 신규 48건, 중복 제외 = 288건). 54개사·89개 기관은 이 누적 기준이고, 아래 출강 목록은 2027 제안서의 2023~2026 고객별 주요 과정을 그대로 옮긴 것입니다.</p>
+      <p class="rec-note reveal">※ 누적 수치는 동일 업체 통합·비교육 항목 제외 기준으로 정리한 것입니다. 54개사·89개 기관은 이 누적 기준이고, 아래 출강 목록은 2027 제안서의 고객별 주요 과정을 그대로 옮긴 것입니다.</p>
     </div>
   </section>
 
@@ -1168,16 +1227,16 @@
 
         <div class="about-body reveal" style="--d:.12s">
           <h2 style="margin-top:0">강의가 끝난 뒤에도<br>남는 교육을 만듭니다</h2>
-          <div class="about-role">조이교육컨설팅 대표이사 · 교육학 박사 · 22년 차</div>
-          <p>지난 22년간 현장에서 쌓아온 경험과 데이터 기반의 전문성을 바탕으로, 조직의 성과 창출과 구성원의 행복한 성장을 돕는 러닝 솔루션을 제공합니다. 리더십·조직문화·소통·감정관리 분야에서 기업과 공공기관의 현장을 가까이에서 지켜봐 왔습니다.</p>
+          <div class="about-role">조이교육컨설팅 대표이사 · 교육학 박사 · 2005년부터 22년 차</div>
+          <p>2005년부터 강의 현장에서 쌓아온 경험과 데이터 기반의 전문성을 바탕으로, 조직의 성과 창출과 구성원의 행복한 성장을 돕는 러닝 솔루션을 제공합니다. 리더십·조직문화·소통·감정관리 분야에서 기업과 공공기관의 현장을 가까이에서 지켜봐 왔습니다.</p>
           <ul class="about-points">
             <li>
               <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
-              <span><strong>2020~2026 교육 실적</strong> — 143개 업체 · 288건 교육<small>민간기업 54개사 · 공공기관 89개 기관</small></span>
+              <span><strong>교육 실적</strong> — 143개 업체 · 288건 교육<small>민간기업 54개사 · 공공기관 89개 기관</small></span>
             </li>
             <li>
               <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
-              <span><strong>주요 경력</strong> — 2024~ 조이교육컨설팅 대표이사 · 국제문화예술인협회 교육이사 · 한국공학대 겸임교수<small>2020–2024 유밥 교육컨설팅 수석 컨설턴트 · 2016–2020 유베이스 전사교육팀 · 2005–2016 HSP컨설팅 교육·마케팅</small></span>
+              <span><strong>주요 경력</strong> — 2005년부터 이어온 22년 차 기업·공공기관 교육 전문가<small>HSP컨설팅 교육·마케팅 → 유베이스 전사교육팀 → 유밥 교육컨설팅 수석 컨설턴트 → 조이교육컨설팅 대표이사 · 국제문화예술인협회 교육이사 · 한국공학대 겸임교수</small></span>
             </li>
             <li>
               <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
@@ -1267,6 +1326,14 @@
   }
   onScroll();
   window.addEventListener('scroll', onScroll, {passive:true});
+
+  var moreClients = document.getElementById('moreClients');
+  if (moreClients) {
+    moreClients.addEventListener('click', function(){
+      var lists = document.querySelectorAll('details.roster');
+      for (var i = 0; i < lists.length; i++) lists[i].open = true;
+    });
+  }
 
   var els = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {

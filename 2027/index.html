@@ -560,10 +560,10 @@
     .wrap{padding:0 20px}
     .head-inner{gap:10px}
     .brand{gap:9px}
-    .brand .logo-pill{height:42px;padding:4px 9px;border-radius:11px}
-    .brand .logo-pill img{height:34px}
+    .brand .logo-pill{height:40px;padding:3px 8px;border-radius:10px}
+    .brand .logo-pill img{height:32px}
     .brand-text strong{font-size:14.5px}
-    .brand-text small{font-size:8px;letter-spacing:.12em}
+    .brand-text small{font-size:7.5px;letter-spacing:.08em}
     .head-cta{height:38px;padding:0 13px;font-size:13px;border-radius:9px}
     .hero{padding:112px 0 72px}
     .hero h1{font-size:clamp(34px,9.2vw,44px)}
@@ -602,6 +602,9 @@
     .contact-card{padding:22px 20px 20px}
     .contact-card .c-value{font-size:17.5px}
     .foot-inner{flex-direction:column;align-items:flex-start;gap:12px}
+  }
+  @media (max-width:380px){
+    .brand-text small{display:none}
   }
   @media print{
     .site-head,.hero-actions,.contact-card .c-arrow{display:none}

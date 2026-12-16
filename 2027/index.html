@@ -395,13 +395,13 @@
   .roster-wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
   details.roster{background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px 24px}
   details.roster summary{
-    cursor:pointer;list-style:none;padding:18px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    cursor:pointer;list-style:none;padding:18px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
     font-size:16px;font-weight:800;color:var(--navy);letter-spacing:-.01em;
   }
   details.roster summary::-webkit-details-marker{display:none}
   details.roster summary .cnt{font-size:12.5px;font-weight:700;color:var(--gold);white-space:nowrap}
   details.roster summary::after{
-    content:"+";font-family:var(--sans);font-size:20px;font-weight:700;color:var(--gold);line-height:1;flex:none;
+    content:"+";font-family:var(--sans);font-size:20px;font-weight:700;color:var(--gold);line-height:1;flex:none;margin-left:auto;
   }
   details.roster[open] summary::after{content:"–"}
   details.roster[open] summary{border-bottom:1px solid var(--line)}
@@ -570,7 +570,6 @@
     .ship-card{padding:22px 20px}
     .ship-card h3{font-size:20px}
     .strat-grid{grid-template-columns:1fr}
-    .prof-grid{grid-template-columns:1fr}
     .topic{padding:24px 22px}
     .prog{padding:26px 22px 22px}
     .prog h3{font-size:21px}
@@ -669,12 +668,12 @@
           <div class="stat-desc">기업·공공기관 교육 경력</div>
         </div>
         <div class="stat" role="listitem">
-          <div class="stat-label">2020~2026 누적</div>
+          <div class="stat-label">2020~2026 누적 업체</div>
           <div class="stat-value">143<small>개 업체</small></div>
           <div class="stat-desc">중복 통합 기준 교육 업체</div>
         </div>
         <div class="stat" role="listitem">
-          <div class="stat-label">2020~2026 누적</div>
+          <div class="stat-label">2020~2026 누적 건수</div>
           <div class="stat-value">288<small>건</small></div>
           <div class="stat-desc">교육 진행 건수</div>
         </div>

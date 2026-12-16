@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>2027 기업·공공기관 맞춤형 교육 | 조이교육컨설팅</title>
-<meta name="description" content="AX시대, 기업교육의 새로운 해답 — 조이교육컨설팅 2027 기업·공공기관 맞춤형 교육 안내. AX·생성형 AI 실무 활용, 직급별 리더십 & 조직문화, 법정의무교육·힐링·사내강사. 에듀테크 연계 참여형 교육.">
+<title>2027 기업교육 제안서 | 조이교육컨설팅 — 직급별 성장 로드맵 · 주제별 맞춤 교육</title>
+<meta name="description" content="조이교육컨설팅 2027 기업교육 제안서. 신입부터 임원까지 7단계 SHIP 시리즈 직급별 성장 로드맵과 소프트스킬·인문학·강사양성·AI 주제별 커리큘럼, PBL 실습 중심 교육 설계·운영 프로세스. 2020~2026년 143개 업체 288건 교육 실적.">
 <meta name="theme-color" content="#0F2342">
 <meta property="og:type" content="website">
-<meta property="og:title" content="2027 기업·공공기관 맞춤형 교육 | 조이교육컨설팅">
-<meta property="og:description" content="AX시대, 사람의 마음을 움직이는 참여형 교육 솔루션 — 조이교육컨설팅 조안나 박사">
+<meta property="og:title" content="2027 기업교육 제안서 | 조이교육컨설팅">
+<meta property="og:description" content="직급별 성장 로드맵(SHIP 시리즈)과 주제별 맞춤 교육 — 조이교육컨설팅 조안나 박사. 2020~2026년 143개 업체 · 288건 교육.">
 <meta property="og:url" content="https://annahoho777.github.io/Joyedulegal/2027/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2342'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' font-weight='700' text-anchor='middle' fill='%23D97706'%3EJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -79,8 +79,8 @@
   .brand-text{display:flex;flex-direction:column;line-height:1.25}
   .brand-text strong{font-size:16px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
   .brand-text small{font-size:9.5px;font-weight:600;letter-spacing:.18em;color:rgba(255,255,255,.55);margin-top:2px;white-space:nowrap}
-  .nav{display:flex;align-items:center;gap:34px}
-  .nav a{font-size:15px;font-weight:600;color:rgba(255,255,255,.78);transition:color .2s ease;position:relative}
+  .nav{display:flex;align-items:center;gap:26px}
+  .nav a{font-size:14.5px;font-weight:600;color:rgba(255,255,255,.78);transition:color .2s ease;position:relative;white-space:nowrap}
   .nav a:hover{color:var(--gold-light)}
   .head-cta{
     display:inline-flex;align-items:center;gap:8px;white-space:nowrap;flex:none;
@@ -89,7 +89,8 @@
     transition:background .2s ease,transform .2s ease;
   }
   .head-cta:hover{background:#B96505;transform:translateY(-1px)}
-  @media (max-width:880px){
+  @media (max-width:1080px){ .nav{gap:18px} .nav a{font-size:13.5px} }
+  @media (max-width:980px){
     .nav{display:none}
     .head-inner{height:66px}
   }
@@ -127,7 +128,7 @@
   .eyebrow::before{content:"";width:28px;height:1px;background:var(--gold);display:inline-block}
   .hero h1{
     font-family:var(--serif);
-    font-size:clamp(40px,5.2vw,66px);
+    font-size:clamp(40px,5.2vw,64px);
     line-height:1.24;letter-spacing:-.035em;font-weight:700;
     margin:24px 0 0;color:#fff;
   }
@@ -138,7 +139,7 @@
     padding-bottom:.03em;
   }
   .hero-lead{
-    margin-top:26px;max-width:540px;
+    margin-top:26px;max-width:560px;
     font-size:clamp(17px,1.5vw,20px);line-height:1.7;color:#C9D4E4;font-weight:400;
   }
   .hero-lead strong{color:#fff;font-weight:700}
@@ -213,91 +214,203 @@
   section{scroll-margin-top:80px}
   .section{padding:116px 0}
   .section-mist{background:linear-gradient(180deg,#F7F8FB 0%,#EEF1F6 100%)}
-  .sec-head{max-width:720px;margin-bottom:56px}
+  .sec-head{max-width:760px;margin-bottom:56px}
   .sec-head h2{
     font-family:var(--serif);font-size:clamp(30px,3.6vw,44px);line-height:1.32;font-weight:700;
     color:var(--navy);letter-spacing:-.03em;margin-top:18px;
   }
   .sec-head p{margin-top:18px;font-size:17.5px;line-height:1.75;color:var(--muted)}
 
-  /* ---------- Tracks ---------- */
-  .tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
-  .track{
+  /* ---------- SHIP roadmap ---------- */
+  .ship-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .ship-card{
     position:relative;display:flex;flex-direction:column;
-    background:#fff;border:1px solid var(--line);border-radius:22px;
-    padding:34px 30px 30px;overflow:hidden;
+    background:#fff;border:1px solid var(--line);border-radius:18px;
+    padding:24px 22px 22px;overflow:hidden;
     transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s ease;
   }
-  .track::before{
-    content:"";position:absolute;inset:0 0 auto 0;height:4px;
+  .ship-card::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:3px;
     background:linear-gradient(90deg,var(--navy) 0%,var(--gold) 100%);
   }
-  .track::after{
-    content:attr(data-no);position:absolute;right:18px;bottom:-20px;
-    font-family:var(--serif);font-size:112px;font-weight:700;line-height:1;
-    color:rgba(15,35,66,.05);letter-spacing:-.05em;pointer-events:none;
+  .ship-card:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(15,35,66,.12);border-color:#D5DCE8}
+  .ship-role{font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--gold)}
+  .ship-card h3{
+    font-family:var(--serif);font-size:22px;line-height:1.35;font-weight:700;color:var(--navy);letter-spacing:-.025em;margin-top:8px;
   }
-  .track:hover{transform:translateY(-8px);box-shadow:0 26px 56px rgba(15,35,66,.13);border-color:#D5DCE8}
-  .track-top{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
-  .track-icon{
-    width:52px;height:52px;border-radius:14px;flex:none;display:grid;place-items:center;
+  .ship-en{font-size:9.5px;font-weight:800;letter-spacing:.16em;color:#9AA6B8;margin-top:5px}
+  .ship-dir{
+    margin-top:14px;font-size:14px;font-weight:800;color:var(--navy-soft);
+    display:inline-flex;align-items:center;gap:7px;
+  }
+  .ship-dir::before{content:"";width:5px;height:5px;background:var(--gold);transform:rotate(45deg);border-radius:1px}
+  .ship-kw{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+  .ship-kw span{
+    font-size:12px;font-weight:600;color:#44536A;background:var(--mist);
+    border:1px solid #E6EAF1;border-radius:999px;padding:4px 9px;line-height:1.4;
+  }
+  .ship-bloom{
+    position:relative;display:flex;flex-direction:column;justify-content:center;
+    border-radius:18px;padding:24px 22px;
+    background:linear-gradient(150deg,#FFF7EA 0%,#FDEBCF 100%);
+    border:1px dashed #EBCB96;
+  }
+  .ship-bloom .ship-role{color:#B45309}
+  .ship-bloom h3{font-family:var(--serif);font-size:22px;font-weight:700;color:#7C3D03;letter-spacing:-.02em;margin-top:8px}
+  .ship-bloom p{font-size:13px;line-height:1.65;color:#8A5A22;margin-top:8px}
+  .ship-note{
+    margin-top:22px;font-size:14px;line-height:1.7;color:var(--muted);
+    display:flex;gap:10px;align-items:flex-start;
+  }
+  .ship-note i{flex:none;width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:10px}
+  .ship-note strong{color:var(--navy);font-weight:800}
+
+  /* competency strip */
+  .comp-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+  .comp{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+  }
+  .comp b{display:block;font-size:14.5px;font-weight:800;color:var(--navy);letter-spacing:-.01em}
+  .comp span{display:block;font-size:13px;line-height:1.6;color:var(--muted);margin-top:5px}
+
+  /* ---------- Topics ---------- */
+  .topic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .topic{
+    background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 28px 26px;
+    transition:box-shadow .3s var(--ease),transform .3s var(--ease);
+  }
+  .topic:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(15,35,66,.1)}
+  .topic-top{display:flex;align-items:center;gap:12px}
+  .topic-icon{
+    width:44px;height:44px;border-radius:12px;flex:none;display:grid;place-items:center;
     background:var(--gold-tint);border:1px solid #F3DFC0;color:var(--gold);
   }
-  .track-icon svg{width:26px;height:26px}
-  .track-no{font-size:11.5px;font-weight:800;letter-spacing:.18em;color:var(--gold)}
-  .track h3{
-    font-family:var(--serif);font-size:25px;line-height:1.38;font-weight:700;color:var(--navy);
-    letter-spacing:-.025em;margin-top:22px;position:relative;z-index:1;
+  .topic-icon svg{width:22px;height:22px}
+  .topic-top h3{font-family:var(--serif);font-size:21px;font-weight:700;color:var(--navy);letter-spacing:-.02em;line-height:1.3}
+  .topic-top h3 small{display:block;font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--gold);margin-top:4px}
+  .topic ul{margin-top:18px;display:grid;gap:12px}
+  .topic li{padding-top:12px;border-top:1px dashed #E2E7EF}
+  .topic li:first-child{padding-top:0;border-top:0}
+  .topic li b{display:block;font-size:15.2px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+  .topic li span{display:block;font-size:13.8px;line-height:1.6;color:var(--muted);margin-top:3px}
+  .topic-foot{
+    margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+    padding:18px 22px;border-radius:14px;background:var(--navy);color:#fff;font-size:14.5px;
   }
-  .track-desc{margin-top:12px;font-size:15px;line-height:1.72;color:var(--muted);position:relative;z-index:1}
-  .kw-list{margin-top:22px;padding-top:20px;border-top:1px dashed #DCE2EC;display:grid;gap:10px;position:relative;z-index:1}
-  .kw-list li{position:relative;padding-left:19px;font-size:15.2px;line-height:1.55;font-weight:500;color:var(--ink)}
-  .kw-list li::before{
-    content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;
+  .topic-foot b{font-weight:800;color:var(--gold-light)}
+  .topic-foot em{font-style:normal;color:#A9B8CE}
+
+  /* ---------- Programs ---------- */
+  .prog-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .prog{
+    position:relative;display:flex;flex-direction:column;
+    background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 30px 26px;
+    transition:box-shadow .3s var(--ease),transform .3s var(--ease),border-color .3s ease;
+  }
+  .prog:hover{transform:translateY(-4px);box-shadow:0 22px 48px rgba(15,35,66,.11);border-color:#D8DEE9}
+  .prog-tag{
+    display:inline-flex;align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.12em;
+    color:var(--gold);background:var(--gold-tint);border:1px solid #F2DFC1;border-radius:999px;padding:5px 11px;
+  }
+  .prog h3{
+    font-family:var(--serif);font-size:24px;line-height:1.34;font-weight:700;color:var(--navy);letter-spacing:-.025em;margin-top:14px;
+  }
+  .prog h3 small{display:block;font-family:var(--sans);font-size:13.5px;font-weight:700;color:var(--muted);letter-spacing:0;margin-top:6px}
+  .prog-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .prog-meta span{
+    font-size:12.5px;font-weight:600;color:#44536A;background:var(--mist);border:1px solid #E6EAF1;
+    border-radius:8px;padding:5px 10px;
+  }
+  .prog-meta span b{font-weight:800;color:var(--navy-soft)}
+  .prog ul{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:9px}
+  .prog li{position:relative;padding-left:18px;font-size:14.5px;line-height:1.6;color:var(--ink)}
+  .prog li::before{
+    content:"";position:absolute;left:2px;top:.58em;width:6px;height:6px;
     background:var(--gold);transform:rotate(45deg);border-radius:1px;
   }
-  .kw-list li strong{font-weight:800;color:var(--navy)}
-  .kw-list li .kw-sub{display:block;font-size:13.5px;font-weight:500;color:var(--muted);margin-top:2px}
-  .track-foot{
-    margin-top:26px;padding-top:20px;border-top:1px solid var(--line);
-    display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--navy-soft);
-  }
-  .track-foot span{background:var(--mist);border-radius:999px;padding:6px 13px;white-space:nowrap}
-  .track-foot em{font-style:normal;color:var(--muted);font-weight:600;font-size:13px}
+  .prog li b{font-weight:800;color:var(--navy)}
+  .prog li span{color:var(--muted);font-size:13.5px}
 
-  /* ---------- Edutech ---------- */
-  .edu-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:60px;align-items:center}
-  .edu-features{margin-top:34px}
-  .edu-feat{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:24px 0;border-top:1px solid #DCE2EC}
-  .edu-feat:last-child{border-bottom:1px solid #DCE2EC}
-  .edu-feat .n{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--gold);line-height:1.3;padding-top:2px}
-  .edu-feat h3{font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
-  .edu-feat p{margin-top:6px;font-size:15.2px;line-height:1.72;color:var(--muted)}
-  .flow-panel{
+  /* ---------- Strategy & process ---------- */
+  .strat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .strat{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 22px;
     position:relative;overflow:hidden;
+  }
+  .strat .n{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--gold);letter-spacing:.08em}
+  .strat h3{font-size:17px;font-weight:800;color:var(--navy);letter-spacing:-.02em;margin-top:10px}
+  .strat p{font-size:13.8px;line-height:1.66;color:var(--muted);margin-top:7px}
+
+  .proc-wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:40px;margin-top:64px;align-items:start}
+  .proc-panel{
+    position:relative;overflow:hidden;border-radius:24px;padding:38px 34px 32px;color:#fff;
     background:radial-gradient(520px 300px at 100% 0%,rgba(217,119,6,.22),transparent 65%),linear-gradient(165deg,#122A4E 0%,#0A1A31 100%);
-    border-radius:26px;padding:42px 38px 36px;color:#fff;
-    box-shadow:0 34px 70px rgba(15,35,66,.28);
+    box-shadow:0 30px 64px rgba(15,35,66,.26);
   }
-  .flow-panel::before{
-    content:"";position:absolute;inset:10px;border-radius:18px;border:1px solid rgba(246,193,119,.14);pointer-events:none;
-  }
-  .flow-panel .eyebrow{font-size:11.5px}
-  .flow-panel h3{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1.4;margin-top:14px;letter-spacing:-.02em}
-  .flow-steps{margin-top:26px;position:relative}
-  .flow-step{display:grid;grid-template-columns:44px 1fr;gap:18px;padding:19px 0;border-top:1px solid rgba(255,255,255,.1);position:relative}
-  .flow-step .no{
-    width:40px;height:40px;border-radius:50%;border:1px solid rgba(246,193,119,.5);
-    display:grid;place-items:center;font-family:var(--serif);font-size:16px;font-weight:700;color:var(--gold-light);
+  .proc-panel::before{content:"";position:absolute;inset:10px;border-radius:16px;border:1px solid rgba(246,193,119,.14);pointer-events:none}
+  .proc-panel .eyebrow{font-size:11.5px}
+  .proc-panel h3{font-family:var(--serif);font-size:25px;font-weight:700;line-height:1.38;margin-top:12px;letter-spacing:-.02em}
+  .proc-step{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:18px 0;border-top:1px solid rgba(255,255,255,.1);position:relative}
+  .proc-step:first-of-type{margin-top:22px}
+  .proc-step .no{
+    width:38px;height:38px;border-radius:50%;border:1px solid rgba(246,193,119,.5);
+    display:grid;place-items:center;font-family:var(--serif);font-size:15px;font-weight:700;color:var(--gold-light);
     background:rgba(217,119,6,.12);
   }
-  .flow-step h4{font-size:17px;font-weight:800;letter-spacing:-.01em;color:#fff}
-  .flow-step p{margin-top:5px;font-size:14.5px;line-height:1.68;color:#A9B8CE}
-  .flow-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-  .flow-chips span{
-    font-size:12.5px;font-weight:700;letter-spacing:.01em;color:#F6D9A8;
-    border:1px solid rgba(246,193,119,.3);border-radius:999px;padding:6px 13px;background:rgba(217,119,6,.08);
+  .proc-step h4{font-size:16.5px;font-weight:800;letter-spacing:-.01em;color:#fff}
+  .proc-step h4 small{font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--gold-light);margin-left:7px}
+  .proc-step p{margin-top:5px;font-size:14px;line-height:1.66;color:#A9B8CE}
+  .proc-side{display:grid;gap:14px}
+  .proc-side .card{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;
   }
+  .proc-side .card h3{font-size:16.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+  .proc-side .card h3 i{width:6px;height:6px;background:var(--gold);border-radius:50%;flex:none}
+  .proc-side .card p{font-size:14px;line-height:1.7;color:var(--muted);margin-top:8px}
+  .proc-side .card p b{color:var(--navy-soft);font-weight:800}
+
+  /* ---------- Record ---------- */
+  .rec-band{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .rec{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px;
+    position:relative;overflow:hidden;
+  }
+  .rec::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--gold),rgba(217,119,6,.2))}
+  .rec .lab{font-size:12.5px;font-weight:800;color:var(--gold);letter-spacing:.02em}
+  .rec .val{font-family:var(--serif);font-size:40px;font-weight:700;color:var(--navy);line-height:1.15;margin-top:8px;letter-spacing:-.03em}
+  .rec .val small{font-family:var(--sans);font-size:15px;font-weight:700;color:var(--navy-soft);margin-left:3px}
+  .rec .desc{font-size:13px;color:var(--muted);margin-top:5px}
+
+  .rec-table{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .rec-table table{width:100%;border-collapse:collapse;font-size:14.5px}
+  .rec-table th{
+    background:var(--navy);color:#fff;font-weight:700;font-size:13px;letter-spacing:.04em;
+    text-align:left;padding:14px 20px;
+  }
+  .rec-table td{padding:13px 20px;border-top:1px solid var(--line);vertical-align:top;line-height:1.6}
+  .rec-table tr:nth-child(even) td{background:#FBFCFF}
+  .rec-table td:first-child{font-weight:800;color:var(--navy);white-space:nowrap;width:34%}
+  .rec-table td:last-child{color:var(--muted);font-size:14px}
+
+  .roster-wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+  details.roster{background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px 24px}
+  details.roster summary{
+    cursor:pointer;list-style:none;padding:18px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    font-size:16px;font-weight:800;color:var(--navy);letter-spacing:-.01em;
+  }
+  details.roster summary::-webkit-details-marker{display:none}
+  details.roster summary .cnt{font-size:12.5px;font-weight:700;color:var(--gold);white-space:nowrap}
+  details.roster summary::after{
+    content:"+";font-family:var(--sans);font-size:20px;font-weight:700;color:var(--gold);line-height:1;flex:none;
+  }
+  details.roster[open] summary::after{content:"–"}
+  details.roster[open] summary{border-bottom:1px solid var(--line)}
+  .roster-list{display:flex;flex-wrap:wrap;gap:7px;padding:18px 0 22px}
+  .roster-list span{
+    font-size:12.5px;font-weight:600;color:#40506A;background:var(--mist);border:1px solid #E6EAF1;
+    border-radius:8px;padding:5px 10px;line-height:1.45;
+  }
+  .rec-note{margin-top:20px;font-size:13.5px;line-height:1.7;color:var(--muted)}
 
   /* ---------- About ---------- */
   .about-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:60px;align-items:stretch}
@@ -306,16 +419,23 @@
     background:
       radial-gradient(420px 320px at 100% 100%,rgba(217,119,6,.3),transparent 65%),
       linear-gradient(160deg,#15305A 0%,#0F2342 55%,#0A1A31 100%);
-    color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:40px;
+    color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:34px;
     box-shadow:0 30px 60px rgba(15,35,66,.24);
   }
   .quote-card::before{
     content:"“";position:absolute;right:26px;top:-10px;font-family:Georgia,serif;font-size:180px;line-height:1;color:rgba(246,193,119,.16);
   }
   .quote-card .q-tag{font-size:11.5px;font-weight:700;letter-spacing:.2em;color:var(--gold-light)}
-  .quote-card blockquote{font-family:var(--serif);font-size:clamp(28px,3vw,38px);line-height:1.42;font-weight:700;letter-spacing:-.03em;color:#fff}
+  .quote-card blockquote{font-family:var(--serif);font-size:clamp(25px,2.6vw,32px);line-height:1.45;font-weight:700;letter-spacing:-.03em;color:#fff;margin-top:16px}
   .quote-card blockquote em{font-style:normal;color:var(--gold-light)}
-  .quote-card .q-by{font-size:14px;color:#A9B8CE;border-top:1px solid rgba(255,255,255,.12);padding-top:20px}
+  .q-vision{font-size:13.5px;line-height:1.7;color:#C9D4E4;margin-top:18px}
+  .q-vision b{color:#fff;font-weight:700}
+  .q-values{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+  .q-values span{
+    font-size:12px;font-weight:700;color:#F6D9A8;border:1px solid rgba(246,193,119,.3);
+    border-radius:999px;padding:6px 11px;text-align:center;background:rgba(217,119,6,.08);
+  }
+  .quote-card .q-by{font-size:14px;color:#A9B8CE;border-top:1px solid rgba(255,255,255,.12);padding-top:18px}
   .quote-card .q-by strong{display:block;font-family:var(--serif);font-size:19px;color:#fff;font-weight:700;margin-bottom:3px}
   .about-body h2{font-family:var(--serif);font-size:clamp(30px,3.4vw,42px);line-height:1.3;font-weight:700;color:var(--navy);letter-spacing:-.03em;margin-top:18px}
   .about-role{margin-top:12px;font-size:16px;font-weight:700;color:var(--gold)}
@@ -332,6 +452,12 @@
   }
   .about-points .tick svg{width:13px;height:13px}
   .about-points strong{font-weight:800;color:var(--navy)}
+  .about-points span small{display:block;font-size:13.5px;color:var(--muted);margin-top:3px}
+  .biz-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .biz-strip span{
+    font-size:13px;font-weight:700;color:var(--navy-soft);background:var(--mist);
+    border:1px solid #E4E9F1;border-radius:999px;padding:7px 13px;
+  }
 
   /* ---------- Contact ---------- */
   .contact{
@@ -396,9 +522,10 @@
   /* ---------- Responsive ---------- */
   @media (max-width:1040px){
     .hero-grid{gap:44px}
-    .edu-grid,.about-grid{gap:40px}
-    .tracks{gap:18px}
-    .track{padding:30px 24px 26px}
+    .about-grid{gap:40px}
+    .ship-grid{grid-template-columns:repeat(2,1fr)}
+    .strat-grid{grid-template-columns:repeat(2,1fr)}
+    .proc-wrap{grid-template-columns:1fr;gap:28px}
   }
   @media (max-width:960px){
     .hero{padding:132px 0 116px}
@@ -407,9 +534,11 @@
     .stats-band{grid-template-columns:repeat(2,1fr)}
     .stat:nth-child(3){border-left:0}
     .stat:nth-child(n+3){border-top:1px solid var(--line)}
-    .tracks{grid-template-columns:1fr;max-width:640px}
-    .edu-grid,.about-grid{grid-template-columns:1fr}
-    .flow-panel{max-width:640px}
+    .topic-grid,.prog-grid{grid-template-columns:1fr;max-width:640px}
+    .about-grid{grid-template-columns:1fr}
+    .rec-band{grid-template-columns:repeat(2,1fr)}
+    .comp-strip{grid-template-columns:repeat(2,1fr)}
+    .roster-wrap{grid-template-columns:1fr}
     .quote-card{min-height:320px}
     .contact-cards{grid-template-columns:1fr;max-width:560px}
     .section{padding:92px 0}
@@ -437,14 +566,23 @@
     .section{padding:76px 0}
     .sec-head{margin-bottom:38px}
     .sec-head p{font-size:16px}
-    .track{padding:28px 22px 24px}
-    .track h3{font-size:23px}
-    .edu-feat{grid-template-columns:44px 1fr;gap:12px;padding:20px 0}
-    .edu-feat .n{font-size:19px}
-    .flow-panel{padding:30px 24px 26px;border-radius:20px}
-    .flow-step{grid-template-columns:38px 1fr;gap:14px}
-    .flow-step .no{width:34px;height:34px;font-size:14px}
-    .quote-card{padding:36px 28px;border-radius:20px;gap:28px}
+    .ship-grid{grid-template-columns:1fr}
+    .ship-card{padding:22px 20px}
+    .ship-card h3{font-size:20px}
+    .strat-grid{grid-template-columns:1fr}
+    .prof-grid{grid-template-columns:1fr}
+    .topic{padding:24px 22px}
+    .prog{padding:26px 22px 22px}
+    .prog h3{font-size:21px}
+    .proc-panel{padding:30px 24px 26px;border-radius:20px}
+    .proc-step{grid-template-columns:38px 1fr;gap:13px}
+    .proc-step .no{width:34px;height:34px;font-size:14px}
+    .rec{padding:22px 18px}
+    .rec .val{font-size:32px}
+    .rec-table table{font-size:13.5px}
+    .rec-table th,.rec-table td{padding:11px 14px}
+    .rec-table td:first-child{width:42%;white-space:normal}
+    .quote-card{padding:36px 28px;border-radius:20px;gap:26px}
     .about-points li{padding:14px 15px;font-size:14.8px}
     .contact{padding:84px 0 64px}
     .contact-card{padding:22px 20px 20px}
@@ -470,10 +608,12 @@
       </span>
     </a>
     <nav class="nav" aria-label="주요 섹션">
-      <a href="#tracks">3대 교육 트랙</a>
-      <a href="#edutech">참여형 강점</a>
+      <a href="#ship">직급별 로드맵</a>
+      <a href="#topics">주제별 과정</a>
+      <a href="#programs">대표 과정</a>
+      <a href="#process">수행 전략</a>
+      <a href="#record">교육 실적</a>
       <a href="#about">대표 소개</a>
-      <a href="#contact">교육 문의</a>
     </nav>
     <a class="head-cta" href="#contact">2027 교육 문의</a>
   </div>
@@ -485,35 +625,35 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">2027 기업·공공기관 맞춤형 교육</p>
-        <h1 id="hero-title">AX시대,<br>기업교육의<br><span class="accent">새로운 해답</span></h1>
-        <p class="hero-lead">사람의 마음을 움직여 <strong>행동의 변화</strong>로 잇는<br>체험형·참여형 교육을 설계합니다.</p>
-        <p class="hero-mission"><i aria-hidden="true"></i>성장의 즐거움, 나눔의 의미</p>
+        <p class="eyebrow">2027 기업교육 제안서 · JOY E&amp;C</p>
+        <h1 id="hero-title">직급의 전환점마다,<br>주제마다<br><span class="accent">맞춤 교육</span></h1>
+        <p class="hero-lead">신입부터 임원까지 <strong>7단계 성장 로드맵(SHIP 시리즈)</strong>과<br>주제별 커리큘럼으로 조직의 지금에 맞춘 교육을 설계합니다.</p>
+        <p class="hero-mission"><i aria-hidden="true"></i>즐거운 배움으로 의미를 찾고, 나눔으로 함께 성장합니다</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#contact">
             2027 교육 문의하기
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-ghost" href="#tracks">3대 핵심 트랙 보기</a>
+          <a class="btn btn-ghost" href="#ship">직급별 로드맵 보기</a>
         </div>
       </div>
 
-      <aside class="hero-card" aria-label="2027 교육 안내 요약">
+      <aside class="hero-card" aria-label="2027 교육 제안 요약">
         <div class="hero-card-top">
-          <span class="hero-card-tag">EDUCATION BROCHURE</span>
+          <span class="hero-card-tag">LEARNING PROPOSAL</span>
           <span class="hero-card-year">2027</span>
         </div>
-        <h2>조직의 지금에 맞춘<br>세 가지 교육의 축</h2>
+        <h2>직급별 성장 로드맵과<br>주제별 맞춤 교육</h2>
         <p class="hero-card-sub">조이교육컨설팅 · 조안나 박사</p>
         <ul class="hero-keywords">
-          <li><span>01</span>AX · 생성형 AI 실무 활용</li>
-          <li><span>02</span>직급별 리더십 &amp; 조직문화</li>
-          <li><span>03</span>법정의무교육 · 힐링 &amp; 사내강사</li>
-          <li><span>+</span>자체 에듀테크 참여형 교육</li>
+          <li><span>01</span>직급별 성장 로드맵 · SHIP 시리즈</li>
+          <li><span>02</span>주제별 커리큘럼 4개 분야</li>
+          <li><span>03</span>대표 과정 8개 · PBL 실습 중심</li>
+          <li><span>+</span>설계 → 운영 → 사후관리 4단계</li>
         </ul>
         <div class="hero-card-foot">
-          <span>교육 문의</span>
-          <strong>010-7684-3811</strong>
+          <span>2020~2026 실적</span>
+          <strong>143개 업체 · 288건</strong>
         </div>
       </aside>
     </div>
@@ -529,180 +669,486 @@
           <div class="stat-desc">기업·공공기관 교육 경력</div>
         </div>
         <div class="stat" role="listitem">
-          <div class="stat-label">2024 출강 기관</div>
-          <div class="stat-value">40<small>개처</small></div>
-          <div class="stat-desc">2024년 한 해 함께한 기관</div>
+          <div class="stat-label">2020~2026 누적</div>
+          <div class="stat-value">143<small>개 업체</small></div>
+          <div class="stat-desc">중복 통합 기준 교육 업체</div>
         </div>
         <div class="stat" role="listitem">
-          <div class="stat-label">2024 교육 인원</div>
-          <div class="stat-value">2,040<small>명</small></div>
-          <div class="stat-desc">2024년 교육 참여 인원</div>
+          <div class="stat-label">2020~2026 누적</div>
+          <div class="stat-value">288<small>건</small></div>
+          <div class="stat-desc">교육 진행 건수</div>
         </div>
         <div class="stat" role="listitem">
-          <div class="stat-label">2024 강의 시간</div>
-          <div class="stat-value">685.5<small>시간</small></div>
-          <div class="stat-desc">2024년 누적 강의 시간</div>
+          <div class="stat-label">PARTNER</div>
+          <div class="stat-value">4.5<small>/ 5.0</small></div>
+          <div class="stat-desc">조이 파트너 강의 만족도</div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ============ TRACKS ============ -->
-  <section class="section" id="tracks" aria-labelledby="tracks-title">
+  <!-- ============ SHIP ROADMAP ============ -->
+  <section class="section" id="ship" aria-labelledby="ship-title">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="eyebrow">01 · CORE TRACKS</p>
-        <h2 id="tracks-title">3대 핵심 교육 트랙</h2>
-        <p>리더십부터 AX 실무, 법정의무교육까지 — 조직의 지금에 필요한 주제를 입체적으로 엮었습니다. 직급과 대상에 맞춰 커리큘럼을 조합합니다.</p>
+        <p class="eyebrow">01 · STEP UP · SHIP SERIES</p>
+        <h2 id="ship-title">직급별 성장 로드맵</h2>
+        <p>직급을 세로축, 주제를 가로축으로 설계합니다. 신입부터 임원까지 전환점마다 요구되는 역할을 7단계로 나누고, 각 단계에 필요한 역량을 과정으로 묶었습니다. 직급별 과정을 기본 뼈대로 두고 필요한 주제 과정을 연결하거나 독립 과정으로 운영합니다.</p>
       </div>
 
-      <div class="tracks">
-        <!-- Track 01 -->
-        <article class="track reveal" data-no="01" style="--d:.05s">
-          <div class="track-top">
-            <span class="track-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9 2.5v3M15 2.5v3M9 18.5v3M15 18.5v3M2.5 9h3M2.5 15h3M18.5 9h3M18.5 15h3"/><path d="M10 12h4M12 10v4"/></svg>
-            </span>
-            <span class="track-no">TRACK 01 · AX &amp; AI</span>
-          </div>
-          <h3>AX · 생성형 AI<br>실무 활용</h3>
-          <p class="track-desc">일하는 방식이 바뀌는 시대, AI를 ‘직접 써 보는’ 실습으로 리더의 판단력과 실무자의 생산성을 함께 끌어올립니다.</p>
-          <ul class="kw-list">
-            <li>간부 대상 <strong>‘바이브워킹 리더십’</strong></li>
-            <li>과장급 <strong>AI 의사결정</strong></li>
-            <li>실무자 <strong>업무 자동화 · 프롬프트 실습</strong></li>
-            <li>공직자 <strong>2일 집중 실습</strong></li>
-            <li><strong>CS + AI</strong> 결합 워크숍</li>
-          </ul>
-          <div class="track-foot"><span>대상</span><em>리더 · 관리자 · 실무자</em></div>
+      <div class="ship-grid">
+        <article class="ship-card reveal" style="--d:.03s">
+          <div class="ship-role">신입</div>
+          <h3>알파십</h3>
+          <div class="ship-en">ALPHA-SHIP</div>
+          <div class="ship-dir">성장의 시작</div>
+          <div class="ship-kw"><span>조직적응</span><span>비즈니스 매너</span><span>성장 마인드</span><span>관계 형성</span></div>
         </article>
 
-        <!-- Track 02 -->
-        <article class="track reveal" data-no="02" style="--d:.15s">
-          <div class="track-top">
-            <span class="track-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3"/><path d="M5 20.5c.6-3.8 3.4-6 7-6s6.4 2.2 7 6"/><path d="M3 10.5c1.2-2.6 3.6-4.2 6.4-4.7M21 10.5c-1.2-2.6-3.6-4.2-6.4-4.7"/></svg>
-            </span>
-            <span class="track-no">TRACK 02 · LEADERSHIP</span>
-          </div>
-          <h3>직급별 리더십 &amp;<br>조직문화</h3>
-          <p class="track-desc">직급과 역할에 맞는 리더십을 세워, 상호존중하는 조직문화와 단단한 팀을 만듭니다.</p>
-          <ul class="kw-list">
-            <li><strong>신입 · 경력</strong> 온보딩</li>
-            <li>중간관리자 <strong>‘미들업다운’ 리더십</strong></li>
-            <li>팀장 <strong>코칭 · 유연한 리더십</strong></li>
-            <li><strong>여성리더</strong> 역량강화</li>
-            <li>상호존중 조직문화 · 핵심가치 내재화</li>
-            <li><strong>팀빌딩</strong> 워크숍</li>
-          </ul>
-          <div class="track-foot"><span>대상</span><em>신입부터 팀장까지 · 전 직급</em></div>
+        <article class="ship-card reveal" style="--d:.06s">
+          <div class="ship-role">사원 · 주임</div>
+          <h3>코어십</h3>
+          <div class="ship-en">CORE-SHIP</div>
+          <div class="ship-dir">일의 기본</div>
+          <div class="ship-kw"><span>셀프리더십</span><span>기획과 보고</span><span>조직 소통</span><span>협업</span></div>
         </article>
 
-        <!-- Track 03 -->
-        <article class="track reveal" data-no="03" style="--d:.25s">
-          <div class="track-top">
-            <span class="track-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.4-7.5-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.8C19.5 16.6 12 21 12 21Z"/><path d="M8.8 12.4l2 2 4.4-4.4"/></svg>
-            </span>
-            <span class="track-no">TRACK 03 · ESSENTIAL &amp; CARE</span>
+        <article class="ship-card reveal" style="--d:.09s">
+          <div class="ship-role">대리</div>
+          <h3>시프트십</h3>
+          <div class="ship-en">SHIFT-SHIP</div>
+          <div class="ship-dir">일의 혁신</div>
+          <div class="ship-kw"><span>자기개발</span><span>업무개선</span><span>공감 소통</span><span>책임과 도전</span></div>
+        </article>
+
+        <article class="ship-card reveal" style="--d:.12s">
+          <div class="ship-role">과장</div>
+          <h3>드라이브십</h3>
+          <div class="ship-en">DRIVE-SHIP</div>
+          <div class="ship-dir">문제 돌파</div>
+          <div class="ship-kw"><span>문제해결</span><span>혁신적 사고</span><span>설득과 협상</span><span>협업 주도</span></div>
+        </article>
+
+        <article class="ship-card reveal" style="--d:.15s">
+          <div class="ship-role">차장</div>
+          <h3>링크십</h3>
+          <div class="ship-en">LINK-SHIP</div>
+          <div class="ship-dir">조직 연결</div>
+          <div class="ship-kw"><span>시스템 사고</span><span>미들업다운 소통</span><span>동기부여</span><span>권한위임</span></div>
+        </article>
+
+        <article class="ship-card reveal" style="--d:.18s">
+          <div class="ship-role">팀장</div>
+          <h3>피벗십</h3>
+          <div class="ship-en">PIVOT-SHIP</div>
+          <div class="ship-dir">팀의 엔진</div>
+          <div class="ship-kw"><span>공정한 성과관리</span><span>코칭</span><span>세대공감</span><span>의사결정</span><span>변화주도</span></div>
+        </article>
+
+        <article class="ship-card reveal" style="--d:.21s">
+          <div class="ship-role">임원</div>
+          <h3>밸류십</h3>
+          <div class="ship-en">VALUE-SHIP</div>
+          <div class="ship-dir">조직 설계</div>
+          <div class="ship-kw"><span>윤리</span><span>전략적 사고</span><span>비전제시</span><span>인재육성</span><span>조직문화</span></div>
+        </article>
+
+        <article class="ship-bloom reveal" style="--d:.24s">
+          <div class="ship-role">여성 리더십 · 별도 트랙</div>
+          <h3>BLOOM LEADER</h3>
+          <p>나다운 리더십 — 자기 리더십 · 영향력 · 커리어 설계. 직급별 과정과 선택 연결하거나 독립 운영합니다.</p>
+        </article>
+      </div>
+
+      <div class="comp-strip reveal">
+        <div class="comp"><b>자기관리 역량</b><span>윤리의식 · 변화관리 · 동기부여 · 문제해결력</span></div>
+        <div class="comp"><b>업무관리 역량</b><span>전략적 사고 · 성과관리 · 시스템 사고 · 업무개선</span></div>
+        <div class="comp"><b>대인관계 관리역량</b><span>코칭 · 세대공감 소통 · 협상 · 임파워먼트</span></div>
+        <div class="comp"><b>조직관리 역량</b><span>비전제시 · 합리적 의사결정 · ESG경영 · 조직문화</span></div>
+      </div>
+
+      <p class="ship-note"><i aria-hidden="true"></i><span>직급별 역할과 책임을 <strong>4대 핵심 역량 영역</strong>으로 세분화했습니다. 고객사 니즈에 따라 역량 모델링을 커스터마이징할 수 있고, 예를 들어 <strong>팀장 피벗십 + 리더 원온원 코칭 + 영화인문학</strong>처럼 주제별 과정과 조합해 운영합니다.</span></p>
+    </div>
+  </section>
+
+  <!-- ============ TOPICS ============ -->
+  <section class="section section-mist" id="topics" aria-labelledby="topics-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">02 · TOPIC CURRICULUM</p>
+        <h2 id="topics-title">주제별 커리큘럼</h2>
+        <p>직급별 과정에 필요한 주제를 연결하거나 독립 과정으로 운영합니다. 소프트스킬·인문학·강사양성·AI, 네 개의 분야에서 조직의 상황에 맞는 과정을 골라 조합합니다.</p>
+      </div>
+
+      <div class="topic-grid">
+        <article class="topic reveal" style="--d:.03s">
+          <div class="topic-top">
+            <span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9A2.5 2.5 0 0 1 17.5 17H9l-5 4V5.5Z"/><path d="M8 8h8M8 12h5"/></svg></span>
+            <h3>소프트스킬<small>SOFT SKILL</small></h3>
           </div>
-          <h3>법정의무교육 ·<br>힐링 &amp; 사내강사</h3>
-          <p class="track-desc">꼭 필요한 법정의무교육을 참여형으로 재구성하고, 마음을 돌보는 힐링과 사내강사 양성 과정을 더했습니다.</p>
-          <ul class="kw-list">
-            <li><strong>4대 법정의무교육 통합</strong> 과정<br><span class="kw-sub">성희롱 · 괴롭힘 · 개인정보 · 장애인인식개선</span></li>
-            <li>자체 <strong>모바일 퀴즈 · 보드</strong> 에듀테크 연계</li>
-            <li><strong>영화 인문학</strong> · 감정관리 · 스트레스 해소</li>
-            <li><strong>사내강사</strong> 스피치 · 양성</li>
+          <ul>
+            <li><b>리더 원온원 코칭</b><span>1:1 면담 · 코칭 대화 · 성과 면담 · 피드백</span></li>
+            <li><b>소통과 설득</b><span>공감·경청 · 세대공감 · 보고와 설득 · 협상 · 스피치 · 진단 도구(애니어그램·MBTI·DISC)</span></li>
+            <li><b>협업과 조직문화 · 조직활성화</b><span>원팀 · 팀빌딩 · 갈등관리 · 상호존중 · 심리적 안전감</span></li>
+            <li><b>자기경영 · 셀프리더십</b><span>시간경영 · 주인의식 · 책임의식 · 동기부여 · 잡크래프팅</span></li>
+            <li><b>감정관리와 힐링</b><span>감정조절 · 스트레스 관리 · 회복탄력성 · 소진 예방</span></li>
+            <li><b>문제해결 사고력</b><span>문제해결 프로세스 · 창의·혁신적 사고 · 전략적 사고 · 의사결정</span></li>
+            <li><b>고객경험과 CS</b><span>고객공감 · 고객응대 · 불만 상황 소통 · 서비스 마인드</span></li>
           </ul>
-          <div class="track-foot"><span>대상</span><em>전 임직원 · 사내강사 후보</em></div>
+        </article>
+
+        <article class="topic reveal" style="--d:.06s">
+          <div class="topic-top">
+            <span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/><path d="M7 12.5l2 2 4-4"/></svg></span>
+            <h3>인문학<small>HUMANITIES</small></h3>
+          </div>
+          <ul>
+            <li><b>영화인문학</b><span>영화로 만나는 도전 · 관계 · 선택 · 삶의 의미</span></li>
+            <li><b>미술인문학</b><span>예술로 넓히는 관찰 · 자기이해 · 다양성 · 창의성</span></li>
+            <li><b>K인문학</b><span>한국의 역사·문학·대중문화로 읽는 사람과 조직</span></li>
+          </ul>
+          <ul style="margin-top:16px">
+            <li><b>강사양성</b><span>사내강사 · 면접관 — 강의 설계·전달 · 구조화 면접 · 평가</span></li>
+          </ul>
+        </article>
+
+        <article class="topic reveal" style="--d:.09s">
+          <div class="topic-top">
+            <span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 9h8M8 13h5"/><path d="M7 17h4"/></svg></span>
+            <h3>AI · 일하는 방식<small>AI &amp; WAY OF WORK</small></h3>
+          </div>
+          <ul>
+            <li><b>AI 실무활용</b><span>질문과 프롬프트 · 자료조사 · 기획 · 보고서 · 콘텐츠 제작</span></li>
+            <li><b>반복업무 자동화</b><span>반복 업무 발굴 · 자동화 도구 적용 · 업무 흐름 재설계</span></li>
+            <li><b>AI 시대 리더십</b><span>업무 재설계 · 사람과 AI의 역할 · 결과 검토와 책임</span></li>
+          </ul>
+        </article>
+
+        <article class="topic reveal" style="--d:.12s">
+          <div class="topic-top">
+            <span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8L12 3Z"/></svg></span>
+            <h3>대표 과정<small>FLAGSHIP PROGRAMS</small></h3>
+          </div>
+          <ul>
+            <li><b>알파십 · AI바이브워킹 · ONE TEAM</b><span>신입 입문 · AI 활용 · 조직활성화</span></li>
+            <li><b>BLOOM LEADER · 팬덤 메이커스 · 단비</b><span>여성 리더십 · CS·고객경험 · 힐링·감정관리</span></li>
+            <li><b>TEACH LAB · 법정필수교육</b><span>사내강사 양성 · 성희롱·괴롭힘·장애인인식개선·개인정보</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="topic-foot reveal">
+        <b>공통 운영</b><em>모든 과정에</em> PBL 실습 <em>·</em> 액션플랜 <em>·</em> 현업 적용 <em>·</em> 사후 팔로업
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROGRAMS ============ -->
+  <section class="section" id="programs" aria-labelledby="programs-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">03 · FLAGSHIP PROGRAMS</p>
+        <h2 id="programs-title">대표 과정</h2>
+        <p>과정마다 목표·대상·형식·핵심 모듈을 제시합니다. 시간은 제안 기준이며 고객사 상황에 맞게 조정하고, 강의 20% · 실습·토론·롤플레잉 80%의 PBL 구성이 기본입니다.</p>
+      </div>
+
+      <div class="prog-grid">
+        <article class="prog reveal" style="--d:.03s">
+          <span class="prog-tag">직급별 · 신입</span>
+          <h3>알파십<small>신입사원 입문 교육 — 신입의 가능성을 켜다</small></h3>
+          <div class="prog-meta">
+            <span><b>대상</b> 입사 1년 미만 신규 입사자·채용예정자</span>
+            <span><b>형식</b> 부트캠프 + 멘토링</span>
+          </div>
+          <ul>
+            <li>AI 시대 변화 흐름</li>
+            <li>조직 이해와 비전 내재화</li>
+            <li>스마트 워크 &amp; 프로세스</li>
+            <li>비즈니스 커뮤니케이션·매너</li>
+            <li>문제해결과 로지컬 씽킹</li>
+          </ul>
+        </article>
+
+        <article class="prog reveal" style="--d:.06s">
+          <span class="prog-tag">주제별 · AI</span>
+          <h3>AI바이브워킹<small>AI 활용 교육 — AI로 다시 설계하는 업무</small></h3>
+          <div class="prog-meta">
+            <span><b>대상</b> 전 임직원 · 수준·직무별 분반</span>
+            <span><b>형식</b> AI 실습 워크숍</span>
+          </div>
+          <ul>
+            <li>AI 시대 변화 흐름</li>
+            <li>생성형 AI 기본기 · 프롬프트 설계</li>
+            <li>직무별 업무 활용 <span>(보고서·기획안·메일·자료조사·이미지)</span></li>
+            <li>AI 에이전트·자동화 <span>(NotebookLM·GPTs·Gems)</span></li>
+            <li>책임 있는 AI 활용 <span>(환각 검증·보안·저작권·윤리)</span></li>
+          </ul>
+        </article>
+
+        <article class="prog reveal" style="--d:.09s">
+          <span class="prog-tag">과정별 · 조직문화</span>
+          <h3>ONE TEAM<small>조직활성화 교육 — 우리를 팀으로 만드는 시간</small></h3>
+          <div class="prog-meta">
+            <span><b>대상</b> 전사 / 부서 단위</span>
+            <span><b>형식</b> 워크숍 · 팀빌딩</span>
+          </div>
+          <ul>
+            <li>AI 시대 변화 흐름과 변화관리</li>
+            <li>세대공감 소통</li>
+            <li>심리적 안전감</li>
+            <li>팀 시너지 &amp; 원팀 구축</li>
+            <li>갈등 관리와 협력</li>
+          </ul>
+        </article>
+
+        <article class="prog reveal" style="--d:.12s">
+          <span class="prog-tag">과정별 · 여성 리더십</span>
+          <h3>BLOOM LEADER<small>여성 리더십 교육 — 나다운 리더십의 시작</small></h3>
+          <div class="prog-meta">
+            <span><b>대상</b> 팀장급 이상 및 핵심 여성인재</span>
+            <span><b>형식</b> 스토리텔링 · 코칭</span>
+          </div>
+          <ul>
+            <li>AI 시대 변화 흐름과 여성 리더의 기회</li>
+            <li>비전 수립과 리더십 정체성</li>
+            <li>관계 관리와 포용적 소통</li>
+            <li>조직 관리와 성과 창출</li>
+            <li>자기관리·전략적 네트워킹</li>
+          </ul>
+        </article>
+
+        <article class="prog reveal" style="--d:.03s">
+          <span class="prog-tag">과정별 · CS</span>
+          <h3>팬덤 메이커스<small>CS · 고객경험 교육 — 고객의 마음을 움직이는 서비스</small></h3>
+          <div class="prog-meta">
+            <span><b>대상</b> CS 매니저·영업직·안내데스크·콜센터</span>
+            <span><b>형식</b> 롤플레잉 + 실습</span>
+          </div>
+          <ul>
+            <li>AI 시대 고객경험의 변화</li>
+            <li>고객 마인드셋 &amp; 공감</li>
+            <li>불만 고객 응대 (MOT)</li>
+            <li>서비스 리커버리</li>
+            <li>VOC 분석 및 활용</li>
+          </ul>
+        </article>
+
+        <article class="prog reveal" style="--d:.06s">
+          <span class="prog-tag">과정별 · 힐링</span>
+          <h3>단비<small>힐링 · 감정관리 교육 — 마음을 돌보고 일의 활력을</small></h3>
+          <div class="prog-meta">
+            <span><b>대상</b> 전 임직원 · 감정노동자</span>
+            <span><b>형식</b> 심리진단 + 워크숍</span>
+          </div>
+          <ul>
+            <li>AI 시대의 불안과 디지털 피로</li>
+            <li>스트레스 진단 및 관리</li>
+            <li>회복탄력성 &amp; PsyCap</li>
+            <li>감성지능(EQ) 향상</li>
+            <li>마인드풀니스 &amp; 명상</li>
+          </ul>
+        </article>
+
+        <article class="prog reveal" style="--d:.09s">
+          <span class="prog-tag">과정별 · 사내강사</span>
+          <h3>TEACH LAB<small>사내강사 양성 교육 — 참여와 몰입을 설계하는 강의</small></h3>
+          <div class="prog-meta">
+            <span><b>대상</b> 사내강사 / 예비 강사</span>
+            <span><b>형식</b> 실습 + 1:1 코칭</span>
+          </div>
+          <ul>
+            <li>AI 시대 교육 환경과 사내강사의 역할</li>
+            <li>강의 기획과 교수설계 (ADDIE)</li>
+            <li>논리적 콘텐츠·시각적 교안</li>
+            <li>매력적인 강의 전달</li>
+            <li>상호작용과 퍼실리테이션</li>
+          </ul>
+        </article>
+
+        <article class="prog reveal" style="--d:.12s">
+          <span class="prog-tag">과정별 · 법정필수</span>
+          <h3>법정필수교육<small>직장 내 주요 예방교육과 개인정보 보호</small></h3>
+          <div class="prog-meta">
+            <span><b>대상</b> 임직원</span>
+            <span><b>시간</b> 모듈별 1시간</span>
+          </div>
+          <ul>
+            <li>직장 내 성희롱 예방 <span>· 강의 70% · 토의 30%</span></li>
+            <li>직장 내 괴롭힘 방지 <span>· 강의 70% · 토의 30%</span></li>
+            <li>장애인 인식개선 <span>· 강의 60% · 토의 40%</span></li>
+            <li>개인정보 보호 <span>· 강의 70% · 사례 30%</span></li>
+          </ul>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ============ EDUTECH ============ -->
-  <section class="section section-mist" id="edutech" aria-labelledby="edutech-title">
+  <!-- ============ STRATEGY & PROCESS ============ -->
+  <section class="section section-mist" id="process" aria-labelledby="process-title">
     <div class="wrap">
-      <div class="edu-grid">
-        <div class="edu-copy reveal">
-          <p class="eyebrow">02 · WHY JOY</p>
-          <h2 id="edutech-title" style="font-family:var(--serif);font-size:clamp(30px,3.6vw,44px);line-height:1.32;font-weight:700;color:var(--navy);letter-spacing:-.03em;margin-top:18px">단순 전달식이 아닌,<br>‘직접 참여하는 교육’</h2>
-          <p style="margin-top:18px;font-size:17.5px;line-height:1.75;color:var(--muted)">강의 내내 손과 머리가 바쁘게 움직입니다. 조이교육컨설팅은 자체 개발한 디지털 도구로 ‘참여의 순간’을 설계해, 배운 내용이 현장의 행동 변화로 이어지게 합니다.</p>
+      <div class="sec-head reveal">
+        <p class="eyebrow">04 · HOW WE WORK</p>
+        <h2 id="process-title">교육 수행 전략과 프로세스</h2>
+        <p>단순한 지식 전달을 넘어 참여와 체험으로 현업 적용도를 높입니다. 설계부터 사후관리까지 단계별 역할을 나누어 운영합니다.</p>
+      </div>
 
-          <div class="edu-features">
-            <div class="edu-feat">
-              <div class="n">01</div>
-              <div>
-                <h3>자체 모바일 실시간 퀴즈</h3>
-                <p>법정의무교육부터 환경·안전·핵심가치까지, 휴대폰으로 즉시 풀고 실시간 정답률과 우수자를 그 자리에서 확인합니다. O/X·4지선다 등 과정에 맞춰 구성합니다.</p>
-              </div>
+      <div class="strat-grid">
+        <article class="strat reveal" style="--d:.03s">
+          <div class="n">01</div>
+          <h3>고객 맞춤형 분석</h3>
+          <p>환경, 직급별 역량, 업무 특성을 정밀하게 진단해 조직의 니즈에 최적화된 과정을 설계합니다.</p>
+        </article>
+        <article class="strat reveal" style="--d:.06s">
+          <div class="n">02</div>
+          <h3>체험식 교육 &amp; PBL</h3>
+          <p>PBL Tool과 Gamification으로 학습자의 몰입을 유도하고 문제 해결 능력을 배양합니다.</p>
+        </article>
+        <article class="strat reveal" style="--d:.09s">
+          <div class="n">03</div>
+          <h3>최신 트렌드 &amp; Tech</h3>
+          <p>생성형 AI 등 최신 에듀테크 기술과 트렌디한 사례를 접목해 교육의 신선함을 높입니다.</p>
+        </article>
+        <article class="strat reveal" style="--d:.12s">
+          <div class="n">04</div>
+          <h3>유연한 운영 전략</h3>
+          <p>온·오프라인 블렌디드 러닝 등 상황에 따른 유연한 운영으로 학습 효과를 지속시킵니다.</p>
+        </article>
+      </div>
+
+      <div class="proc-wrap">
+        <div class="proc-panel reveal">
+          <p class="eyebrow">PROCESS</p>
+          <h3>교육 운영 4단계</h3>
+          <div class="proc-step">
+            <div class="no">01</div>
+            <div>
+              <h4>교육과정 설계</h4>
+              <p>담당자·교육생 인터뷰, 니즈 분석과 목표 설정, 맞춤형 커리큘럼 설계</p>
             </div>
-            <div class="edu-feat">
-              <div class="n">02</div>
-              <div>
-                <h3>조이 보드</h3>
-                <p>패들렛형 참여형 강의 보드. 조별 아이디어를 한 화면에 모아 함께 보고, 강의 중에도 바로 공유하고 정리합니다.</p>
-              </div>
+          </div>
+          <div class="proc-step">
+            <div class="no">02</div>
+            <div>
+              <h4>교육과정 전</h4>
+              <p>과정 안내·홍보, 교재 구성 및 배포, 참석 안내, 사전 준비사항 점검</p>
             </div>
-            <div class="edu-feat">
-              <div class="n">03</div>
-              <div>
-                <h3>직장인 유형 진단</h3>
-                <p>간단한 진단으로 나의 일하는 방식을 돌아보고, 팀별·직급별 통계로 우리 조직의 언어와 소통의 실마리를 찾습니다.</p>
-              </div>
+          </div>
+          <div class="proc-step">
+            <div class="no">03</div>
+            <div>
+              <h4>교육과정 운영</h4>
+              <p>교육 안내·과정 소개, 교육 진행, 교육 중 독려·모니터링, 설문조사</p>
+            </div>
+          </div>
+          <div class="proc-step">
+            <div class="no">04</div>
+            <div>
+              <h4>교육과정 후</h4>
+              <p>설문 피드백 반영, 종합 결과보고서 제출(만족도·제언), 결과 회의와 차기 개선</p>
             </div>
           </div>
         </div>
 
-        <div class="flow-panel reveal" style="--d:.12s" aria-label="참여형 수업 흐름">
-          <p class="eyebrow">HOW IT WORKS</p>
-          <h3>참여형 수업, 이렇게 흐릅니다</h3>
-          <div class="flow-steps">
-            <div class="flow-step">
-              <div class="no">01</div>
-              <div>
-                <h4>진단 · 설문</h4>
-                <p>QR로 바로 접속해 유형 진단·사전 설문으로 강의의 문을 엽니다.</p>
-              </div>
-            </div>
-            <div class="flow-step">
-              <div class="no">02</div>
-              <div>
-                <h4>실시간 퀴즈</h4>
-                <p>모바일 O/X·4지선다 퀴즈로 배운 것을 즉시 확인하고, 정답률과 우수자를 현장에서 확인합니다.</p>
-              </div>
-            </div>
-            <div class="flow-step">
-              <div class="no">03</div>
-              <div>
-                <h4>조별 보드 · 정답 수합</h4>
-                <p>조이 보드에 조별 의견을 모으고, 조별 정답은 취합해 한눈에 비교·발표합니다.</p>
-              </div>
-            </div>
-            <div class="flow-step">
-              <div class="no">04</div>
-              <div>
-                <h4>집계 · 피드백</h4>
-                <p>결과를 즉시 집계해 피드백과 시상으로 잇습니다. 교육이 행동 변화로 이어지도록 마무리합니다.</p>
-              </div>
-            </div>
+        <div class="proc-side reveal" style="--d:.1s">
+          <div class="card">
+            <h3><i></i>강의 설계 · Analyze &amp; Design</h3>
+            <p>담당자 인터뷰 및 사전 진단 → 교육 목표·핵심 역량 정의 → 커리큘럼 프레임워크 수립</p>
           </div>
-          <div class="flow-chips" aria-label="참여 방식">
-            <span>QR로 바로 입장</span>
-            <span>별도 앱 설치 없음</span>
-            <span>실시간 집계</span>
-            <span>조별 협업</span>
+          <div class="card">
+            <h3><i></i>PBL 방식 Tool 설계 · Develop</h3>
+            <p>현업 실무 사례 수집 → 실습 과제·미션 설정 → 구체적인 실습 시나리오 설계. 조직 특성을 반영한 <b>Customized PBL Tool</b>을 개발합니다.</p>
+          </div>
+          <div class="card">
+            <h3><i></i>Feedback 반영 · Evaluate &amp; Refine</h3>
+            <p>담당 부서 미팅·검토 → 수정사항 반영 및 최종안 도출 → 교육 현장 적용 및 운영</p>
+          </div>
+          <div class="card">
+            <h3><i></i>교육 전 · 중 · 후 R&amp;R</h3>
+            <p>고객사·JOY E&amp;C·강사진의 역할을 <b>D-14 ~ D+7</b> 단계로 나눠 운영합니다. 사전 준비·교육 실행·사후 관리가 겹치지 않게 분담합니다.</p>
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ RECORD ============ -->
+  <section class="section" id="record" aria-labelledby="record-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">05 · TRACK RECORD 2020–2026</p>
+        <h2 id="record-title">교육 실적</h2>
+        <p>2020년부터 2026년까지 민간기업과 공공기관을 가리지 않고 현장을 지켜 왔습니다. 동일 업체를 통합한 기준으로 143개 업체, 288건의 교육을 진행했습니다.</p>
+      </div>
+
+      <div class="rec-band">
+        <div class="rec reveal" style="--d:.03s">
+          <div class="lab">교육 업체</div>
+          <div class="val">143<small>개</small></div>
+          <div class="desc">중복 통합 기준</div>
+        </div>
+        <div class="rec reveal" style="--d:.06s">
+          <div class="lab">교육 진행</div>
+          <div class="val">288<small>건</small></div>
+          <div class="desc">2020~2026 누적</div>
+        </div>
+        <div class="rec reveal" style="--d:.09s">
+          <div class="lab">민간기업</div>
+          <div class="val">54<small>개사</small></div>
+          <div class="desc">제조·에너지·IT·서비스</div>
+        </div>
+        <div class="rec reveal" style="--d:.12s">
+          <div class="lab">공공 · 기관</div>
+          <div class="val">89<small>개</small></div>
+          <div class="desc">지자체·인재개발원·공공기관</div>
+        </div>
+      </div>
+
+      <div class="rec-table reveal">
+        <table>
+          <caption class="sr">주제별 주요 고객</caption>
+          <thead>
+            <tr><th scope="col">교육 분야</th><th scope="col">주요 고객</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>승진자 · 직급별 리더십</td><td>에쓰오일, 광주광역시인재개발원, 지방자치인재개발원</td></tr>
+            <tr><td>소통 · 협업 · 조직문화</td><td>에쓰오일, 국립생태원, 성우하이텍</td></tr>
+            <tr><td>신입 · 입문 · 온보딩</td><td>한국종합기술, 충북인재개발원, 삼성전자반도체</td></tr>
+            <tr><td>직무 · 역량 · 인문 기타</td><td>삼성디스플레이, 여수시청, UST 대학원</td></tr>
+            <tr><td>AI · 디지털</td><td>지방자치인재개발원, 와이즈교육, 과천여성비전센터</td></tr>
+            <tr><td>CS · 민원응대</td><td>양주회암사지박물관, 양주시정신건강센터, 한국산업시험기술원</td></tr>
+            <tr><td>사내강사 · 퍼실리테이터</td><td>덕양산업, SK오션플랜트, 국민건강보험공단</td></tr>
+            <tr><td>여성리더십</td><td>지방자치인재개발원, 신용보증재단, 한국보훈복지의료공단</td></tr>
+            <tr><td>힐링 · 스트레스</td><td>한국산업시험기술원, 국민건강보험공단, 파주시청</td></tr>
+            <tr><td>법정 · 윤리 · 안전</td><td>한국공학대학교, 필에너지, 국회사무처</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="roster-wrap">
+        <details class="roster reveal" style="--d:.03s">
+          <summary>민간기업 주요 출강 <span class="cnt">57개사 · 2023~2026</span></summary>
+          <div class="roster-list">
+            <span>에쓰오일</span><span>덕양산업</span><span>한국종합기술</span><span>성우하이텍</span><span>한솔그룹</span><span>린나이코리아</span><span>삼성디스플레이</span><span>와이즈교육</span><span>해성디에스</span><span>삼성전자반도체</span><span>신동아건설</span><span>아름다운가게</span><span>여천NCC</span><span>유니투스</span><span>코스맥스</span><span>타타대우자동차</span><span>한국선급</span><span>현대이엔티</span><span>SK오션플랜트</span><span>건화</span><span>세르비에</span><span>광주시티병원</span><span>스펙스페이드</span><span>느린새싹 세종</span><span>신세계F&amp;B</span><span>다이렉트컴즈</span><span>신한라이프</span><span>모트라스</span><span>엘지유플러스</span><span>발렉스</span><span>우진일렉트로나이트</span><span>비엠스마일</span><span>충남에너지세미나</span><span>삼성</span><span>컨티넨탈</span><span>서울지앤컴퍼니</span><span>케이알엔지니어링</span><span>선인</span><span>태영상선</span><span>AT</span><span>퍼스트키퍼스</span><span>FA 자동차</span><span>필에너지</span><span>K모빌리티브릿지</span><span>한국알프스</span><span>KTC 본사</span><span>한라시멘트 노조</span><span>SK머티리얼즈</span><span>한성자동차</span><span>SK에너지</span><span>현대미포</span><span>새마을금고</span><span>현대자동차</span><span>한국항공우주산업</span><span>현대중공업</span><span>안산농협</span><span>UST 대학원</span>
+          </div>
+        </details>
+
+        <details class="roster reveal" style="--d:.06s">
+          <summary>공공기관 · 유관기관 주요 출강 <span class="cnt">85개 기관 · 2023~2026</span></summary>
+          <div class="roster-list">
+            <span>광주광역시인재개발원</span><span>지방자치인재개발원</span><span>국가인재개발원</span><span>감사교육원</span><span>경북인재개발원</span><span>전남인재개발원</span><span>충북인재개발원</span><span>국토교통인재개발원</span><span>국립생태원</span><span>국립고궁박물관</span><span>국방부</span><span>국회사무처</span><span>대구지방국세청</span><span>여수시청</span><span>고양시청</span><span>은평구청</span><span>강진군청</span><span>김천시청</span><span>남해시</span><span>보은군청</span><span>성남시청</span><span>시흥시청</span><span>연천군청</span><span>종로구청</span><span>증평군청</span><span>파주시청</span><span>평택시</span><span>춘천시교육</span><span>춘천도시재생</span><span>경남도청</span><span>경기도여성협의회</span><span>경기도자원봉사센터</span><span>광주광역시 급식센터</span><span>국가과학기술연구회</span><span>담양군지역협의체</span><span>서울여성재단</span><span>세종문화회관</span><span>송탄소방서</span><span>인천여성권익시설협의회</span><span>과천여성비전센터</span><span>광명시립소화노인종합복지관</span><span>동탄아르딤복지관</span><span>서울중구장애인자립센터</span><span>아산시장애인체육회</span><span>아산시장애인협회</span><span>양주시옥정사회복지관</span><span>양주시정신건강센터</span><span>양주회암사지박물관</span><span>한국공학대학교</span><span>한국보훈교육연구원</span><span>한국보훈복지의료공단</span><span>가축위생방역지원본부</span><span>원광대병원</span><span>한국교통안전공단</span><span>국민건강보험공단</span><span>신용보증재단</span><span>신용보증기금</span><span>충남신용보증재단</span><span>숭의여자대학교</span><span>울산대학교</span><span>호서대학교</span><span>대구반도체마이스터고</span><span>일동중학교</span><span>한국공항공사 항공기술훈련</span><span>한국산업시험기술원</span><span>한국여성과학기술인육성재단</span><span>한국주택금융공사</span><span>국제문화교류진흥원</span><span>대구도시개발공사</span><span>대전사회서비스원</span><span>도박문제예방치유원</span><span>생산성본부</span><span>세이브더칠드런</span><span>관악시설관리공단</span><span>광명도시공사</span><span>인천시설관리공단</span><span>한국승강기안전공단</span><span>한국에너지기술평가원</span><span>한국인터넷진흥원</span><span>한국환경공단</span><span>코레일</span><span>한전KDN</span><span>한국남부발전</span><span>한주공</span><span>한국도로공사</span>
+          </div>
+        </details>
+      </div>
+
+      <p class="rec-note reveal">※ 누적 수치는 2020~2026년 교육 진행 자료를 동일 업체 통합·비교육 항목 제외 기준으로 정리한 것입니다(2024~2026 회차 240건 + 2020~2025 신규 48건, 중복 제외 = 288건). 54개사·89개 기관은 이 누적 기준이고, 아래 출강 목록은 2027 제안서의 2023~2026 고객별 주요 과정을 그대로 옮긴 것입니다.</p>
     </div>
   </section>
 
   <!-- ============ ABOUT ============ -->
-  <section class="section" id="about" aria-labelledby="about-title">
+  <section class="section section-mist" id="about" aria-labelledby="about-title">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="eyebrow">03 · ABOUT</p>
+        <p class="eyebrow">06 · ABOUT</p>
         <h2 id="about-title">대표 소개 · 조안나 박사</h2>
       </div>
 
@@ -710,7 +1156,14 @@
         <div class="quote-card reveal">
           <div>
             <div class="q-tag">MISSION</div>
-            <blockquote style="margin-top:20px">성장의 <em>즐거움</em>,<br>나눔의 <em>의미</em></blockquote>
+            <blockquote>즐거운 배움으로 <em>의미</em>를 찾고,<br>나눔을 통해 <em>함께 성장</em>한다</blockquote>
+            <p class="q-vision"><b>VISION</b> — 사람의 마음을 움직여 긍정적 변화를 이끄는 교육 파트너<br>2030년까지 3,000개 조직의 변화 주도</p>
+            <div class="q-values">
+              <span>JOY 즐거움</span>
+              <span>MEANING 의미감</span>
+              <span>SHARING 나눔</span>
+              <span>GROWTH 성장</span>
+            </div>
           </div>
           <div class="q-by">
             <strong>조안나 박사</strong>
@@ -720,26 +1173,34 @@
 
         <div class="about-body reveal" style="--d:.12s">
           <h2 style="margin-top:0">강의가 끝난 뒤에도<br>남는 교육을 만듭니다</h2>
-          <div class="about-role">조이교육컨설팅 대표 · 교육학 박사 · 22년 차 전문강사</div>
-          <p>리더십·조직문화·소통·감정관리 분야에서 22년, 기업과 공공기관의 현장을 가까이에서 지켜봐 왔습니다. ‘무엇을 아는가’보다 ‘무엇을 해 보았는가’가 사람을 바꾼다는 믿음으로, 체험형·참여형 교육을 설계하고 있습니다.</p>
+          <div class="about-role">조이교육컨설팅 대표이사 · 교육학 박사 · 22년 차</div>
+          <p>지난 22년간 현장에서 쌓아온 경험과 데이터 기반의 전문성을 바탕으로, 조직의 성과 창출과 구성원의 행복한 성장을 돕는 러닝 솔루션을 제공합니다. 리더십·조직문화·소통·감정관리 분야에서 기업과 공공기관의 현장을 가까이에서 지켜봐 왔습니다.</p>
           <ul class="about-points">
             <li>
               <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
-              <span><strong>22년 차 전문강사</strong> — 기업·공공기관 리더십·조직문화·소통 교육</span>
+              <span><strong>2020~2026 교육 실적</strong> — 143개 업체 · 288건 교육<small>민간기업 54개사 · 공공기관 89개 기관</small></span>
             </li>
             <li>
               <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
-              <span><strong>2024년 출강 실적</strong> — 40개처 · 2,040명 · 685.5시간</span>
+              <span><strong>주요 경력</strong> — 2024~ 조이교육컨설팅 대표이사 · 국제문화예술인협회 교육이사 · 한국공학대 겸임교수<small>2020–2024 유밥 교육컨설팅 수석 컨설턴트 · 2016–2020 유베이스 전사교육팀 · 2005–2016 HSP컨설팅 교육·마케팅</small></span>
             </li>
             <li>
               <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
-              <span><strong>저서</strong> — 『함께생각하는인간』 등 4권</span>
+              <span><strong>학력 · 저서</strong> — Canada Christian College 교육학 박사(Ph.D.)<small>『함께 생각하는 인간』(2025) · 『내마음의 불씨 어머니』(2022) · 『내마음의 선택』(2022) · 한국산업교육학회 연구(2023)</small></span>
             </li>
             <li>
               <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
-              <span><strong>조이교육컨설팅 대표</strong> — 유답 · 유베이스 · 유밥을 거쳐 2024년 설립, AX시대 참여형 교육 선도</span>
+              <span><strong>자격</strong> — 평생교육사 · 장애인인식개선강사 · 애니어그램지도사 외</span>
             </li>
           </ul>
+          <div class="biz-strip" aria-label="사업영역">
+            <span>HRD 컨설팅</span>
+            <span>계층별 리더십</span>
+            <span>직무 전문 교육</span>
+            <span>조직문화 · 팀빌딩</span>
+            <span>AI · 법정필수교육</span>
+            <span>Total Solution</span>
+          </div>
         </div>
       </div>
     </div>
@@ -749,7 +1210,7 @@
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
       <div class="contact-head reveal">
-        <p class="eyebrow">04 · CONTACT</p>
+        <p class="eyebrow">07 · CONTACT</p>
         <h2 id="contact-title">2027년 교육,<br>함께 설계해 주세요</h2>
         <p>조직의 상황과 대상에 맞춘 커리큘럼을 제안드립니다. 전화·이메일·블로그 어떤 경로든 편하게 문의해 주세요.</p>
       </div>
@@ -780,7 +1241,7 @@
         </a>
       </div>
 
-      <p class="contact-note reveal"><i aria-hidden="true"></i><span>문의 시 <strong style="color:#D7E0EE">대상 인원 · 직급 · 희망 일정</strong>을 함께 알려주시면 더 빠르게 제안드릴 수 있습니다. 기업·공공기관 맞춤형으로 커리큘럼을 조합해 드립니다.</span></p>
+      <p class="contact-note reveal"><i aria-hidden="true"></i><span>문의 시 <strong style="color:#D7E0EE">대상 인원 · 직급 · 희망 일정</strong>을 함께 알려주시면 더 빠르게 제안드릴 수 있습니다. 직급별 과정과 주제별 과정을 조합해 커리큘럼을 설계해 드립니다.</span></p>
     </div>
   </section>
 </main>
@@ -792,8 +1253,8 @@
       <span>조이교육컨설팅 · 대표 조안나</span>
     </div>
     <div class="foot-links">
-      <a href="#tracks">교육 트랙</a>
-      <a href="#about">대표 소개</a>
+      <a href="#ship">직급별 로드맵</a>
+      <a href="#record">교육 실적</a>
       <a href="#contact">문의하기</a>
     </div>
     <div>© 2027 JOY EDUCATION CONSULTING. All rights reserved.</div>

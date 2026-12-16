@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900">
+<title>2027 기업·공공기관 맞춤형 교육 안내 | 조이교육컨설팅 — 인포그래픽</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --navy:#0F2342; --navy-deep:#0A1A31; --navy-soft:#1B355C;
+    --gold:#D97706; --gold-light:#F6C177; --gold-pale:#FEF3C7; --gold-tint:#FFF7EA;
+    --ink:#0F1B2D; --body:#3B4759; --muted:#657085;
+    --line:#E3E7EE; --mist:#F5F6F9; --white:#fff;
+    --serif:'Noto Serif KR','Nanum Myeongjo',serif;
+    --sans:'Pretendard Variable',Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff}
+  html.x2{zoom:2}
+  body{
+    width:900px;margin:0;
+    font-family:var(--sans);color:var(--body);
+    font-size:15px;line-height:1.55;letter-spacing:-.01em;
+    word-break:keep-all;overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  .poster{width:900px;position:relative;background:#fff;overflow:hidden}
+  .serif{font-family:var(--serif)}
+
+  /* ================= TOP ================= */
+  .top{
+    position:relative;overflow:hidden;
+    padding:42px 56px 76px;color:#fff;
+    background:
+      radial-gradient(560px 340px at 92% 0%,rgba(217,119,6,.26),transparent 62%),
+      radial-gradient(520px 360px at 0% 100%,rgba(45,95,170,.30),transparent 60%),
+      linear-gradient(155deg,#0A1A31 0%,#0F2342 56%,#15305A 100%);
+  }
+  .top::before{
+    content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:60px 60px;
+    -webkit-mask-image:radial-gradient(80% 80% at 60% 30%,#000,transparent 100%);
+    mask-image:radial-gradient(80% 80% at 60% 30%,#000,transparent 100%);
+  }
+  .top::after{
+    content:"";position:absolute;right:-130px;top:-150px;width:420px;height:420px;border-radius:50%;
+    border:1px solid rgba(246,193,119,.18);
+  }
+  .top > *{position:relative;z-index:1}
+  .top-row{display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand-mark{
+    width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(140deg,#F2A33A,#C26605);color:#0A1A31;
+    font-family:var(--serif);font-weight:900;font-size:21px;line-height:1;
+  }
+  .brand-text{display:flex;flex-direction:column;line-height:1.2}
+  .brand-text strong{font-size:16px;font-weight:800}
+  .brand-text small{font-size:9px;font-weight:600;letter-spacing:.18em;color:rgba(255,255,255,.55);margin-top:3px}
+  .guide-pill{
+    font-size:11.5px;font-weight:700;letter-spacing:.18em;color:var(--gold-light);
+    border:1px solid rgba(246,193,119,.45);border-radius:999px;padding:7px 16px;
+  }
+  .top h1{
+    font-family:var(--serif);font-weight:700;color:#fff;
+    font-size:50px;line-height:1.26;letter-spacing:-.035em;margin-top:30px;
+  }
+  .top h1 .h1-sub{display:inline-block;font-size:47px}
+  .top h1 .brand-inline{
+    font-size:25px;letter-spacing:-.02em;color:var(--gold-light);font-weight:700;
+    display:inline-block;margin-left:14px;vertical-align:3px;
+  }
+  .top h1 .brand-inline i{font-style:normal;opacity:.5;margin-right:10px;font-weight:400}
+  .top h1 .accent{
+    color:var(--gold-light);
+    background-image:linear-gradient(90deg,rgba(217,119,6,.6),rgba(217,119,6,0));
+    background-repeat:no-repeat;background-size:100% .13em;background-position:0 96%;
+    padding-bottom:.03em;
+  }
+  .top .subtitle{
+    margin-top:16px;font-size:20px;font-weight:500;color:#CDD8E7;letter-spacing:-.01em;
+  }
+  .top .subtitle strong{color:#fff;font-weight:700}
+
+  /* ================= PROFILE CARD ================= */
+  .profile-wrap{padding:0 40px;margin-top:-50px;position:relative;z-index:3}
+  .profile{
+    background:#fff;border:1px solid var(--line);border-radius:18px;
+    box-shadow:0 18px 44px rgba(15,35,66,.14);
+    padding:20px 24px 16px;
+  }
+  .profile-main{display:flex;align-items:center;gap:16px}
+  .avatar{
+    width:58px;height:58px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:linear-gradient(150deg,#16305A,#0F2342);color:var(--gold-light);
+    font-family:var(--serif);font-size:25px;font-weight:800;border:2px solid #E9C58E;
+  }
+  .p-name{flex:1;min-width:0}
+  .p-name strong{display:flex;align-items:baseline;gap:8px;font-family:var(--serif);font-size:23px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.2}
+  .p-name strong small{font-family:var(--sans);font-size:12px;font-weight:700;color:var(--gold);letter-spacing:0}
+  .p-name span{display:block;font-size:13px;color:var(--muted);margin-top:3px;font-weight:500}
+  .p-stats{display:flex;align-items:center;gap:20px;flex:none}
+  .p-stat{text-align:right}
+  .p-stat b{display:block;font-family:var(--serif);font-size:23px;font-weight:800;color:var(--navy);line-height:1.15;letter-spacing:-.02em;white-space:nowrap}
+  .p-stat b em{font-style:normal;color:var(--gold)}
+  .p-stat span{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px;white-space:nowrap}
+  .p-stat + .p-stat{pl:0;padding-left:20px;border-left:1px solid var(--line)}
+  .profile-foot{
+    margin-top:14px;padding-top:12px;border-top:1px dashed #DCE2EC;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    font-size:12.5px;color:var(--muted);font-weight:500;
+  }
+  .profile-foot b{color:var(--navy-soft);font-weight:700}
+
+  /* ================= SECTIONS ================= */
+  .sec{padding:30px 56px 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
+  .eyebrow{display:flex;align-items:center;gap:9px;font-size:11.5px;font-weight:800;letter-spacing:.17em;color:var(--gold);text-transform:uppercase}
+  .eyebrow::before{content:"";width:22px;height:1.5px;background:var(--gold);display:inline-block}
+  .sec-head h2{font-family:var(--serif);font-size:30px;line-height:1.25;font-weight:800;color:var(--navy);letter-spacing:-.03em;margin-top:8px}
+  .sec-head .note{font-size:12.5px;color:var(--muted);font-weight:500;padding-bottom:5px;white-space:nowrap}
+
+  /* tracks */
+  .tracks{display:flex;flex-direction:column;gap:12px}
+  .track{
+    position:relative;display:grid;grid-template-columns:66px 1fr;gap:16px;align-items:center;
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:16px 20px 16px 18px;overflow:hidden;
+    box-shadow:0 6px 18px rgba(15,35,66,.045);
+  }
+  .track::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--navy),var(--gold))}
+  .t-left{display:flex;flex-direction:column;align-items:center;gap:5px}
+  .t-icon{
+    width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+    background:var(--gold-tint);border:1px solid #F3DFC0;color:var(--gold);
+  }
+  .t-icon svg{width:24px;height:24px}
+  .t-no{font-size:9.5px;font-weight:800;letter-spacing:.12em;color:var(--gold);white-space:nowrap}
+  .t-body h3{font-family:var(--serif);font-size:22px;font-weight:800;color:var(--navy);letter-spacing:-.025em;line-height:1.3}
+  .t-body h3 small{font-family:var(--sans);font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .chip{
+    display:inline-flex;align-items:center;font-size:12.5px;font-weight:600;color:#22334C;
+    background:#F5F7FA;border:1px solid #E1E6EF;border-radius:999px;padding:4px 11px;line-height:1.45;
+  }
+  .chip.hi{background:var(--gold-tint);border-color:#F0D6AA;color:#8A4B02;font-weight:700}
+  .chip b{font-weight:800}
+
+  /* edutech */
+  .edu{
+    position:relative;overflow:hidden;margin-top:30px;padding:32px 56px 30px;color:#fff;
+    background:
+      radial-gradient(520px 300px at 100% 0%,rgba(217,119,6,.24),transparent 65%),
+      linear-gradient(160deg,#122A4E 0%,#0A1A31 100%);
+  }
+  .edu::before{
+    content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:60px 60px;pointer-events:none;
+  }
+  .edu > *{position:relative;z-index:1}
+  .edu .eyebrow{color:var(--gold-light)}
+  .edu .eyebrow::before{background:var(--gold-light)}
+  .edu h2{font-family:var(--serif);font-size:27px;font-weight:700;letter-spacing:-.025em;line-height:1.3;margin-top:8px}
+  .edu .edu-sub{font-size:13.5px;color:#A9B8CE;margin-top:5px}
+  .edu-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+  .edu-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:13px;padding:14px 14px 13px}
+  .edu-card .ei{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(217,119,6,.2);border:1px solid rgba(246,193,119,.3);color:var(--gold-light);margin-bottom:9px}
+  .edu-card .ei svg{width:18px;height:18px}
+  .edu-card h3{font-size:15.5px;font-weight:800;color:#fff;letter-spacing:-.01em}
+  .edu-card p{font-size:12px;line-height:1.55;color:#A9B8CE;margin-top:4px}
+  .flow{display:flex;align-items:center;gap:6px;margin-top:16px}
+  .flow-step{
+    flex:1;text-align:center;font-size:12.5px;font-weight:700;color:#F8DDB1;
+    background:rgba(217,119,6,.12);border:1px solid rgba(246,193,119,.28);border-radius:999px;padding:7px 6px;white-space:nowrap;
+  }
+  .flow-arrow{color:var(--gold-light);font-size:13px;font-weight:800;flex:none;opacity:.8}
+  .edu-foot{margin-top:11px;display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:#8FA2BB;font-weight:500}
+  .edu-foot b{color:#C9D4E4;font-weight:700}
+
+  /* contact */
+  .contact{
+    position:relative;overflow:hidden;margin-top:0;padding:34px 56px 24px;color:#fff;
+    background:radial-gradient(520px 300px at 88% 0%,rgba(217,119,6,.24),transparent 62%),linear-gradient(155deg,#0A1A31 0%,#0F2342 62%,#15305A 100%);
+  }
+  .contact::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--gold),rgba(217,119,6,.15))}
+  .contact > *{position:relative;z-index:1}
+  .contact-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+  .contact .eyebrow{color:var(--gold-light)}
+  .contact .eyebrow::before{background:var(--gold-light)}
+  .contact h2{font-family:var(--serif);font-size:27px;font-weight:700;line-height:1.3;letter-spacing:-.025em;margin-top:7px}
+  .contact .c-note{font-size:12.5px;line-height:1.6;color:#A9B8CE;text-align:right;padding-bottom:4px}
+  .contact .c-note b{color:#E7EDF6;font-weight:700}
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+  .c-item{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:13px;padding:13px 14px}
+  .c-item .ci{width:36px;height:36px;border-radius:10px;flex:none;display:grid;place-items:center;background:rgba(217,119,6,.2);border:1px solid rgba(246,193,119,.3);color:var(--gold-light)}
+  .c-item .ci svg{width:18px;height:18px}
+  .c-item .cl{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--gold-light)}
+  .c-item .cv{display:block;font-size:15px;font-weight:800;color:#fff;letter-spacing:-.01em;line-height:1.35;white-space:nowrap}
+  .c-item .cv.small{font-size:13.5px}
+  .contact-foot{
+    margin-top:20px;padding-top:13px;border-top:1px solid rgba(255,255,255,.12);
+    display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:#8FA2BB;font-weight:500;
+  }
+  .contact-foot b{color:#C9D4E4;font-weight:700}
+  .contact-foot .dot{color:var(--gold);margin:0 7px}
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- ================= TOP ================= -->
+  <header class="top">
+    <div class="top-row">
+      <div class="brand">
+        <span class="brand-mark">J</span>
+        <span class="brand-text">
+          <strong>조이교육컨설팅</strong>
+          <small>JOY EDUCATION CONSULTING</small>
+        </span>
+      </div>
+      <span class="guide-pill">2027 EDUCATION GUIDE</span>
+    </div>
+    <h1>
+      2027 기업·공공기관<br>
+      <span class="h1-sub"><span class="accent">맞춤형 교육</span> 안내</span><span class="brand-inline"><i>|</i>조이교육컨설팅</span>
+    </h1>
+    <p class="subtitle">AX시대, <strong>사람의 마음을 움직이는</strong> 참여형 교육 솔루션</p>
+  </header>
+
+  <!-- ================= PROFILE ================= -->
+  <div class="profile-wrap">
+    <section class="profile">
+      <div class="profile-main">
+        <span class="avatar">조</span>
+        <div class="p-name">
+          <strong>조안나 박사 <small>대표강사</small></strong>
+          <span>조이교육컨설팅 대표 · 교육학 박사 · 기업·공공기관 교육 22년 차</span>
+        </div>
+        <div class="p-stats">
+          <div class="p-stat">
+            <b>22<em>년 차</em></b>
+            <span>기업·공공기관 교육</span>
+          </div>
+          <div class="p-stat">
+            <b>연 2,000<em>명+</em></b>
+            <span>출강 · 누적 교육 인원</span>
+          </div>
+        </div>
+      </div>
+      <div class="profile-foot">
+        <span>저서 <b>『함께생각하는인간』 등 4권</b></span>
+        <span>2024년 출강 실적 <b>40개처 · 2,040명 · 685.5시간</b></span>
+        <span>미션 <b>성장의 즐거움, 나눔의 의미</b></span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= TRACKS ================= -->
+  <section class="sec">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">01 · CORE TRACKS</p>
+        <h2>3대 핵심 교육 트랙</h2>
+      </div>
+      <span class="note">직급·대상에 맞춰 커리큘럼을 조합합니다</span>
+    </div>
+
+    <div class="tracks">
+      <!-- TRACK 01 -->
+      <article class="track">
+        <div class="t-left">
+          <span class="t-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9 2.5v3M15 2.5v3M9 18.5v3M15 18.5v3M2.5 9h3M2.5 15h3M18.5 9h3M18.5 15h3"/><path d="M10 12h4M12 10v4"/></svg>
+          </span>
+          <span class="t-no">TRACK 01</span>
+        </div>
+        <div class="t-body">
+          <h3>AX · 생성형 AI 실무 활용 <small>리더·관리자·실무자</small></h3>
+          <div class="chips">
+            <span class="chip hi">간부 <b>‘바이브워킹 리더십’</b></span>
+            <span class="chip">과장급 <b>AI 의사결정</b></span>
+            <span class="chip">실무자 <b>업무 자동화 · 프롬프트 실습</b></span>
+            <span class="chip">공직자 <b>2일 집중 실습</b></span>
+            <span class="chip"><b>CS + AI</b> 결합 워크숍</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- TRACK 02 -->
+      <article class="track">
+        <div class="t-left">
+          <span class="t-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3"/><path d="M5 20.5c.6-3.8 3.4-6 7-6s6.4 2.2 7 6"/><path d="M3 10.5c1.2-2.6 3.6-4.2 6.4-4.7M21 10.5c-1.2-2.6-3.6-4.2-6.4-4.7"/></svg>
+          </span>
+          <span class="t-no">TRACK 02</span>
+        </div>
+        <div class="t-body">
+          <h3>직급별 리더십 &amp; 조직문화 <small>신입부터 팀장까지</small></h3>
+          <div class="chips">
+            <span class="chip"><b>신입·경력</b> 온보딩</span>
+            <span class="chip hi">중간관리자 <b>‘미들업다운’ 리더십</b></span>
+            <span class="chip">팀장 <b>코칭 · 유연한 리더십</b></span>
+            <span class="chip"><b>여성리더</b> 역량강화</span>
+            <span class="chip">상호존중 조직문화</span>
+            <span class="chip"><b>핵심가치</b> 내재화</span>
+            <span class="chip"><b>팀빌딩</b> 워크숍</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- TRACK 03 -->
+      <article class="track">
+        <div class="t-left">
+          <span class="t-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.4-7.5-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.8C19.5 16.6 12 21 12 21Z"/><path d="M8.8 12.4l2 2 4.4-4.4"/></svg>
+          </span>
+          <span class="t-no">TRACK 03</span>
+        </div>
+        <div class="t-body">
+          <h3>법정의무교육 · 힐링 &amp; 사내강사 <small>전 임직원 · 사내강사</small></h3>
+          <div class="chips">
+            <span class="chip hi"><b>4대 법정의무교육 통합</b> — 성희롱·괴롭힘·개인정보·장애인인식개선</span>
+            <span class="chip">자체 <b>모바일 퀴즈·보드</b> 에듀테크 연계</span>
+            <span class="chip"><b>영화 인문학</b> · 감정관리 · 스트레스 해소</span>
+            <span class="chip"><b>사내강사</b> 스피치 · 양성</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= EDUTECH ================= -->
+  <section class="edu">
+    <p class="eyebrow">02 · PARTICIPATORY EDUTECH</p>
+    <h2>단순 전달식이 아닌, 직접 참여하는 교육</h2>
+    <p class="edu-sub">조이교육컨설팅만의 자체 에듀테크로 ‘참여의 순간’을 설계합니다.</p>
+
+    <div class="edu-cards">
+      <div class="edu-card">
+        <span class="ei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></span>
+        <h3>모바일 실시간 퀴즈</h3>
+        <p>O/X·4지선다 퀴즈를 모바일로 즉시 풀고, 정답률과 우수자를 현장에서 바로 확인합니다.</p>
+      </div>
+      <div class="edu-card">
+        <span class="ei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg></span>
+        <h3>조이 보드</h3>
+        <p>패들렛형 참여형 강의 보드. 조별 아이디어를 한 화면에 모아 함께 보고 공유합니다.</p>
+      </div>
+      <div class="edu-card">
+        <span class="ei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 20V11M11 20V5M16 20V14M21 20V8"/></svg></span>
+        <h3>직장인 유형 진단</h3>
+        <p>진단으로 나의 일하는 방식을 돌아보고, 팀별·직급별 통계로 소통의 실마리를 찾습니다.</p>
+      </div>
+    </div>
+
+    <div class="flow">
+      <span class="flow-step">진단 · 설문</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">실시간 퀴즈</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">조이 보드 · 조별 정답 수합</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">집계 · 피드백</span>
+    </div>
+    <div class="edu-foot">
+      <span><b>QR로 바로 입장</b> · 별도 앱 설치 없이 브라우저에서 참여</span>
+      <span>실시간 집계 · 조별 협업 · 즉시 피드백</span>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="contact">
+    <div class="contact-head">
+      <div>
+        <p class="eyebrow">03 · CONTACT</p>
+        <h2>2027 교육, 함께 설계해 주세요</h2>
+      </div>
+      <p class="c-note"><b>대상 인원 · 직급 · 희망 일정</b>을 알려주시면<br>맞춤 커리큘럼을 빠르게 제안드립니다.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="c-item">
+        <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3 6.2 2 2 0 0 1 5 4Z"/></svg></span>
+        <div><span class="cl">전화 상담</span><span class="cv">010-7684-3811</span></div>
+      </div>
+      <div class="c-item">
+        <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>
+        <div><span class="cl">이메일 문의</span><span class="cv small">annahoho777@hanmail.net</span></div>
+      </div>
+      <div class="c-item">
+        <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v13A2.5 2.5 0 0 1 17.5 21h-11A2.5 2.5 0 0 1 4 18.5v-13Z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+        <div><span class="cl">네이버 블로그</span><span class="cv small">blog.naver.com/sexyfax</span></div>
+      </div>
+    </div>
+
+    <div class="contact-foot">
+      <span><b>조이교육컨설팅</b> · JOY EDUCATION CONSULTING</span>
+      <span>성장의 즐거움<span class="dot">·</span>나눔의 의미</span>
+    </div>
+  </section>
+
+</div>
+
+<script>
+if (new URLSearchParams(location.search).has('x2')) {
+  document.documentElement.classList.add('x2');
+}
+</script>
+</body>
+</html>

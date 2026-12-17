@@ -147,7 +147,7 @@
       })
     ]).then(function (res) {
       var lines = res[0].split('\n');
-      var words = [], index = {}, data = new Int8Array(res[1]);
+      var words = [], index = Object.create(null), data = new Int8Array(res[1]);
       for (var i = 0; i < lines.length; i++) {
         var w = lines[i].trim();
         if (!w) continue;
@@ -196,7 +196,7 @@
   /* 핵심: 유사도 (%) */
   function similarity(a, b) {
     var na = normalize(a), nb = normalize(b);
-    if (!na || !nb) return { pct: 0, method: 'none', cos: null };
+    if (!na || !nb) return { pct: null, method: 'none', cos: null };
     if (na === nb) return { pct: 100, method: 'exact', cos: 1 };
 
     var ia = lookup(na), ib = lookup(nb);
@@ -204,11 +204,8 @@
     var pct = (cos != null) ? percentFromCos(cos) : null;
     var method = (cos != null) ? 'emb' : 'char';
 
-    var cont = containmentPercent(na, nb);
-    if (cont != null) {
-      if (pct == null || cont > pct) { pct = cont; method = (cos != null) ? 'emb+contain' : 'contain'; }
-    } else if (pct == null) {
-      pct = charPercent(na, nb);
+    if (pct == null || !Number.isFinite(pct)) {
+      return { pct: null, method: 'review', cos: null };
     }
 
     if (pct == null) pct = 0;

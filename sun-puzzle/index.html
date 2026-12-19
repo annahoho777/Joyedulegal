@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b140c">
+<meta name="description" content="에드바르 뭉크 《태양》(1911) 조별 협동 퍼즐 — 4~10조가 36조각씩 맞추면 빔 프로젝터에 하나의 태양이 완성됩니다.">
+<title>뭉크의 태양 · 조별 협동 퍼즐 | 조이교육컨설팅</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='36' fill='%23f0c05a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-route="boot">
+
+<!-- ===================== 불러오기 ===================== -->
+<div id="boot" class="boot">
+  <div class="boot-card">
+    <div class="spin"></div>
+    <p id="bootText">불러오는 중…</p>
+  </div>
+</div>
+
+<!-- ===================== 홈 (강사) ===================== -->
+<section id="scr-home" class="screen">
+  <header class="hero">
+    <div class="hero-in">
+      <div class="eyebrow">조이교육컨설팅 · 조별 협동 퍼즐</div>
+      <h1>뭉크의 <em>《태양》</em>을<br>함께 완성하라</h1>
+      <p>조별로 36조각씩 퍼즐을 맞추면, 빔 프로젝터 속 거대한 태양이 한 조씩 완성됩니다.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="card">
+      <div class="sec-head"><h2>새 퍼즐 방 만들기</h2><span class="chip-static">강사용</span></div>
+      <div class="preview" id="homePreview"></div>
+      <p class="label">조 개수 선택 <span>4조 ~ 10조</span></p>
+      <div class="picker" id="teamPicker"></div>
+      <div class="note" id="homeNote"></div>
+      <button id="btnCreate" class="btn primary big block" type="button">이 조 구성으로 방 만들기 · 참여 QR 생성</button>
+    </div>
+    <div class="card">
+      <h2>이미 만든 방 열기</h2>
+      <div class="row">
+        <input id="roomInput" class="input" placeholder="방 주소(링크) 또는 방 코드 붙여넣기" autocomplete="off">
+        <button id="btnOpenRoom" class="btn" type="button">열기</button>
+      </div>
+      <div id="recentList" class="recent"></div>
+    </div>
+    <p class="homefoot">참여자는 강사가 띄운 QR 또는 링크로 입장합니다.<br>에드바르 뭉크 《태양 The Sun》(1911) · 퍼블릭 도메인</p>
+  </main>
+</section>
+
+<!-- ===================== 참여자: 조 선택 ===================== -->
+<section id="scr-join" class="screen">
+  <header class="topbar">
+    <div class="tb-in">
+      <div class="tb-brand">뭉크의 《태양》 · 조별 협동 퍼즐</div>
+      <h1 id="joinTitle">우리 조를 선택하세요</h1>
+      <p id="joinSub">한 조가 36조각(6×6)을 맞추면 빔 화면에 그림이 채워집니다.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="card">
+      <div class="preview" id="joinPreview"></div>
+      <p class="legend"><i class="lg gold"></i>완성&nbsp;&nbsp;<i class="lg dim"></i>맞추는 중</p>
+    </div>
+    <h2 class="sectitle">내 조 선택 <span id="joinSummary"></span></h2>
+    <div id="joinTeams" class="teamgrid"></div>
+    <p class="foot-links"><a id="linkHost" href="#">강사용 화면(QR·빔 열기) →</a></p>
+  </main>
+</section>
+
+<!-- ===================== 참여자: 퍼즐 ===================== -->
+<section id="scr-play" class="screen play">
+  <header class="playhead">
+    <div class="playtop">
+      <button id="btnBackJoin" class="roundbtn" type="button" aria-label="조 선택으로 돌아가기">←</button>
+      <div class="ptitle"><b id="playTeamName">1조</b><span>뭉크의 《태양》 · 36조각 퍼즐</span></div>
+      <div class="pprog"><b id="playSolved">0</b><span>&nbsp;/ 36</span></div>
+    </div>
+    <div class="playtools">
+      <button id="btnHint" class="toolbtn" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M1.8 12S5.6 5.2 12 5.2 22.2 12 22.2 12 18.4 18.8 12 18.8 1.8 12 1.8 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span>원본 힌트 보기</span>
+      </button>
+      <label class="switch"><input type="checkbox" id="chkLock" checked><i></i><span>맞은 조각 잠금</span></label>
+      <span class="ptime" id="playTimer">00:00</span>
+    </div>
+    <div class="pbar"><i id="playBar"></i></div>
+  </header>
+  <div class="boardwrap">
+    <div id="board" class="board" aria-label="6×6 퍼즐판"></div>
+  </div>
+  <p class="playhint"><b>조각 탭 → 다른 조각 탭</b>으로 자리를 바꾸거나, <b>끌어서</b> 놓으세요.</p>
+
+  <div id="celebrate" class="celebrate hide" role="dialog" aria-modal="true">
+    <div class="confetti" id="confetti"></div>
+    <div class="celebox">
+      <div class="cel-kicker">TEAM COMPLETE</div>
+      <h2><span id="celTeam">1조</span>, 태양을 완성했습니다!</h2>
+      <p class="cel-sub">36조각을 모두 제자리에 맞췄어요.</p>
+      <div class="cel-stats">
+        <div><b id="celTime">00:00</b><span>걸린 시간</span></div>
+        <div><b>36 / 36</b><span>맞춘 조각</span></div>
+      </div>
+      <p class="cel-msg">빔 프로젝터의 <b id="celTeam2">1조</b> 구역이 지금 채워집니다.</p>
+      <button id="btnCelClose" class="btn primary big block" type="button">완성한 그림 보기</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 강사용: QR · 진행 현황 ===================== -->
+<section id="scr-host" class="screen">
+  <header class="topbar">
+    <div class="tb-in">
+      <div class="tb-brand">강사용 화면 · 조별 협동 퍼즐</div>
+      <h1 id="hostTitle">뭉크의 《태양》</h1>
+      <p id="hostSub"></p>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="card qrcard">
+      <div class="qrbox" id="qrBox"></div>
+      <div class="urlrow"><code id="joinUrlText"></code><button id="btnCopy" class="btn small" type="button">복사</button></div>
+      <p class="tiny center">참여자는 이 QR을 찍거나 링크를 열어 <b>자기 조</b>를 선택합니다.</p>
+      <div class="btnrow">
+        <a id="linkProjector" class="btn primary" target="_blank" rel="noopener">빔 프로젝터 화면 열기</a>
+        <button id="btnCopy2" class="btn ghost" type="button">참여 링크 복사</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sec-head"><h2>조별 진행 현황</h2><span class="countpill" id="hostSummary">완성 0 / 6조</span></div>
+      <div id="hostTeams" class="hlist"></div>
+    </div>
+    <div class="card">
+      <h2>테스트 도구</h2>
+      <p class="tiny">강의 전 빔 화면 연출을 확인할 때 쓰세요. 확인 후 <b>전체 초기화</b>로 되돌리면 됩니다.</p>
+      <div class="row">
+        <select id="testTeamSel" class="input" aria-label="조 선택"></select>
+        <button id="btnForceOne" class="btn" type="button">강제 완성</button>
+        <button id="btnResetOne" class="btn ghost" type="button">초기화</button>
+      </div>
+      <div class="row">
+        <button id="btnForceAll" class="btn" type="button">전체 강제 완성</button>
+        <button id="btnResetAll" class="btn ghost" type="button">전체 초기화</button>
+      </div>
+    </div>
+    <div class="card danger">
+      <h2>방 정리</h2>
+      <p class="tiny">이 방과 조별 기록을 서버에서 모두 지웁니다.</p>
+      <button id="btnDeleteRoom" class="btn dangerbtn" type="button">이 방 삭제</button>
+    </div>
+  </main>
+</section>
+
+<!-- ===================== 빔 프로젝터 ===================== -->
+<section id="scr-projector" class="screen projector">
+  <header class="proj-top">
+    <div class="pt">뭉크의 《태양》 <span>Edvard Munch · The Sun · 1911</span></div>
+    <div class="grow"></div>
+    <div class="proj-dots" id="projDots" aria-hidden="true"></div>
+    <div class="proj-count" id="projCount">완성 0 / 6조</div>
+    <a class="proj-mini" id="projHostLink" href="#" title="강사 화면으로">강사 화면</a>
+    <button class="proj-full" id="btnFullscreen" type="button">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>빔 전체 화면</span>
+    </button>
+  </header>
+  <div class="proj-stage" id="projStage">
+    <div class="proj-canvas" id="projCanvas">
+      <div class="regions" id="projRegions"></div>
+      <img class="whole" id="projWhole" src="the-sun.jpg" alt="에드바르 뭉크, 태양" draggable="false">
+      <div class="finale-rays"></div>
+      <div class="finale-glow"></div>
+      <div class="finale-sweep"></div>
+    </div>
+  </div>
+  <div class="proj-bannerwrap">
+    <div class="proj-bannerinner">
+      <div class="proj-banner" id="projBanner">
+        <div class="ib-sun" aria-hidden="true"></div>
+        <div class="ib-text">
+          <div class="ib-kicker">모든 조 완성! 하나의 태양이 되었습니다</div>
+          <div class="ib-title">에드바르 뭉크 <em>《태양》</em> <span>The Sun</span></div>
+          <div class="ib-meta">1911 · 캔버스에 유화 · 455 × 780 cm · 오슬로 대학교 아울라(Aula) 홀</div>
+        </div>
+        <div class="ib-msg" id="projMsg">6조의 216조각이 모여 하나의 태양이 되었습니다.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 오류 ===================== -->
+<section id="scr-error" class="screen">
+  <main class="wrap errorwrap">
+    <div class="card">
+      <h1>방을 찾을 수 없어요</h1>
+      <p id="errMsg">QR 코드나 링크가 올바른지 확인해 주세요.</p>
+      <a class="btn primary big block" href="./">처음 화면으로</a>
+    </div>
+  </main>
+</section>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

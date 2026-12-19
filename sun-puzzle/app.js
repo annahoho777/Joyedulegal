@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    · 그림: 에드바르 뭉크 《태양 The Sun》(1911), 퍼블릭 도메인 · the-sun.jpg
    · 동기화: Supabase boards / cards (익명 키) + Realtime + 2.5초 폴링
-   · 화면: 홈(강사) · 조 선택 · 36조각 퍼즐 · 강사 화면(QR) · 빔 프로젝터
+   · 화면: 홈(강사) · 조 선택 · 퍼즐(16조각 4×4 / 36조각 6×6) · 강사 화면(QR) · 빔 프로젝터
    ========================================================================== */
 (function () {
   'use strict';
@@ -15,8 +15,13 @@
     IMG: 'the-sun.jpg',
     IMG_W: 1280,
     IMG_H: 742,
-    GRID: 6,
+    GRID: 6,          // 기본 격자 (기존 방 호환)
     PIECES: 36,
+    DEFAULT_GRID: 6,
+    GRID_OPTIONS: [
+      { grid: 4, label: '16조각', sub: '4×4 · 쉬움' },
+      { grid: 6, label: '36조각', sub: '6×6 · 보통' }
+    ],
     APP_TAG: 'sun-puzzle',
     POLL_MS: 2500,
     // 조 수별 행마다의 열 개수 (왼쪽→오른쪽, 위→아래 순으로 1조부터 번호)
@@ -59,6 +64,18 @@
       'width:' + (100 / r.w) + '%;height:' + (100 / r.h) + '%;' +
       'left:' + (-(r.x / r.w) * 100) + '%;top:' + (-(r.y / r.h) * 100) + '%;';
   }
+  function piecesOf(grid) { return grid * grid; }
+  function gridLabel(grid) { return grid + '×' + grid; }
+  /* 방 메타에서 격자 크기(4 또는 6)를 읽는다. gridSize/piecesPerTeam이 없는 기존 방은 6×6 */
+  function normalizeGrid(meta) {
+    var g = Number(meta && meta.gridSize);
+    if (g === 4 || g === 6) return g;
+    var p = Number(meta && meta.piecesPerTeam);
+    if (p === 16) return 4;
+    if (p === 36) return 6;
+    return CFG.DEFAULT_GRID;
+  }
+  function totalPieces() { return App.pieces || CFG.PIECES; }
   function uid() {
     if (window.crypto && window.crypto.randomUUID) { try { return window.crypto.randomUUID(); } catch (e) { } }
     return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
@@ -69,14 +86,17 @@
   /* ------------------------------------------------------------------ state */
   var App = {
     route: 'boot',
-    room: null,        // {id, title, teams, createdAt}
+    room: null,        // {id, title, teams, gridSize, pieces, createdAt}
     teams: 0,
+    gridSize: 6,       // 방의 조당 격자 크기 (4 = 16조각, 6 = 36조각)
+    pieces: 36,        // 방의 조당 조각 수 (gridSize²)
     regions: [],
     states: {},        // teamNo -> {team, solved, completed, elapsedSec, cardId}
     cardIds: {},       // teamNo -> card uuid
     pendingUntil: {},  // teamNo -> timestamp (내가 방금 보낸 값이 폴링에 덮이지 않도록)
     channel: null, sb: null, pollTimer: null,
     homeTeams: 6,
+    homeGrid: 6,
     joinRefs: null, regionEls: null, pieceEls: null,
     playBound: false, allDone: false,
     ro: null
@@ -153,10 +173,11 @@
       });
   }
 
-  function createRoom(teams) {
+  function createRoom(teams, gridSize) {
+    gridSize = (gridSize === 4 || gridSize === 6) ? gridSize : CFG.DEFAULT_GRID;
     var body = {
       title: '[퍼즐] 뭉크의 태양 (' + teams + '조)',
-      description: JSON.stringify({ app: CFG.APP_TAG, teams: teams, createdAt: new Date().toISOString() }),
+      description: JSON.stringify({ app: CFG.APP_TAG, teams: teams, gridSize: gridSize, piecesPerTeam: piecesOf(gridSize), createdAt: new Date().toISOString() }),
       layout: 'wall',
       theme: 'dark'
     };
@@ -172,7 +193,8 @@
       var meta = null;
       try { meta = JSON.parse(rows[0].description || '{}'); } catch (e) { }
       if (!meta || meta.app !== CFG.APP_TAG || !CFG.LAYOUTS[meta.teams]) throw new Error('NOT_FOUND');
-      return { id: rows[0].id, title: rows[0].title || ('[퍼즐] 뭉크의 태양 (' + meta.teams + '조)'), teams: Number(meta.teams), createdAt: meta.createdAt || rows[0].created_at };
+      var gridSize = normalizeGrid(meta);
+      return { id: rows[0].id, title: rows[0].title || ('[퍼즐] 뭉크의 태양 (' + meta.teams + '조)'), teams: Number(meta.teams), gridSize: gridSize, pieces: piecesOf(gridSize), createdAt: meta.createdAt || rows[0].created_at };
     });
   }
 
@@ -186,7 +208,8 @@
     try { j = JSON.parse(c.title || 'null'); } catch (e) { return null; }
     if (!j || typeof j !== 'object') return null;
     var completed = !!j.completed;
-    var solved = completed ? CFG.PIECES : clamp(Math.round(Number(j.solved) || 0), 0, CFG.PIECES);
+    var total = totalPieces();
+    var solved = completed ? total : clamp(Math.round(Number(j.solved) || 0), 0, total);
     return { team: t, cardId: c.id, solved: solved, completed: completed, elapsedSec: Math.max(0, Math.round(Number(j.elapsedSec) || 0)) };
   }
 
@@ -231,7 +254,7 @@
   }
 
   function makePayload(team, solved, completed, elapsedSec) {
-    return { team: team, solved: solved, total: CFG.PIECES, completed: !!completed, elapsedSec: Math.round(Number(elapsedSec) || 0) };
+    return { team: team, solved: solved, total: totalPieces(), completed: !!completed, elapsedSec: Math.round(Number(elapsedSec) || 0) };
   }
 
   /* cards: 같은 board_id + author(team-N) 행이 있으면 PATCH, 없으면 POST → 1조 1행 유지 */
@@ -306,7 +329,7 @@
     var s = App.states[t];
     if (!s) return '시작 전';
     if (s.completed) return '완료';
-    if (s.solved > 0) return '진행중 ' + s.solved + '/36';
+    if (s.solved > 0) return '진행중 ' + s.solved + '/' + totalPieces();
     return '시작 전';
   }
   function onStatesChanged() {
@@ -359,7 +382,7 @@
     box.appendChild(head);
     a.forEach(function (it) {
       var row = document.createElement('div'); row.className = 'rec';
-      row.innerHTML = '<div class="recinfo"><div class="rectitle">' + (it.title || ('[퍼즐] 뭉크의 태양 (' + it.teams + '조)')).replace(/</g, '&lt;') + '</div><div class="recid">' + String(it.id).slice(0, 8) + '… · ' + it.teams + '조</div></div>';
+      row.innerHTML = '<div class="recinfo"><div class="rectitle">' + (it.title || ('[퍼즐] 뭉크의 태양 (' + it.teams + '조)')).replace(/</g, '&lt;') + '</div><div class="recid">' + String(it.id).slice(0, 8) + '… · ' + it.teams + '조' + (it.gridSize ? ' · ' + piecesOf(it.gridSize) + '조각(' + gridLabel(it.gridSize) + ')' : '') + '</div></div>';
       var b1 = document.createElement('button'); b1.type = 'button'; b1.className = 'recbtn'; b1.textContent = '강사 화면';
       b1.addEventListener('click', function () { location.href = buildUrl(it.id, { mode: 'host' }); });
       var b2 = document.createElement('button'); b2.type = 'button'; b2.className = 'recbtn'; b2.textContent = '빔 화면';
@@ -370,6 +393,7 @@
   }
   function initHome() {
     App.homeTeams = 6;
+    App.homeGrid = CFG.DEFAULT_GRID;
     var picker = $('#teamPicker'); picker.innerHTML = '';
     for (var n = 4; n <= 10; n++) {
       (function (num) {
@@ -384,6 +408,21 @@
         picker.appendChild(b);
       })(n);
     }
+    var pp = $('#piecePicker');
+    if (pp) {
+      pp.innerHTML = '';
+      CFG.GRID_OPTIONS.forEach(function (opt) {
+        var b = document.createElement('button'); b.type = 'button';
+        b.className = 'pick' + (opt.grid === App.homeGrid ? ' on' : ''); b.dataset.grid = opt.grid;
+        b.innerHTML = '<b>' + opt.label + '</b><span>' + opt.sub + '</span>';
+        b.addEventListener('click', function () {
+          App.homeGrid = opt.grid;
+          $$('.pick', pp).forEach(function (x) { x.classList.toggle('on', +x.dataset.grid === opt.grid); });
+          updateHomePreview();
+        });
+        pp.appendChild(b);
+      });
+    }
     updateHomePreview();
     $('#btnCreate').addEventListener('click', createRoomFromHome);
     $('#btnOpenRoom').addEventListener('click', openRoomFromInput);
@@ -391,17 +430,19 @@
     renderRecent();
   }
   function updateHomePreview() {
-    var n = App.homeTeams;
-    $('#homeNote').innerHTML = '<b>' + n + '조</b> · ' + layoutName(n) + ' · 조당 36조각(6×6) · 전체 <b>' + (n * CFG.PIECES) + '조각</b>';
+    var n = App.homeTeams, g = App.homeGrid, pieces = piecesOf(g);
+    $('#homeNote').innerHTML = '<b>' + n + '조</b> · ' + layoutName(n) + ' · 조당 ' + pieces + '조각(' + gridLabel(g) + ') · 전체 <b>' + (n * pieces) + '조각</b>';
+    var hs = $('#heroSub');
+    if (hs) hs.textContent = '조별로 ' + pieces + '조각(' + gridLabel(g) + ')씩 퍼즐을 맞추면, 빔 프로젝터 속 거대한 태양이 한 조씩 완성됩니다.';
     buildMinimap($('#homePreview'), n);
   }
   function createRoomFromHome() {
     var btn = $('#btnCreate');
     if (btn.disabled) return;
-    var teams = App.homeTeams;
+    var teams = App.homeTeams, gridSize = App.homeGrid;
     btn.disabled = true; var old = btn.textContent; btn.textContent = '방을 만드는 중…';
-    createRoom(teams).then(function (row) {
-      rememberRecent({ id: row.id, teams: teams, title: row.title, at: Date.now() });
+    createRoom(teams, gridSize).then(function (row) {
+      rememberRecent({ id: row.id, teams: teams, gridSize: gridSize, title: row.title, at: Date.now() });
       location.href = buildUrl(row.id, { mode: 'host' });
     }).catch(function (e) {
       console.error(e); btn.disabled = false; btn.textContent = old;
@@ -418,7 +459,7 @@
   function initJoin() {
     document.title = App.room.title + ' · 우리 조 선택 | 조이교육컨설팅';
     $('#joinTitle').textContent = App.room.title;
-    $('#joinSub').textContent = App.teams + '조 · ' + layoutName(App.teams) + ' · 한 조가 36조각(6×6)을 맞추면 빔 화면에 그림이 채워집니다.';
+    $('#joinSub').textContent = App.teams + '조 · ' + layoutName(App.teams) + ' · 한 조가 ' + App.pieces + '조각(' + gridLabel(App.gridSize) + ')을 맞추면 빔 화면에 그림이 채워집니다.';
     $('#linkHost').href = buildUrl(App.room.id, { mode: 'host' });
     App.joinRefs = buildMinimap($('#joinPreview'), App.teams);
     updateJoinDynamic();
@@ -429,7 +470,7 @@
     for (var t = 1; t <= App.teams; t++) {
       (function (num) {
         var s = App.states[num] || { solved: 0, completed: false };
-        var pct = s.completed ? 100 : Math.round(s.solved / CFG.PIECES * 100);
+        var pct = s.completed ? 100 : Math.round(s.solved / App.pieces * 100);
         var b = document.createElement('button'); b.type = 'button';
         b.className = 'tbtn' + (s.completed ? ' done' : ''); b.dataset.team = num;
         b.innerHTML = '<b>' + num + '조</b><span class="ts">' + teamStatusText(num) + '</span><span class="tbar"><i style="width:' + pct + '%"></i></span>';
@@ -447,7 +488,7 @@
   function initHost() {
     document.title = '강사용 · ' + App.room.title + ' | 조이교육컨설팅';
     $('#hostTitle').textContent = App.room.title;
-    $('#hostSub').textContent = App.teams + '조 · ' + layoutName(App.teams) + ' · 조당 36조각(6×6) · 전체 ' + (App.teams * CFG.PIECES) + '조각';
+    $('#hostSub').textContent = App.teams + '조 · ' + layoutName(App.teams) + ' · 조당 ' + App.pieces + '조각(' + gridLabel(App.gridSize) + ') · 전체 ' + (App.teams * App.pieces) + '조각';
     var url = joinUrl(App.room.id);
     $('#joinUrlText').textContent = url;
     $('#linkProjector').href = buildUrl(App.room.id, { mode: 'projector' });
@@ -476,7 +517,7 @@
       var row = document.createElement('div'); row.className = 'hrow' + (completed ? ' done' : '');
       row.innerHTML = '<span class="hteam">' + t + '조</span><div class="hmid"><div class="hst">' +
         teamStatusText(t) + (s && s.elapsedSec ? ' · ' + fmtTime(s.elapsedSec) : '') +
-        '</div><span class="hbar"><i style="width:' + (completed ? 100 : Math.round(solved / CFG.PIECES * 100)) + '%"></i></span></div>';
+        '</div><span class="hbar"><i style="width:' + (completed ? 100 : Math.round(solved / App.pieces * 100)) + '%"></i></span></div>';
       list.appendChild(row);
     }
     var sum = $('#hostSummary'); if (sum) sum.textContent = '완성 ' + doneCount() + ' / ' + App.teams + '조';
@@ -487,7 +528,7 @@
   }
   function hostForce(team, complete) {
     var s = App.states[team];
-    var payload = complete ? makePayload(team, CFG.PIECES, true, (s && s.elapsedSec) || 0) : makePayload(team, 0, false, 0);
+    var payload = complete ? makePayload(team, App.pieces, true, (s && s.elapsedSec) || 0) : makePayload(team, 0, false, 0);
     pushTeamState(team, payload);
   }
   function deleteRoom() {
@@ -522,29 +563,38 @@
     ta.remove();
   }
 
-  /* ================================================================== PLAY (36조각 퍼즐) */
-  function identity() { var a = []; for (var i = 0; i < CFG.PIECES; i++) a.push(i); return a; }
-  function shuffled() {
-    var a = identity();
+  /* ================================================================== PLAY (16조각 4×4 / 36조각 6×6 퍼즐) */
+  function identity(n) { n = n || totalPieces(); var a = []; for (var i = 0; i < n; i++) a.push(i); return a; }
+  function shuffled(n) {
+    n = n || totalPieces();
+    var a = identity(n);
+    var maxFixed = n <= 16 ? 2 : 3;
     for (var attempt = 0; attempt < 60; attempt++) {
       for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
       var fixed = 0; for (var k = 0; k < a.length; k++) if (a[k] === k) fixed++;
-      if (fixed <= 3) return a;
+      if (fixed <= maxFixed) return a;
     }
     return a;
   }
-  function isPerm(a) {
-    if (!Array.isArray(a) || a.length !== CFG.PIECES) return false;
+  function isPerm(a, n) {
+    n = n || totalPieces();
+    if (!Array.isArray(a) || a.length !== n) return false;
     var seen = {};
-    for (var i = 0; i < a.length; i++) { var v = a[i]; if (!Number.isInteger(v) || v < 0 || v >= CFG.PIECES || seen[v]) return false; seen[v] = true; }
+    for (var i = 0; i < a.length; i++) { var v = a[i]; if (!Number.isInteger(v) || v < 0 || v >= n || seen[v]) return false; seen[v] = true; }
     return true;
   }
-  function playKey() { return 'sunpuzzle:v1:' + App.room.id + ':t' + play.team; }
+  function playKey() { return 'sunpuzzle:v2:' + App.room.id + ':g' + App.gridSize + ':t' + play.team; }
+  function legacyPlayKey() { return 'sunpuzzle:v1:' + App.room.id + ':t' + play.team; }
   function savePlayLocal() {
     try { localStorage.setItem(playKey(), JSON.stringify({ order: play.order, startedAt: play.startedAt, completed: play.completed, elapsedSec: play.elapsedSec })); } catch (e) { }
   }
   function loadPlayLocal() {
-    try { var v = localStorage.getItem(playKey()); return v ? JSON.parse(v) : null; } catch (e) { return null; }
+    try {
+      var v = localStorage.getItem(playKey());
+      // 업데이트 전 36조각 방 참여자가 저장해 둔 진행은 예전 키에서 이어 받는다
+      if (!v && App.gridSize === 6) v = localStorage.getItem(legacyPlayKey());
+      return v ? JSON.parse(v) : null;
+    } catch (e) { return null; }
   }
   function elapsedSec() { return play.completed ? play.elapsedSec : Math.max(0, Math.floor((Date.now() - play.startedAt) / 1000)); }
   function updatePlayTimer() { var el = $('#playTimer'); if (el) el.textContent = fmtTime(elapsedSec()); }
@@ -559,11 +609,16 @@
     $('#playTeamName').textContent = play.team + '조';
     $('#celTeam').textContent = play.team + '조';
     $('#celTeam2').textContent = play.team + '조';
+    var ps_ = $('#playSub'); if (ps_) ps_.textContent = '뭉크의 《태양》 · ' + App.pieces + '조각 퍼즐';
+    var pt_ = $('#playTotal'); if (pt_) pt_.innerHTML = '&nbsp;/ ' + App.pieces;
+    var cs_ = $('#celSub'); if (cs_) cs_.textContent = App.pieces + '조각을 모두 제자리에 맞췄어요.';
+    var cc_ = $('#celScore'); if (cc_) cc_.textContent = App.pieces + ' / ' + App.pieces;
 
     play.region = region;
     var ar = (region.w * CFG.IMG_W) / (region.h * CFG.IMG_H);
     var board = $('#board');
     board.style.setProperty('--ar', ar.toFixed(6));
+    board.setAttribute('aria-label', App.gridSize + '×' + App.gridSize + ' 퍼즐판');
     buildBoardDOM(board, region);
 
     var lp = null; try { lp = localStorage.getItem(STORE.LOCK); } catch (e) { }
@@ -571,13 +626,13 @@
     $('#chkLock').checked = play.lock;
 
     var saved = loadPlayLocal();
-    if (saved && isPerm(saved.order)) {
+    if (saved && isPerm(saved.order, App.pieces)) {
       play.order = saved.order.slice();
       play.startedAt = Number(saved.startedAt) || Date.now();
       play.completed = !!saved.completed;
       play.elapsedSec = Number(saved.elapsedSec) || 0;
     } else {
-      play.order = shuffled();
+      play.order = shuffled(App.pieces);
       play.startedAt = Date.now();
       play.completed = false; play.elapsedSec = 0;
     }
@@ -585,7 +640,7 @@
 
     var s = App.states[play.team];
     if (s && s.completed && !play.completed) {
-      play.order = identity(); play.completed = true; play.elapsedSec = s.elapsedSec || play.elapsedSec || 1;
+      play.order = identity(App.pieces); play.completed = true; play.elapsedSec = s.elapsedSec || play.elapsedSec || 1;
       savePlayLocal();
     }
 
@@ -597,16 +652,17 @@
 
     if (play.completed) {
       showCelebrate();
-      if (!s || !s.completed) pushTeamState(play.team, makePayload(play.team, CFG.PIECES, true, play.elapsedSec));
+      if (!s || !s.completed) pushTeamState(play.team, makePayload(play.team, App.pieces, true, play.elapsedSec));
     } else if (s && s.solved > 0 && !saved) {
-      toast('다른 기기에서 ' + s.solved + '/36까지 맞춰 두었어요. 이 화면에서 이어서 맞춰 주세요.');
+      toast('다른 기기에서 ' + s.solved + '/' + App.pieces + '까지 맞춰 두었어요. 이 화면에서 이어서 맞춰 주세요.');
     }
   }
 
   function buildBoardDOM(board, region) {
     board.innerHTML = '';
     var grid = document.createElement('div'); grid.className = 'boardgrid';
-    for (var i = 0; i < CFG.PIECES; i++) {
+    grid.style.setProperty('--grid', String(App.gridSize));
+    for (var i = 0; i < App.pieces; i++) {
       var el = document.createElement('div'); el.className = 'piece'; el.dataset.slot = i;
       var img = document.createElement('img'); img.src = CFG.IMG; img.alt = ''; img.draggable = false;
       el.appendChild(img);
@@ -628,13 +684,14 @@
     var solved = 0;
     // 전체 그림을 구역 크기에 맞춰 확대한 픽셀 크기 (조각 상자 기준으로 위치를 계산)
     var fullW = bw / region.w, fullH = bh / region.h;
-    for (var i = 0; i < CFG.PIECES; i++) {
+    var G = App.gridSize || CFG.GRID, total = totalPieces();
+    for (var i = 0; i < total; i++) {
       var el = els[i], pid = play.order[i];
-      var r = Math.floor(pid / CFG.GRID), c = pid % CFG.GRID;
+      var r = Math.floor(pid / G), c = pid % G;
       var img = el.firstElementChild;
       img.style.width = fullW + 'px'; img.style.height = fullH + 'px';
-      img.style.left = (-(region.x * fullW + c * (region.w / CFG.GRID) * fullW)) + 'px';
-      img.style.top = (-(region.y * fullH + r * (region.h / CFG.GRID) * fullH)) + 'px';
+      img.style.left = (-(region.x * fullW + c * (region.w / G) * fullW)) + 'px';
+      img.style.top = (-(region.y * fullH + r * (region.h / G) * fullH)) + 'px';
       var ok = (pid === i); if (ok) solved++;
       el.classList.toggle('correct', ok);
       el.classList.toggle('locked', ok && play.lock);
@@ -642,7 +699,7 @@
     }
     play.solved = solved;
     var ps = $('#playSolved'); if (ps) ps.textContent = solved;
-    var pb = $('#playBar'); if (pb) pb.style.width = (solved / CFG.PIECES * 100) + '%';
+    var pb = $('#playBar'); if (pb) pb.style.width = (solved / total * 100) + '%';
     var b = $('#board'); if (b) b.classList.toggle('hinting', !!play.hint);
   }
   function renderSelOnly() {
@@ -677,7 +734,7 @@
     });
     renderBoard();
     savePlayLocal();
-    if (play.solved === CFG.PIECES && !play.completed) { completeLocal(); return; }
+    if (play.solved === totalPieces() && !play.completed) { completeLocal(); return; }
     queueProgress(false);
   }
 
@@ -688,11 +745,11 @@
     renderBoard();
     showCelebrate();
     lastSent = Date.now();
-    pushTeamState(play.team, makePayload(play.team, CFG.PIECES, true, play.elapsedSec));
+    pushTeamState(play.team, makePayload(play.team, App.pieces, true, play.elapsedSec));
   }
 
   function resetBoardFresh() {
-    play.order = shuffled(); play.startedAt = Date.now(); play.completed = false; play.elapsedSec = 0; play.sel = null;
+    play.order = shuffled(App.pieces); play.startedAt = Date.now(); play.completed = false; play.elapsedSec = 0; play.sel = null;
     var cel = $('#celebrate'); if (cel) cel.classList.add('hide');
     savePlayLocal(); renderBoard(); updatePlayTimer();
   }
@@ -701,7 +758,7 @@
     if (App.route !== 'play' || !App.room) return;
     var s = App.states[play.team]; if (!s) return;
     if (s.completed && !play.completed) {
-      play.order = identity(); play.completed = true; play.elapsedSec = s.elapsedSec || Math.max(1, elapsedSec());
+      play.order = identity(App.pieces); play.completed = true; play.elapsedSec = s.elapsedSec || Math.max(1, elapsedSec());
       savePlayLocal(); renderBoard(); updatePlayTimer(); showCelebrate();
     } else if (!s.completed && s.solved === 0 && play.completed) {
       resetBoardFresh();
@@ -843,7 +900,7 @@
       var art = document.createElement('img'); art.className = 'art'; art.src = CFG.IMG; art.alt = ''; art.draggable = false; art.style.cssText = cropStyle(r);
       var flash = document.createElement('div'); flash.className = 'flash';
       var badge = document.createElement('div'); badge.className = 'badge';
-      badge.innerHTML = '<b>' + r.team + '조</b><span class="st">진행중 0/36</span>';
+      badge.innerHTML = '<b>' + r.team + '조</b><span class="st">진행중 0/' + App.pieces + '</span>';
       d.appendChild(ghost); d.appendChild(art); d.appendChild(flash); d.appendChild(badge);
       wrap.appendChild(d);
       App.regionEls[r.team] = d;
@@ -869,6 +926,7 @@
     var dots = $('#projDots'); dots.innerHTML = '';
     for (var t = 1; t <= App.teams; t++) { var i = document.createElement('i'); i.dataset.team = t; dots.appendChild(i); }
     buildProjectorDOM();
+    var pm0 = $('#projMsg'); if (pm0) pm0.textContent = finaleMsg();
     App.allDone = false;
     updateProjector();
     fitCanvas();
@@ -899,6 +957,9 @@
   }
   function fsFail() { toast('전체 화면을 켜지 못했어요. 키보드 F11을 눌러 주세요.'); }
 
+  function finaleMsg() {
+    return App.teams + '조의 ' + App.teams + '×' + App.pieces + ' = ' + (App.teams * App.pieces) + '조각이 모여 하나의 태양이 되었습니다.';
+  }
   function updateProjector() {
     if (!App.regionEls) return;
     var done = 0;
@@ -910,7 +971,7 @@
       if (isDone) done++;
       var was = el.classList.contains('done');
       el.classList.toggle('done', isDone);
-      var stEl = el.querySelector('.st'); if (stEl) stEl.textContent = isDone ? '완료' : ('진행중 ' + solved + '/36');
+      var stEl = el.querySelector('.st'); if (stEl) stEl.textContent = isDone ? '완료' : ('진행중 ' + solved + '/' + App.pieces);
       var dot = document.querySelector('#projDots i[data-team="' + t + '"]'); if (dot) dot.classList.toggle('done', isDone);
       if (isDone && !was) {
         el.classList.remove('just-done'); void el.offsetWidth; el.classList.add('just-done');
@@ -924,7 +985,7 @@
     canvas.classList.toggle('all-done', allDone);
     var scr = $('#scr-projector'); if (scr) scr.classList.toggle('all-done', allDone);
     if (allDone && !wasAll) {
-      var msg = $('#projMsg'); if (msg) msg.textContent = App.teams + '조의 ' + (App.teams * CFG.PIECES) + '조각이 모여 하나의 태양이 되었습니다.';
+      var msg = $('#projMsg'); if (msg) msg.textContent = finaleMsg();
       canvas.classList.remove('sweep'); void canvas.offsetWidth; canvas.classList.add('sweep');
       App.allDone = true;
       [40, 400, 900, 1300, 1800].forEach(function (ms) { setTimeout(fitCanvas, ms); });
@@ -942,7 +1003,10 @@
       show('home'); initHome(); setBoot(false); return;
     }
     loadRoom(P.room).then(function (info) {
-      App.room = info; App.teams = info.teams; App.regions = regionsFor(info.teams);
+      App.room = info; App.teams = info.teams;
+      App.gridSize = (info.gridSize === 4 || info.gridSize === 6) ? info.gridSize : CFG.DEFAULT_GRID;
+      App.pieces = piecesOf(App.gridSize);
+      App.regions = regionsFor(info.teams);
       return refreshCards().then(function () { return null; }, function () { return null; });
     }).then(function () {
       setBoot(false);
@@ -966,6 +1030,7 @@
     CFG: CFG, App: App, play: play,
     regionsFor: regionsFor, layoutName: layoutName, cropStyle: cropStyle,
     buildUrl: buildUrl, refreshCards: refreshCards, pushTeamState: pushTeamState,
-    makePayload: makePayload, identity: identity, shuffled: shuffled
+    makePayload: makePayload, identity: identity, shuffled: shuffled,
+    piecesOf: piecesOf, normalizeGrid: normalizeGrid, loadRoom: loadRoom, createRoom: createRoom
   };
 })();

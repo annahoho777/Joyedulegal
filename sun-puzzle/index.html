@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b140c">
-<meta name="description" content="에드바르 뭉크 《태양》(1911) 조별 협동 퍼즐 — 4~10조가 36조각씩 맞추면 빔 프로젝터에 하나의 태양이 완성됩니다.">
+<meta name="description" content="에드바르 뭉크 《태양》(1911) 조별 협동 퍼즐 — 4~10조가 조각을 나눠 맞추면(16조각 4×4 / 36조각 6×6) 빔 프로젝터에 하나의 태양이 완성됩니다.">
 <title>뭉크의 태양 · 조별 협동 퍼즐 | 조이교육컨설팅</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='36' fill='%23f0c05a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
@@ -27,7 +27,7 @@
     <div class="hero-in">
       <div class="eyebrow">조이교육컨설팅 · 조별 협동 퍼즐</div>
       <h1>뭉크의 <em>《태양》</em>을<br>함께 완성하라</h1>
-      <p>조별로 36조각씩 퍼즐을 맞추면, 빔 프로젝터 속 거대한 태양이 한 조씩 완성됩니다.</p>
+      <p id="heroSub">조별로 퍼즐을 맞추면, 빔 프로젝터 속 거대한 태양이 한 조씩 완성됩니다.</p>
     </div>
   </header>
   <main class="wrap">
@@ -36,6 +36,8 @@
       <div class="preview" id="homePreview"></div>
       <p class="label">조 개수 선택 <span>4조 ~ 10조</span></p>
       <div class="picker" id="teamPicker"></div>
+      <p class="label">조당 조각 수 선택 <span>난이도</span></p>
+      <div class="picker piecepick" id="piecePicker"></div>
       <div class="note" id="homeNote"></div>
       <button id="btnCreate" class="btn primary big block" type="button">이 조 구성으로 방 만들기 · 참여 QR 생성</button>
     </div>
@@ -57,7 +59,7 @@
     <div class="tb-in">
       <div class="tb-brand">뭉크의 《태양》 · 조별 협동 퍼즐</div>
       <h1 id="joinTitle">우리 조를 선택하세요</h1>
-      <p id="joinSub">한 조가 36조각(6×6)을 맞추면 빔 화면에 그림이 채워집니다.</p>
+      <p id="joinSub">한 조가 자기 구역의 조각을 모두 맞추면 빔 화면에 그림이 채워집니다.</p>
     </div>
   </header>
   <main class="wrap">
@@ -76,8 +78,8 @@
   <header class="playhead">
     <div class="playtop">
       <button id="btnBackJoin" class="roundbtn" type="button" aria-label="조 선택으로 돌아가기">←</button>
-      <div class="ptitle"><b id="playTeamName">1조</b><span>뭉크의 《태양》 · 36조각 퍼즐</span></div>
-      <div class="pprog"><b id="playSolved">0</b><span>&nbsp;/ 36</span></div>
+      <div class="ptitle"><b id="playTeamName">1조</b><span id="playSub">뭉크의 《태양》 · 36조각 퍼즐</span></div>
+      <div class="pprog"><b id="playSolved">0</b><span id="playTotal">&nbsp;/ 36</span></div>
     </div>
     <div class="playtools">
       <button id="btnHint" class="toolbtn" type="button" aria-pressed="false">
@@ -90,7 +92,7 @@
     <div class="pbar"><i id="playBar"></i></div>
   </header>
   <div class="boardwrap">
-    <div id="board" class="board" aria-label="6×6 퍼즐판"></div>
+    <div id="board" class="board" aria-label="퍼즐판"></div>
   </div>
   <p class="playhint"><b>조각 탭 → 다른 조각 탭</b>으로 자리를 바꾸거나, <b>끌어서</b> 놓으세요.</p>
 
@@ -99,10 +101,10 @@
     <div class="celebox">
       <div class="cel-kicker">TEAM COMPLETE</div>
       <h2><span id="celTeam">1조</span>, 태양을 완성했습니다!</h2>
-      <p class="cel-sub">36조각을 모두 제자리에 맞췄어요.</p>
+      <p class="cel-sub" id="celSub">36조각을 모두 제자리에 맞췄어요.</p>
       <div class="cel-stats">
         <div><b id="celTime">00:00</b><span>걸린 시간</span></div>
-        <div><b>36 / 36</b><span>맞춘 조각</span></div>
+        <div><b id="celScore">36 / 36</b><span>맞춘 조각</span></div>
       </div>
       <p class="cel-msg">빔 프로젝터의 <b id="celTeam2">1조</b> 구역이 지금 채워집니다.</p>
       <button id="btnCelClose" class="btn primary big block" type="button">완성한 그림 보기</button>

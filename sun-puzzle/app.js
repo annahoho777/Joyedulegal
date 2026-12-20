@@ -79,8 +79,12 @@
   function hintAllowed() { return !!(App.room && App.room.allowHint === true); }
 
   /* ------------------------------------------------------------------ 직소 조각 모양
-     · 칸 경계마다 +1(위/왼쪽 조각의 탭이 튀어나옴) 또는 -1(반대쪽 오목)을 결정적으로 배정한다.
-     · 안쪽 경계는 이웃한 두 조각이 같은 곡선을 서로 반대로 써서 정확히 맞물린다. 바깥 경계는 0(직선). */
+     · 칸 경계마다 +1(위/왼쪽 칸의 탭이 튀어나옴) 또는 -1(반대쪽 오목)을 결정적으로 배정한다.
+     · 안쪽 경계는 이웃한 두 칸이 같은 곡선을 서로 반대로 써서 정확히 맞물린다. 바깥 경계는 0(직선).
+     · 판의 실루엣(탭·오목)은 조각이 놓인 '칸'을 따른다 → 어느 조각이 어느 칸에 있든
+       판 전체가 빈틈(검은 구멍)·겹침 없이 하나의 직소 퍼즐 판으로 이어진다.
+       (조각마다 원래 위치 기준 모양을 쓰면 섞여 있을 때 칸 사이에 검은 빈틈과 겹침이 생겨 그림이 깨져 보였다.)
+     · 조각의 그림은 그 조각 고유의 원래 칸 위치(pid)에서 잘라 와 칸 모양에 맞춰 보여 준다. */
   function edgeSign(seed) {
     var x = seed | 0;
     x = Math.imul(x ^ (x >>> 16), 0x45d9f3b);
@@ -911,13 +915,26 @@
       var base = document.createElementNS(SVG_NS, 'path');
       base.setAttribute('class', 'base'); base.setAttribute('fill', '#1b1209'); base.setAttribute('pointer-events', 'none');
       svg.appendChild(base);
-      var img = document.createElementNS(SVG_NS, 'image');
-      img.setAttribute('class', 'pimg');
-      img.setAttribute('href', CFG.IMG);
-      img.setAttribute('preserveAspectRatio', 'none');
-      img.setAttribute('pointer-events', 'none');
-      img.setAttribute('clip-path', 'url(#sunclip-' + i + ')');
-      svg.appendChild(img);
+      /* 조각 그림은 클립 그룹 안에 넣는다. 원화 가장자리 조각이 가장자리 밖 탭을 가진 칸에 놓이면
+         그림이 없는 탭 부분이 생기므로, 원화 경계를 축으로 거울 반사한 그림(pmx/pmy)으로 그 부분을 채운다. */
+      var clipG = document.createElementNS(SVG_NS, 'g');
+      clipG.setAttribute('class', 'pclip');
+      clipG.setAttribute('clip-path', 'url(#sunclip-' + i + ')');
+      var addImg = function (parent, cls) {
+        var im = document.createElementNS(SVG_NS, 'image');
+        im.setAttribute('class', cls);
+        im.setAttribute('href', CFG.IMG);
+        im.setAttribute('preserveAspectRatio', 'none');
+        im.setAttribute('pointer-events', 'none');
+        parent.appendChild(im);
+        return im;
+      };
+      addImg(clipG, 'pimg');
+      var mxG = document.createElementNS(SVG_NS, 'g'); mxG.setAttribute('class', 'pmir pmx'); mxG.style.display = 'none';
+      addImg(mxG, 'pimg'); clipG.appendChild(mxG);
+      var myG = document.createElementNS(SVG_NS, 'g'); myG.setAttribute('class', 'pmir pmy'); myG.style.display = 'none';
+      addImg(myG, 'pimg'); clipG.appendChild(myG);
+      svg.appendChild(clipG);
       var outline = document.createElementNS(SVG_NS, 'path');
       outline.setAttribute('class', 'outline'); outline.setAttribute('pointer-events', 'none');
       svg.appendChild(outline);
@@ -942,7 +959,9 @@
     var els = App.pieceEls; if (!els) return;
     var region = play.region; if (!region) return;
     var board = $('#board'); if (!board) return;
-    var bw = board.clientWidth, bh = board.clientHeight;
+    // clientWidth/Height 는 정수로 반올림돼 칸 경계가 최대 0.5px씩 어긋난다 → 소수점 그대로의 실제 크기를 쓴다
+    var brect = board.getBoundingClientRect();
+    var bw = brect.width || board.clientWidth, bh = brect.height || board.clientHeight;
     if (!bw || !bh) return;
     var solved = 0;
     var G = App.gridSize || CFG.GRID, total = totalPieces();
@@ -964,18 +983,36 @@
         svg.setAttribute('viewBox', (-pad) + ' ' + (-pad) + ' ' + f2(boxW) + ' ' + f2(boxH));
         svg.style.left = (-pad) + 'px'; svg.style.top = (-pad) + 'px';
         svg.style.width = f2(boxW) + 'px'; svg.style.height = f2(boxH) + 'px';
-        // 조각 모양은 조각 고유의 원래 위치(pid)를 따른다 → 모양 자체가 힌트가 된다
-        var d = pieceShapePath(cellW, cellH, pieceEdgesFor(pid, G, tables));
+        // 조각 모양(탭·오목)은 조각이 놓인 '칸'을 따른다 → 제자리에 있든 아니든 판이 빈틈없이 맞물린다
+        var edges = pieceEdgesFor(i, G, tables);
+        var d = pieceShapePath(cellW, cellH, edges);
         ['clip-path', 'base', 'outline', 'hit'].forEach(function (cls) {
           var p = svg.querySelector('.' + cls); if (p) p.setAttribute('d', d);
         });
         var pr = Math.floor(pid / G), pc = pid % G;
-        var img = svg.querySelector('.pimg');
-        if (img) {
-          img.setAttribute('x', String(f2(-(region.x * imgW + pc * cellW))));
-          img.setAttribute('y', String(f2(-(region.y * imgH + pr * cellH))));
-          img.setAttribute('width', String(f2(imgW)));
-          img.setAttribute('height', String(f2(imgH)));
+        var ix = -(region.x * imgW + pc * cellW), iy = -(region.y * imgH + pr * cellH);
+        var imgs = svg.querySelectorAll('.pimg');
+        for (var k = 0; k < imgs.length; k++) {
+          imgs[k].setAttribute('x', String(f2(ix)));
+          imgs[k].setAttribute('y', String(f2(iy)));
+          imgs[k].setAttribute('width', String(f2(imgW)));
+          imgs[k].setAttribute('height', String(f2(imgH)));
+        }
+        // 원화 가장자리 조각이 그 가장자리 밖으로 탭이 튀어나온 칸에 놓인 경우: 원화 경계를 축으로 거울 반사해 채운다
+        var mxG = svg.querySelector('.pmx'), myG = svg.querySelector('.pmy');
+        if (mxG) {
+          var needX = false, mxT = 0;
+          if (edges.left > 0 && pc === 0) { needX = true; mxT = 2 * ix; }
+          else if (edges.right > 0 && pc === G - 1) { needX = true; mxT = 2 * (ix + imgW); }
+          mxG.setAttribute('transform', 'matrix(-1 0 0 1 ' + f2(mxT) + ' 0)');
+          mxG.style.display = needX ? '' : 'none';
+        }
+        if (myG) {
+          var needY = false, myT = 0;
+          if (edges.top > 0 && pr === 0) { needY = true; myT = 2 * iy; }
+          else if (edges.bottom > 0 && pr === G - 1) { needY = true; myT = 2 * (iy + imgH); }
+          myG.setAttribute('transform', 'matrix(1 0 0 -1 0 ' + f2(myT) + ')');
+          myG.style.display = needY ? '' : 'none';
         }
       }
       var ok = (pid === i); if (ok) solved++;

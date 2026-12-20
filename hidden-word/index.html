@@ -496,6 +496,9 @@
   async function simBest(wordA, wordB){
     var ai = await aiSim(wordA, wordB);
     if(ai && typeof ai.pct === 'number') return { pct:ai.pct, method:ai.method || 'ai' };
+    if(window.HWSim && !HWSim.ready()){
+      try{ await HWSim.load(); }catch(e){}
+    }
     if(window.HWSim && HWSim.ready()){
       var r = HWSim.similarity(wordA, wordB);
       return { pct:r.pct, method:'offline' };
@@ -857,6 +860,7 @@
       });
       bindEnter(hin, hbtn);
       preview();
+      HWSim.load().catch(function(){});   /* AI 실패 시 폴백이 바로 되도록 출제조만 미리 받아 둔다 */
 
       if(d.hints && d.hints.length){
         var mine = h('div'); mine.style.marginTop='12px';

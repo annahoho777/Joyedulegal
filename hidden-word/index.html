@@ -166,6 +166,20 @@
   .awardbox b{color:var(--navy);}
   .big-pts{font-size:clamp(22px,2.4vw,32px); font-weight:900; color:var(--navy); letter-spacing:-.02em;}
 
+  /* ---------- practice / similarity explorer ---------- */
+  .ex-field{display:flex; align-items:center; gap:8px;}
+  .ex-field input{flex:1; min-width:0; border:1.5px solid var(--line); border-radius:12px; padding:12px 13px;
+                  font-size:16px; background:#fbfcfe; outline:none; transition:.12s;}
+  .ex-field input:focus{border-color:var(--navy); background:#fff; box-shadow:0 0 0 3px rgba(27,42,74,.1);}
+  .ex-arrow{font-weight:900; color:var(--mute); flex:0 0 auto;}
+  .ex-samples{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+  .ex-chip{border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:7px 11px;
+           font-size:12.5px; font-weight:800; color:var(--ink2);}
+  .ex-chip:active{transform:scale(.97);}
+  .prac-sep{height:1px; background:var(--line); margin:13px 0;}
+  body.prac .gameOnly{display:none !important;}
+  .tag.warn{background:#fff8e6; border-color:#f6dfa2; color:#7a5a04;}
+
   /* ---------- modal ---------- */
   .mask-layer{position:fixed; inset:0; background:rgba(15,23,35,.5); display:flex; align-items:center;
               justify-content:center; padding:20px; z-index:90;}
@@ -218,8 +232,28 @@
 
   <section class="card" id="actionCard"></section>
 
+  <section class="card" id="exploreCard">
+    <div class="row" style="justify-content:space-between">
+      <p class="label" style="margin:0">연습 · 유사도 탐색</p>
+      <span class="tag" id="exState">잠김</span>
+    </div>
+    <div id="exBody">
+      <p class="tiny" style="margin:8px 0">아무 단어 두 개를 넣어 AI 유사도가 어떻게 나오는지 미리 시험해 보며 감을 익혀요.</p>
+      <div class="ex-field">
+        <input id="exA" type="text" maxlength="20" placeholder="단어 1 (예: 나무)" autocomplete="off">
+        <span class="ex-arrow">↔</span>
+        <input id="exB" type="text" maxlength="20" placeholder="단어 2 (예: 숲)" autocomplete="off">
+      </div>
+      <button class="btn gold block" id="exBtn" type="button" style="margin-top:8px">유사도 보기</button>
+      <div class="preview" id="exResult">두 단어를 입력하고 <b>유사도 보기</b>를 눌러 보세요.</div>
+      <div class="ex-samples" id="exSamples"></div>
+      <p class="tiny" style="margin:8px 0 0">※ 여러 명이 동시에 하면 AI 무료 한도를 넘어 잠시 오프라인 엔진으로 계산될 수 있어요.</p>
+    </div>
+    <div id="exLocked" class="preview" style="margin:9px 0 0">🔒 지금은 잠겨 있어요. 강사가 연습 시간에 열어 주면 쓸 수 있어요.</div>
+  </section>
+
   <section class="card">
-    <p class="label">현재 점수</p>
+    <p class="label" id="scoreLabel">현재 점수</p>
     <div class="score-list" id="scoreList"></div>
   </section>
 
@@ -250,15 +284,44 @@
   </div>
 
   <div id="adminBody" class="hide">
+    <section class="card" id="pracCard">
+      <div class="row" style="justify-content:space-between; align-items:center">
+        <p class="label" style="margin:0">연습 문제</p>
+        <span class="tag" id="pracModeTag">본게임 진행 중</span>
+      </div>
+      <p class="tiny" id="pracNote" style="margin:6px 0 0">연습 게임은 본게임 점수에 반영되지 않아요. 지금 본게임 기록·점수는 그대로 남아 있습니다.</p>
+      <div class="row" style="margin-top:10px" id="pracRowGame">
+        <button class="btn sm gold" id="pracStart" type="button">연습 게임 시작</button>
+      </div>
+      <div class="row hide" style="margin-top:10px" id="pracRowPractice">
+        <button class="btn sm ghost" id="pracReset" type="button">연습 다시 하기</button>
+        <button class="btn sm" id="pracEnd" type="button">연습 끝 · 본게임으로</button>
+      </div>
+      <div class="prac-sep"></div>
+      <div class="row" style="justify-content:space-between; align-items:center">
+        <p class="label" style="margin:0">유사도 탐색 연습 <span class="tiny" style="font-weight:700">· 참여자 화면 열기/닫기</span></p>
+        <button class="btn sm ghost" id="exToggle" type="button">유사도 탐색 연습 열기</button>
+      </div>
+      <div style="max-width:560px; margin-top:9px">
+        <div class="ex-field">
+          <input id="aexA" type="text" maxlength="20" placeholder="단어 1 (예: 나무)" autocomplete="off">
+          <span class="ex-arrow">↔</span>
+          <input id="aexB" type="text" maxlength="20" placeholder="단어 2 (예: 숲)" autocomplete="off">
+        </div>
+        <button class="btn sm ghost" id="aexBtn" type="button" style="margin-top:7px">유사도 보기</button>
+        <div class="preview" id="aexResult">강사 확인용 · 두 단어의 AI 유사도를 여기서 바로 시험해 볼 수 있어요.</div>
+      </div>
+    </section>
+
     <div class="ctl">
-      <div class="grp">
+      <div class="grp gameOnly">
         <span class="gl">라운드</span>
         <div class="seg" id="segRound">
           <button data-r="1">1라운드</button>
           <button data-r="2">2라운드</button>
         </div>
       </div>
-      <div class="grp">
+      <div class="grp gameOnly">
         <span class="gl">배점</span>
         <div class="seg gold" id="segMult">
           <button data-m="1">×1</button>
@@ -266,7 +329,7 @@
           <button data-m="3">×3</button>
         </div>
       </div>
-      <div class="grp">
+      <div class="grp gameOnly">
         <span class="gl">차수</span>
         <div class="seg" id="segAttempt">
           <button data-a="1">1차</button>
@@ -325,7 +388,15 @@
       </div>
 
       <div>
-        <section class="card">
+        <section class="card hide" id="pracResultCard">
+          <p class="label">연습 게임 결과</p>
+          <div class="awardbox" id="pracResultBox"></div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn gold" id="pracRevealBtn" style="flex:1" type="button">연습 결과 공개</button>
+          </div>
+        </section>
+
+        <section class="card gameOnly" id="awardCard">
           <p class="label">채점</p>
           <div class="awardbox" id="awardBox"></div>
           <div class="row" style="margin-top:12px">
@@ -337,12 +408,12 @@
         <section class="card">
           <div class="row" style="justify-content:space-between; margin-bottom:9px">
             <p class="label" style="margin:0">점수판</p>
-            <button class="btn sm ghost" id="resetScores">점수 초기화</button>
+            <button class="btn sm ghost gameOnly" id="resetScores">점수 초기화</button>
           </div>
           <div id="adminScores"></div>
         </section>
 
-        <section class="card">
+        <section class="card gameOnly" id="progressCard">
           <p class="label">진행</p>
           <div class="row">
             <button class="btn sm" id="nextAttempt" style="flex:1">다음 차수 →</button>
@@ -514,6 +585,7 @@
   function initStudent(){
     $('#studentApp').classList.remove('hide');
     try{ P.team = localStorage.getItem('hw_team') || ''; }catch(e){}
+    setupExplorer('ex');
     $('#teamChips').addEventListener('click', function(e){
       var b = e.target.closest('.chip'); if(!b) return;
       P.team = b.dataset.team;
@@ -548,7 +620,8 @@
       P.alive = true;
       var st = d.state;
       var sig = JSON.stringify([st.team_count, st.round_no, st.attempt, st.setter_team, st.phase,
-        st.round_mult, st.show_word, st.show_guesses, st.hidden_set, d.teams, d.hints, d.scores, d.my, d.reveal]);
+        st.round_mult, st.show_word, st.show_guesses, st.hidden_set, d.teams, d.hints, d.scores, d.my, d.reveal,
+        st.mode || 'game', !!st.explore_open]);
       var first = !P.data;
       P.data = d;
       if(first || d.state.team_count !== P.lastTeamCount){ P.lastTeamCount = d.state.team_count; paintTeamChips(); }
@@ -569,18 +642,26 @@
   function renderStudent(){
     var d = P.data; if(!d) return;
     var st = d.state;
+    var prac = (st.mode === 'practice');
     var isSetter = (P.team && P.team === st.setter_team);
 
     /* 상태 스트립 */
     var strip = $('#sStrip');
     strip.innerHTML = '';
-    strip.appendChild(tag(st.round_no + '라운드', st.round_mult > 1 ? '배점 ×' + st.round_mult : '배점 ×1'));
-    strip.appendChild(tag(st.attempt + '차', ''));
-    strip.appendChild(tag(PHASE_TXT[st.phase] || st.phase, '', st.phase === 'reveal' ? 'teal' : (st.phase === 'guess' ? 'gold' : '')));
-    strip.appendChild(tag('출제조', st.setter_team));
-    if(P.team){
-      var myPts = Number((d.scores||{})[P.team] || 0);
-      strip.appendChild(tag('우리 조 ' + P.team + (isSetter ? ' · 출제' : ' · 추리'), myPts + '점', 'gold'));
+    if(prac){
+      strip.appendChild(tag('연습 게임', '점수 미반영', 'warn'));
+      strip.appendChild(tag(PHASE_TXT[st.phase] || st.phase, '', st.phase === 'reveal' ? 'teal' : (st.phase === 'guess' ? 'gold' : '')));
+      strip.appendChild(tag('출제조', st.setter_team));
+      if(P.team){ strip.appendChild(tag('우리 조 ' + P.team + (isSetter ? ' · 출제' : ' · 추리'), '')); }
+    } else {
+      strip.appendChild(tag(st.round_no + '라운드', st.round_mult > 1 ? '배점 ×' + st.round_mult : '배점 ×1'));
+      strip.appendChild(tag(st.attempt + '차', ''));
+      strip.appendChild(tag(PHASE_TXT[st.phase] || st.phase, '', st.phase === 'reveal' ? 'teal' : (st.phase === 'guess' ? 'gold' : '')));
+      strip.appendChild(tag('출제조', st.setter_team));
+      if(P.team){
+        var myPts = Number((d.scores||{})[P.team] || 0);
+        strip.appendChild(tag('우리 조 ' + P.team + (isSetter ? ' · 출제' : ' · 추리'), myPts + '점', 'gold'));
+      }
     }
 
     /* 역할 배너 */
@@ -590,11 +671,18 @@
       rb.innerHTML = '우리 조를 먼저 선택해 주세요<small>조를 고르면 지금 할 일이 여기에 나옵니다.</small>';
     } else if(isSetter){
       rb.classList.remove('hide'); rb.className = 'role setter';
-      rb.innerHTML = '우리 조가 <b>출제조</b>입니다<small>정답 단어를 정하고 힌트를 한 단어씩 내 주세요. 다른 조에는 힌트만 보입니다.</small>';
+      rb.innerHTML = prac
+        ? '연습 게임 · 우리 조가 <b>출제조</b>입니다<small>정답 단어를 정하고 힌트를 한 단어씩 내 보세요. 점수에는 반영되지 않아요.</small>'
+        : '우리 조가 <b>출제조</b>입니다<small>정답 단어를 정하고 힌트를 한 단어씩 내 주세요. 다른 조에는 힌트만 보입니다.</small>';
     } else {
       rb.classList.remove('hide'); rb.className = 'role guesser';
-      rb.innerHTML = '우리 조는 <b>추리조</b>입니다<small>' + esc(PHASE_SUB[st.phase] || '') + '</small>';
+      rb.innerHTML = (prac ? '연습 게임 · 우리 조는 <b>추리조</b>입니다<small>' : '우리 조는 <b>추리조</b>입니다<small>')
+        + esc(PHASE_SUB[st.phase] || '') + (prac ? ' · 점수에는 반영되지 않아요' : '') + '</small>';
     }
+
+    /* 유사도 탐색 연습 (강사가 열었을 때만) */
+    paintExplore(!!st.explore_open);
+    $('#scoreLabel').textContent = prac ? '본게임 점수 (연습 중에는 그대로)' : '현재 점수';
 
     /* 힌트 */
     var hc = $('#hintsCard');
@@ -604,7 +692,7 @@
       var hl = $('#hintList'); hl.innerHTML = '';
       d.hints.forEach(function (x) {
         var row = h('div','hint-row');
-        row.appendChild(h('span','att', x.attempt + '차'));
+        row.appendChild(h('span','att', st.mode === 'practice' ? '연습' : (x.attempt + '차')));
         row.appendChild(h('span','w', x.word));
         var pct = h('span', simPctClass(Number(x.sim)), fmtPct(Number(x.sim)));
         row.appendChild(pct);
@@ -645,11 +733,11 @@
   function renderAction(d, isSetter){
     var st = d.state;
     var card = $('#actionCard');
-    var akey = [P.team, isSetter ? 'S' : 'G', st.phase, st.hidden_set, st.round_no, st.attempt,
+    var akey = [P.team, isSetter ? 'S' : 'G', st.mode || 'game', st.phase, st.hidden_set, st.round_no, st.attempt,
       (d.my && d.my.guess ? d.my.guess.word : ''), (isSetter ? (d.hints || []).length : 0)].join('|');
     if(akey === lastActionKey) return;
     lastActionKey = akey;
-    var roundKey = st.round_no + '|' + st.attempt;
+    var roundKey = (st.mode || 'game') + '|' + st.round_no + '|' + st.attempt;
     if(P.lastRoundKey && P.lastRoundKey !== roundKey){ P.draft = {word:'',hint:'',guess:''}; }
     P.lastRoundKey = roundKey;
     var focusId = document.activeElement ? document.activeElement.id : '';
@@ -669,7 +757,7 @@
     if(st.phase === 'reveal'){
       var rev = d.reveal || {};
       var box = h('div');
-      var title = h('p','label','결과');
+      var title = h('p','label', st.mode === 'practice' ? '연습 게임 결과' : '결과');
       box.appendChild(title);
 
       var wordShown = !!rev.word;
@@ -684,10 +772,12 @@
         box.appendChild(ct);
       } else if(isSetter){
         var dn = h('p','preview big');
-        dn.innerHTML = '이번 차수 정답 조가 없습니다. <b>' + esc(P.team) + ' 방어 성공!</b>';
+        dn.innerHTML = (st.mode === 'practice')
+          ? '정답 조가 없습니다.'
+          : ('이번 차수 정답 조가 없습니다. <b>' + esc(P.team) + ' 방어 성공!</b>');
         box.appendChild(dn);
       } else if(rev.correct_teams){
-        box.appendChild(h('p','preview big','이번 차수 정답 조가 없습니다.'));
+        box.appendChild(h('p','preview big', st.mode === 'practice' ? '정답 조가 없습니다.' : '이번 차수 정답 조가 없습니다.'));
       }
 
       if(!isSetter && d.my && d.my.guess){
@@ -867,7 +957,7 @@
         mine.appendChild(h('p','label','우리 조가 낸 힌트'));
         d.hints.forEach(function(x){
           var row = h('div','hint-row');
-          row.appendChild(h('span','att', x.attempt+'차'));
+          row.appendChild(h('span','att', st.mode === 'practice' ? '연습' : (x.attempt+'차')));
           row.appendChild(h('span','w', x.word));
           row.appendChild(h('span', simPctClass(Number(x.sim)), fmtPct(Number(x.sim))));
           mine.appendChild(row);
@@ -880,7 +970,7 @@
 
     /* ---- 추리조 ---- */
     if(st.phase === 'guess'){
-      card.appendChild(h('p','label','우리 조 예상 정답 · ' + st.attempt + '차'));
+      card.appendChild(h('p','label', st.mode === 'practice' ? '우리 조 예상 정답 (연습)' : ('우리 조 예상 정답 · ' + st.attempt + '차')));
       var gf = h('div','field');
       var gin = h('input'); gin.id='guessInput'; gin.type='text'; gin.maxLength=30;
       gin.placeholder='정답이라고 생각하는 단어'; gin.value = P.draft.guess || ''; gin.autocomplete='off';
@@ -931,6 +1021,56 @@
     if(!id) return;
     var el = document.getElementById(id);
     if(el && el.tagName === 'INPUT'){ var v = el.value; el.focus(); el.value = v; }
+  }
+
+  /* ---------- 유사도 탐색 연습 (참여자·강사 공용) ---------- */
+  function paintExplore(open){
+    var st = $('#exState'); if(!st) return;
+    st.textContent = open ? '열림' : '잠김';
+    st.className = 'tag' + (open ? ' teal' : '');
+    $('#exBody').classList.toggle('hide', !open);
+    $('#exLocked').classList.toggle('hide', !!open);
+  }
+
+  function setupExplorer(px){
+    var a = document.getElementById(px + 'A'), b = document.getElementById(px + 'B');
+    var btn = document.getElementById(px + 'Btn'), res = document.getElementById(px + 'Result');
+    if(!a || !b || !btn || !res) return;
+    var seq = 0;
+    function run(){
+      var va = (a.value || '').trim(), vb = (b.value || '').trim();
+      if(!va || !vb) return toast('두 단어를 모두 입력해 주세요');
+      if(btn.disabled) return;
+      var my = ++seq;
+      var label = btn.textContent;
+      btn.disabled = true; btn.textContent = '계산 중…';
+      res.innerHTML = 'AI가 두 단어의 의미 유사도를 분석하는 중…';
+      simBest(va, vb).then(function(r){
+        if(my !== seq) return;
+        if(!r || r.pct == null){ res.textContent = '유사도를 계산하지 못했어요. 잠시 후 다시 시도해 주세요.'; return; }
+        var cls = r.pct >= 90 ? 'color:#c0392b' : (r.pct >= 60 ? 'color:#8a6400' : 'color:#1b2a4a');
+        var tagTxt = r.method === 'exact' ? '같은 단어' : (r.method === 'ai' ? 'AI 의미 분석' : '오프라인 대체');
+        res.innerHTML = '<span class="tiny">' + esc(va) + ' ↔ ' + esc(vb) + '</span><br>' +
+          '유사도 <b style="font-size:20px;' + cls + '">' + fmtPct(r.pct) + '</b>' +
+          ' <span class="tiny">· ' + tagTxt + '</span>' +
+          (r.pct >= 95 ? '<br><span class="tiny">힌트로 내면 힌트 단계가 자동 종료되는 수준(95% 이상)이에요.</span>' : '');
+      }).catch(function(){
+        if(my === seq) res.textContent = '유사도를 계산하지 못했어요. 잠시 후 다시 시도해 주세요.';
+      }).finally(function(){
+        btn.disabled = false; btn.textContent = label;
+      });
+    }
+    btn.addEventListener('click', run);
+    bindEnter(a, btn); bindEnter(b, btn);
+    var box = document.getElementById(px + 'Samples');
+    if(box){
+      box.innerHTML = '';
+      [['나무','숲'], ['태양','sun'], ['가옥','집'], ['나무','컴퓨터']].forEach(function(pair){
+        var s = h('button','ex-chip', pair[0] + ' ↔ ' + pair[1]); s.type = 'button';
+        s.addEventListener('click', function(){ a.value = pair[0]; b.value = pair[1]; run(); });
+        box.appendChild(s);
+      });
+    }
   }
 
   /* ================================================================== */
@@ -1038,6 +1178,33 @@
       });
     });
 
+    /* ---------- 연습 문제 ---------- */
+    $('#pracStart').addEventListener('click', function(){
+      askConfirm('연습 게임 시작', '연습 게임을 시작합니다.\n점수에는 반영되지 않고, 지금 본게임 기록·점수는 그대로 남아 있어요.\n연습 게임에서는 출제조 한 조가 정답·힌트를 내고 다른 조가 답을 맞혀 봅니다.', '연습 시작').then(function(ok){
+        if(!ok) return;
+        cfg({ p_mode:'practice' });
+      });
+    });
+    $('#pracReset').addEventListener('click', function(){
+      askConfirm('연습 다시 하기', '연습 게임 기록(정답·힌트·답안)을 비우고 처음부터 다시 시작합니다.\n본게임 기록·점수는 그대로예요.', '다시 하기', true).then(function(ok){
+        if(!ok) return;
+        rpc('hw_practice_reset', { p_pin:A.pin }).then(function(){ toast('연습 게임을 비웠습니다'); refreshAdmin(); })
+          .catch(function(){ toast('비우지 못했어요'); });
+      });
+    });
+    $('#pracEnd').addEventListener('click', function(){
+      askConfirm('연습 끝 · 본게임으로', '연습 게임을 끝내고 본게임 화면으로 돌아갑니다.\n본게임 기록·점수는 그대로이고, 유사도 탐색 연습은 자동으로 잠깁니다.', '본게임으로').then(function(ok){
+        if(!ok) return;
+        cfg({ p_mode:'game' });
+      });
+    });
+    $('#exToggle').addEventListener('click', function(){
+      if(!A.data) return;
+      cfg({ p_explore: !A.data.state.explore_open });
+    });
+    $('#pracRevealBtn').addEventListener('click', doPracticeReveal);
+    setupExplorer('aex');
+
     HWSim.load().catch(function(){});
     refreshAdmin();
     A.timer = setInterval(function(){ if(!document.hidden) refreshAdmin(); }, POLL_MS);
@@ -1078,6 +1245,20 @@
     var d = A.data; if(!d) return;
     var st = d.state;
     var teams = d.teams || [];
+    var prac = (st.mode === 'practice');
+
+    /* 연습 문제 카드 */
+    document.body.classList.toggle('prac', prac);
+    var mt = $('#pracModeTag');
+    mt.textContent = prac ? '연습 게임 중 · 점수 미반영' : '본게임 진행 중';
+    mt.className = 'tag' + (prac ? ' warn' : ' teal');
+    $('#pracRowGame').classList.toggle('hide', prac);
+    $('#pracRowPractice').classList.toggle('hide', !prac);
+    $('#pracNote').textContent = prac
+      ? '연습 게임 중이에요. 여기서 하는 정답·힌트·답안은 점수에 전혀 반영되지 않고, 본게임 기록·점수는 그대로 남아 있어요.'
+      : '연습 게임은 본게임 점수에 반영되지 않아요. 지금 본게임 기록·점수는 그대로 남아 있습니다.';
+    $('#exToggle').textContent = st.explore_open ? '유사도 탐색 연습 닫기 (지금 열림)' : '유사도 탐색 연습 열기';
+    $('#pracResultCard').classList.toggle('hide', !prac);
 
     /* segmented */
     mark('#segRound', 'r', String(st.round_no));
@@ -1192,6 +1373,20 @@
 
     /* 채점 미리보기 */
     var correctTeams = Object.keys(A.correct).filter(function(t){ return A.correct[t]; });
+    if(prac){
+      var pr = $('#pracResultBox');
+      var pbtn = $('#pracRevealBtn');
+      if(st.phase === 'reveal'){
+        pr.innerHTML = '정답 <b>' + esc(st.hidden_word || '') + '</b><br>정답 조: ' +
+          (correctTeams.length ? '<b>' + esc(correctTeams.join(', ')) + '</b>' : '<b>없음</b>') +
+          ' <span class="tiny">(점수 반영 없음 · 정확히 같은 단어를 낸 조는 자동 정답 표시)</span>';
+        pbtn.textContent = '연습 결과 다시 공개';
+      } else {
+        pr.innerHTML = '아직 결과 공개 전이에요. 추리조 답안을 모두 받으면 <b>연습 결과 공개</b>를 눌러 주세요.<br>' +
+          '<span class="tiny">정확히 같은 단어를 낸 조는 자동으로 정답 표시돼요. 점수에는 반영되지 않아요.</span>';
+        pbtn.textContent = '연습 결과 공개';
+      }
+    }
     var box = $('#awardBox'); box.innerHTML='';
     if(correctTeams.length){
       var pts = 1 * st.round_mult;
@@ -1213,13 +1408,16 @@
       row.appendChild(h('span','n', String(rows2.findIndex(function(x){return x.pts===r.pts;})+1)));
       row.appendChild(h('span','t', r.team));
       row.appendChild(h('span','p' + (r.pts?'':' zero'), r.pts + '점'));
-      var m = h('button','btn sm ghost','−1'); m.type='button'; m.style.padding='5px 9px';
-      m.addEventListener('click', function(){ adjust(r.team, -1); });
-      var p = h('button','btn sm ghost','+1'); p.type='button'; p.style.padding='5px 9px';
-      p.addEventListener('click', function(){ adjust(r.team, +1); });
-      row.appendChild(m); row.appendChild(p);
+      if(!prac){
+        var m = h('button','btn sm ghost','−1'); m.type='button'; m.style.padding='5px 9px';
+        m.addEventListener('click', function(){ adjust(r.team, -1); });
+        var p = h('button','btn sm ghost','+1'); p.type='button'; p.style.padding='5px 9px';
+        p.addEventListener('click', function(){ adjust(r.team, +1); });
+        row.appendChild(m); row.appendChild(p);
+      }
       sc.appendChild(row);
     });
+    if(prac) sc.appendChild(h('p','tiny','연습 게임 중에는 점수가 바뀌지 않아요. 위 점수는 본게임 점수예요.'));
   }
 
   function requestGuessSim(target, word, ck){
@@ -1282,9 +1480,19 @@
 
   function saveCorrect(){
     var list = Object.keys(A.correct).filter(function(t){ return A.correct[t]; });
-    rpc('hw_set_correct', { p_pin:A.pin, p_teams:list })
+    var fn = (A.data && A.data.state.mode === 'practice') ? 'hw_practice_set_correct' : 'hw_set_correct';
+    rpc(fn, { p_pin:A.pin, p_teams:list })
       .then(function(){ renderAdmin(); })
       .catch(function(){ toast('정답 표시를 저장하지 못했어요'); });
+  }
+
+  function doPracticeReveal(){
+    if(!A.data || A.data.state.mode !== 'practice') return;
+    askConfirm('연습 결과 공개', '연습 게임 결과를 공개합니다.\n정답과 답안이 참가자 화면에 표시되고, 정확히 같은 단어를 낸 조는 자동으로 정답 표시됩니다.\n(점수에는 반영되지 않아요)', '공개').then(function(ok){
+      if(!ok) return;
+      rpc('hw_practice_reveal', { p_pin:A.pin }).then(function(){ toast('연습 결과를 공개했습니다'); refreshAdmin(); })
+        .catch(function(){ toast('공개하지 못했어요'); });
+    });
   }
 
   function doAward(){
@@ -1302,7 +1510,7 @@
       rpc('hw_award', { p_pin:A.pin, p_teams:correctTeams }).then(function(r){
         toast(r.total + '점을 반영했습니다');
         refreshAdmin();
-      }).catch(function(){ toast('채점하지 못했어요'); });
+      }).catch(function(e){ toast(e.code === 'practice_mode' ? '연습 게임 중에는 채점할 수 없어요' : '채점하지 못했어요'); });
     });
   }
 

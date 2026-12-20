@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b2a4a">
+<title>네트워킹 빙고 · 조이교육컨설팅</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --ink:#111c2b; --ink2:#5c6b7c; --mute:#93a1b1;
+    --line:#e3e9f0; --bg:#eef2f7; --card:#ffffff;
+    --navy:#1b2a4a; --navy2:#25375e; --gold:#f5b731; --gold2:#ffe8a8; --cream:#fff8e6;
+    --teal:#127a63; --teal2:#e6f5f1; --red:#c0392b; --red2:#fdecea;
+    --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{font-family:var(--font); color:var(--ink); background:var(--bg); line-height:1.5;
+       -webkit-text-size-adjust:100%; word-break:keep-all;}
+  button{font-family:inherit; cursor:pointer; border:0; background:none; color:inherit;}
+  input,textarea{font-family:inherit;}
+  h1,h2,h3,h4{margin:0; letter-spacing:-.02em;}
+  .wrap{max-width:560px; margin:0 auto; padding:0 14px 70px;}
+  .wrap.wide{max-width:1180px;}
+  .hide{display:none !important;}
+  .empty{color:var(--mute); font-size:13.5px; text-align:center; padding:18px 6px; line-height:1.55; margin:0;}
+
+  /* ---------- header ---------- */
+  .top{background:var(--navy); color:#fff; margin:0 -14px 14px; padding:14px 16px;
+       display:flex; align-items:center; gap:12px; position:sticky; top:0; z-index:20;
+       box-shadow:0 2px 10px rgba(17,28,43,.16);}
+  .logo{width:38px;height:38px;border-radius:11px;background:var(--gold);color:var(--navy);
+        display:grid;place-items:center;font-weight:900;font-size:20px;flex:0 0 auto;}
+  .top .ttl{flex:1; min-width:0;}
+  .top h1{font-size:18px; font-weight:900;}
+  .top p{margin:1px 0 0; font-size:12px; color:#b9c6da;}
+  .live{font-size:11.5px; color:#c8d4e6; display:flex; align-items:center; gap:5px; white-space:nowrap;}
+  .live i{width:7px;height:7px;border-radius:50%;background:#3ddc84;display:inline-block;animation:pulse 1.6s infinite;}
+  .live.bad i{background:#ff6b6b; animation:none;}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+  /* ---------- cards ---------- */
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:15px; margin-bottom:12px;
+        box-shadow:0 1px 2px rgba(17,28,43,.04);}
+  .label{font-size:12.5px; font-weight:800; color:var(--ink2); margin:0 0 9px; letter-spacing:.01em;}
+  .label .req{color:var(--red);}
+  .muted{color:var(--ink2); font-size:13.5px; margin:0;}
+  .tiny{font-size:12px; color:var(--mute); font-weight:600;}
+  .row{display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+
+  /* ---------- tags ---------- */
+  .strip{display:flex; flex-wrap:wrap; gap:7px; align-items:center;}
+  .tag{display:inline-flex; align-items:center; gap:5px; background:#fff; border:1px solid var(--line);
+       border-radius:999px; padding:6px 12px; font-size:12.5px; font-weight:800; color:var(--ink2);}
+  .tag b{color:var(--ink);}
+  .tag.gold{background:var(--cream); border-color:#f6dfa2; color:#7a5a04;}
+  .tag.gold b{color:#7a5a04;}
+  .tag.teal{background:var(--teal2); border-color:#bfe4da; color:#0c614e;}
+  .tag.teal b{color:#0c614e;}
+  .tag.navy{background:var(--navy); border-color:var(--navy); color:#fff;}
+  .tag.navy b{color:#fff;}
+  .tag.full{background:var(--red2); border-color:#f5c6c0; color:var(--red);}
+  .tag.full b{color:var(--red);}
+
+  /* ---------- buttons / inputs ---------- */
+  .field{display:flex; gap:8px;}
+  .field input{flex:1; border:1.5px solid var(--line); border-radius:12px; padding:13px 14px;
+               font-size:16px; background:#fbfcfe; outline:none; transition:.12s; min-width:0; color:var(--ink);}
+  .field input:focus{border-color:var(--navy); background:#fff; box-shadow:0 0 0 3px rgba(27,42,74,.1);}
+  .btn{border-radius:12px; padding:13px 18px; font-size:15.5px; font-weight:800; background:var(--navy);
+       color:#fff; white-space:nowrap; transition:.12s; box-shadow:0 4px 12px rgba(27,42,74,.18);}
+  .btn:active{transform:translateY(1px); box-shadow:none;}
+  .btn:disabled{opacity:.5; box-shadow:none; cursor:default;}
+  .btn.gold{background:var(--gold); color:#4a3400; box-shadow:0 4px 12px rgba(245,183,49,.3);}
+  .btn.ghost{background:#fff; color:var(--ink); border:1.5px solid var(--line); box-shadow:none;}
+  .btn.danger{background:#fff; color:var(--red); border:1.5px solid #f0c7c2; box-shadow:none;}
+  .btn.danger-solid{background:var(--red); color:#fff; box-shadow:0 4px 12px rgba(192,57,43,.25);}
+  .btn.sm{font-size:13.5px; padding:9px 12px; border-radius:10px; box-shadow:none;}
+  .btn.block{display:block; width:100%; text-align:center;}
+  textarea{width:100%; border:1.5px solid var(--line); border-radius:12px; padding:12px 13px; font-size:15px;
+           background:#fbfcfe; outline:none; resize:vertical; min-height:64px; line-height:1.45; color:var(--ink);}
+  textarea:focus{border-color:var(--navy); background:#fff; box-shadow:0 0 0 3px rgba(27,42,74,.1);}
+  .preview{margin-top:9px; font-size:12.5px; color:var(--ink2); background:#f8fafc; border:1px dashed var(--line);
+           border-radius:11px; padding:9px 11px; line-height:1.5;}
+  .preview b{color:var(--navy);}
+
+  /* ---------- join ---------- */
+  .join-hero{text-align:center; padding:8px 2px 2px;}
+  .join-badge{display:inline-grid; grid-template-columns:repeat(3, 11px); gap:3px; margin-bottom:10px; transform:rotate(-4deg);}
+  .join-badge i{width:11px; height:11px; border-radius:3px; background:var(--gold); display:block;}
+  .join-badge i:nth-child(2),.join-badge i:nth-child(4),.join-badge i:nth-child(9){background:var(--navy);}
+  .join-hero h2{font-size:21px; font-weight:900; color:var(--navy);}
+  .join-hero .muted{margin-top:6px; line-height:1.55;}
+  .join-meta{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:11px;}
+  .join-err{color:var(--red); font-size:13px; font-weight:800; min-height:0; margin-top:8px; line-height:1.45;}
+  .join-err:empty{display:none;}
+  .join-err.info{color:var(--ink2);}
+
+  /* ---------- me card ---------- */
+  .me-card{background:linear-gradient(135deg,#1b2a4a,#2a416b); color:#fff; border:0;}
+  .me-card .label{color:#b9c6da; margin:0;}
+  .me-top{display:flex; align-items:flex-end; justify-content:space-between; gap:10px;}
+  .me-name{font-size:22px; font-weight:900; letter-spacing:-.02em; margin-top:2px; overflow-wrap:anywhere;}
+  .me-score{text-align:right; line-height:1; flex:0 0 auto;}
+  .score-num{font-size:44px; font-weight:900; color:var(--gold); line-height:1; font-variant-numeric:tabular-nums;}
+  .score-unit{font-size:15px; font-weight:800; color:var(--gold2); margin-left:3px;}
+  .me-break{display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; margin-top:10px; font-size:12.5px; color:#c8d4e6; font-weight:700;}
+  .me-break b{color:#fff; font-size:14px;}
+  .me-break .op{color:#8fa2bf; font-weight:900;}
+  .me-card .strip{margin-top:11px;}
+  .me-card .tag{background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.18); color:#e7edf6;}
+  .me-card .tag b{color:#fff;}
+  .me-card .tag.teal{background:rgba(61,220,132,.16); border-color:rgba(61,220,132,.35); color:#b8f5d2;}
+  .me-card .tag.gold{background:rgba(245,183,49,.2); border-color:rgba(245,183,49,.45); color:#ffe8a8;}
+
+  /* ---------- board ---------- */
+  .board-tools{display:flex; gap:8px; margin:0 0 8px;}
+  .board-tools .btn{flex:1; text-align:center;}
+  .board-tools .btn.on{background:var(--gold); color:#4a3400; border-color:var(--gold); box-shadow:0 3px 10px rgba(245,183,49,.3);}
+  .swap-banner{background:var(--cream); border:1.5px solid #f6dfa2; color:#7a5a04; border-radius:12px;
+               padding:10px 12px; font-size:13.5px; font-weight:800; margin-bottom:8px; line-height:1.45;}
+  .board{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:6px; margin:0 0 12px;}
+  .cell{position:relative; aspect-ratio:1/1; border-radius:12px; border:1.5px solid var(--line);
+        background:#fff; padding:15px 4px 4px; display:flex; flex-direction:column; align-items:stretch;
+        text-align:center; color:var(--ink); box-shadow:0 1px 2px rgba(17,28,43,.05); transition:.12s; overflow:hidden; min-width:0;}
+  .cell:active{transform:scale(.96);}
+  .cell .cno{position:absolute; top:3px; left:5px; font-size:9px; font-weight:800; color:var(--mute); line-height:1.2;}
+  .cell .ctext{margin:auto 0; font-size:clamp(10.5px, 2.9vw, 14px); font-weight:800; line-height:1.22;
+               display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+               word-break:keep-all; overflow-wrap:anywhere;}
+  .cell.empty{border-style:dashed; background:#f8fafc;}
+  .cell.empty .ctext{color:var(--mute); font-weight:700;}
+  .cell.stamped{background:linear-gradient(160deg,#fff9e8,#ffefbb); border-color:#e4b53c;}
+  .cell.stamped .ctext{-webkit-line-clamp:2;}
+  .cell .stamp{margin-top:3px; background:var(--teal); color:#fff; border-radius:7px; padding:2px 4px;
+               font-size:clamp(9.5px, 2.5vw, 12px); font-weight:800; white-space:nowrap; overflow:hidden;
+               text-overflow:ellipsis; line-height:1.3; flex:0 0 auto;}
+  .cell.line{border-color:var(--teal); box-shadow:inset 0 0 0 1.5px var(--teal), 0 1px 2px rgba(17,28,43,.05);}
+  .cell.sel{outline:3px solid var(--gold); outline-offset:-1px; box-shadow:0 0 0 4px rgba(245,183,49,.35); transform:scale(.95);}
+  .board.swapmode .cell{border-style:dashed;}
+  .board.swapmode .cell.sel{border-style:solid;}
+
+  .legend{padding:12px 14px;}
+
+  /* ---------- modal ---------- */
+  .mask-layer{position:fixed; inset:0; background:rgba(15,23,35,.52); display:flex; align-items:center;
+              justify-content:center; padding:18px; z-index:90; overflow-y:auto;}
+  .modal{background:#fff; border-radius:18px; padding:18px 18px 20px; max-width:420px; width:100%;
+         box-shadow:0 20px 50px rgba(0,0,0,.25); max-height:88vh; overflow-y:auto; margin:auto;}
+  .modal h3{font-size:18px; margin:0;}
+  .modal p{font-size:13.5px; color:var(--ink2); margin:0 0 14px; line-height:1.6;}
+  .modal .acts{display:flex; gap:8px;}
+  .modal .acts.col{flex-direction:column;}
+  .modal .acts .btn{flex:1; text-align:center;}
+  .modal-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:4px;}
+  .icon-btn{width:34px; height:34px; border-radius:10px; background:#f2f5f9; color:var(--ink2);
+            font-size:15px; font-weight:900; display:grid; place-items:center; flex:0 0 auto;}
+  .modal-item{background:#f6f8fc; border:1px solid var(--line); border-radius:11px; padding:10px 12px;
+              font-size:15px; font-weight:900; color:var(--navy); line-height:1.4; word-break:keep-all; overflow-wrap:anywhere;}
+  .m-input{width:100%; border:1.5px solid var(--line); border-radius:12px; padding:13px 14px; font-size:17px;
+           font-weight:800; background:#fbfcfe; outline:none; color:var(--ink);}
+  .m-input:focus{border-color:var(--navy); background:#fff; box-shadow:0 0 0 3px rgba(27,42,74,.1);}
+  .modal-err{color:var(--red); font-size:12.5px; font-weight:800; margin-top:6px; min-height:0; line-height:1.4;}
+  .modal-err:empty{display:none;}
+  .it-edit{margin-top:14px; border-top:1px dashed var(--line); padding-top:10px;}
+  .it-edit summary{font-size:12.5px; font-weight:800; color:var(--ink2); cursor:pointer; outline:none;}
+
+  /* ---------- burst / toast ---------- */
+  .burst{position:fixed; left:50%; top:36%; transform:translate(-50%,-50%) scale(.6); z-index:99;
+         background:linear-gradient(135deg,#f5b731,#ffd76a); color:#3d2b00; font-weight:900; font-size:27px;
+         padding:18px 28px; border-radius:22px; box-shadow:0 18px 50px rgba(0,0,0,.28); opacity:0;
+         pointer-events:none; transition:.28s cubic-bezier(.2,1.4,.4,1); text-align:center; line-height:1.3; white-space:nowrap;}
+  .burst.show{opacity:1; transform:translate(-50%,-50%) scale(1);}
+  .burst small{display:block; font-size:15px; font-weight:800; margin-top:2px;}
+  .toast{position:fixed; left:50%; bottom:20px; transform:translateX(-50%) translateY(16px); opacity:0;
+         background:#111c2b; color:#fff; padding:11px 17px; border-radius:11px; font-size:13.5px; font-weight:800;
+         pointer-events:none; transition:.2s; z-index:95; max-width:90vw; text-align:center; line-height:1.45;}
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  /* ---------- admin ---------- */
+  .pinbox{max-width:340px; margin:12vh auto 0; text-align:center;}
+  .pinbox h2{font-size:20px; margin-bottom:6px;}
+  .pinbox input{width:100%; text-align:center; letter-spacing:.35em; font-size:24px; font-weight:900;
+                border:1.5px solid var(--line); border-radius:14px; padding:14px; margin-top:14px; outline:none; background:#fff;}
+  .pinbox .err{color:var(--red); font-size:13px; font-weight:800; height:20px; margin-top:8px;}
+  .stats{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; margin-bottom:12px;}
+  .stat{background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 16px; box-shadow:0 1px 2px rgba(17,28,43,.04);}
+  .stat .k{font-size:12px; font-weight:800; color:var(--ink2);}
+  .stat .v{font-size:30px; font-weight:900; color:var(--navy); font-variant-numeric:tabular-nums; line-height:1.15; margin-top:3px;}
+  .stat .v b{color:var(--gold);}
+  .stat .v small{font-size:14px; color:var(--ink2); font-weight:800; margin-left:2px;}
+  .stat .sub{font-size:11.5px; color:var(--mute); font-weight:700; margin-top:3px; line-height:1.35;}
+  .stat.main{background:linear-gradient(135deg,#1b2a4a,#2a416b); border:0; color:#fff;}
+  .stat.main .k{color:#b9c6da;}
+  .stat.main .v{color:#fff;}
+  .stat.main .sub{color:#b9c6da;}
+  .admin-grid{display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); gap:12px; align-items:start;}
+  .admin-grid3{display:grid; grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr); gap:12px; align-items:start;}
+  @media (max-width:900px){
+    .admin-grid,.admin-grid3{grid-template-columns:1fr;}
+    .stats{grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px;}
+    .stat{padding:11px 10px;}
+    .stat .v{font-size:22px;}
+    .stat .sub{display:none;}
+  }
+  .rank-head, .rank-row{display:grid; grid-template-columns:44px minmax(0,1fr) 56px 48px 44px; gap:6px; align-items:center;}
+  .rank-head{font-size:11.5px; color:var(--ink2); font-weight:800; padding:0 8px 7px; border-bottom:1.5px solid var(--line); margin-bottom:8px;}
+  .rank-head span:nth-child(n+3){text-align:right;}
+  #rankList{max-height:540px; overflow-y:auto; padding-right:2px;}
+  .rank-row{width:100%; text-align:left; padding:9px 8px; border-radius:11px; border:1px solid var(--line);
+            background:#f8fafc; margin-bottom:6px; font-weight:800; font-size:14px; color:var(--ink); transition:.12s;}
+  .rank-row:active{transform:scale(.99);}
+  .rank-row.sel{background:var(--gold2); border-color:#edc45a; box-shadow:0 2px 8px rgba(245,183,49,.28);}
+  .rank-row .rk{display:inline-grid; place-items:center; width:28px; height:28px; border-radius:9px;
+                background:#e9eef6; color:var(--navy2); font-weight:900; font-size:13px;}
+  .rank-row .rk.r1{background:var(--gold); color:#4a3400;}
+  .rank-row .rk.r2{background:#dfe5ee; color:#3c4c63;}
+  .rank-row .rk.r3{background:#f3d8c2; color:#7a4a1f;}
+  .rank-row .nm{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:900; font-size:15px;}
+  .rank-row .sc{text-align:right; font-weight:900; color:var(--navy); font-variant-numeric:tabular-nums; font-size:15px;}
+  .rank-row .fl, .rank-row .ln{text-align:right; font-size:12px; color:var(--ink2); font-weight:800; font-variant-numeric:tabular-nums;}
+  .detail-head{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+  .detail-name{font-size:21px; font-weight:900; color:var(--navy); margin-top:1px; overflow-wrap:anywhere;}
+  .dgrid{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:5px;}
+  .dcell{border:1px solid var(--line); border-radius:10px; background:#fff; padding:5px 4px 4px; min-height:76px;
+         display:flex; flex-direction:column; gap:3px; text-align:center; min-width:0;}
+  .dcell .di{font-size:9px; color:var(--mute); font-weight:800; text-align:left; line-height:1.2;}
+  .dcell .dt{font-size:11px; font-weight:800; line-height:1.25; word-break:keep-all; overflow-wrap:anywhere;
+             display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+  .dcell .dm{margin-top:auto; background:var(--teal); color:#fff; font-size:10.5px; font-weight:800; border-radius:6px;
+             padding:3px 3px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .dcell .dm.none{background:#eef2f7; color:var(--mute);}
+  .dcell.stamped{background:linear-gradient(160deg,#fff9e8,#ffefbb); border-color:#e4b53c;}
+  .dcell.empty{border-style:dashed; background:#f8fafc;}
+  .dcell.empty .dt{color:var(--mute);}
+  .dlist{display:flex; flex-direction:column; gap:5px;}
+  .drow{display:grid; grid-template-columns:44px minmax(0,1fr) minmax(0,92px); gap:7px; align-items:center;
+        background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:7px 9px;}
+  .drow .dn{font-size:11px; font-weight:800; color:var(--ink2);}
+  .drow .di2{font-size:12.5px; font-weight:800; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .drow .dm2{font-size:12.5px; font-weight:900; color:var(--teal); text-align:right; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .dist-count{font-size:12.5px; font-weight:800; color:var(--mute); margin:8px 0 10px; line-height:1.45;}
+  .dist-count.ok{color:var(--teal);}
+  .dist-count.over{color:var(--red);}
+  #qrBox{background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px; margin-bottom:10px;}
+  #qrBox svg{width:100%; height:auto; max-width:210px; display:block; margin:0 auto;}
+  .url-text{font-size:12px; font-weight:700; color:var(--ink2); background:#f6f8fc; border:1px solid var(--line);
+            border-radius:9px; padding:8px 10px; word-break:break-all; margin-bottom:8px;}
+  @media (max-width:560px){
+    .score-num{font-size:38px;}
+    .me-name{font-size:20px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- ==================================================================== -->
+<!--  참여자 화면                                                          -->
+<!-- ==================================================================== -->
+<div class="wrap hide" id="studentApp">
+  <header class="top">
+    <div class="logo">B</div>
+    <div class="ttl">
+      <h1>네트워킹 빙고</h1>
+      <p>조이교육컨설팅 · 5×5 개인전</p>
+    </div>
+    <div class="live" id="sLive"><i></i><span>연결 중</span></div>
+  </header>
+
+  <!-- 입장 -->
+  <div id="joinView">
+    <section class="card">
+      <div class="join-hero">
+        <div class="join-badge"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h2>이름을 적고 입장하세요</h2>
+        <p class="muted">다른 사람을 만날 때마다 내 판의 칸에 그 사람 이름을 도장처럼 찍어요.<br>
+          도장 <b>한 칸 +1점</b> · 빙고 <b>한 줄 +5점</b></p>
+      </div>
+      <p class="label" style="margin-top:16px">내 이름 (닉네임) <span class="req">*</span></p>
+      <div class="field">
+        <input id="joinName" type="text" maxlength="20" placeholder="예: 안나" autocomplete="off" enterkeyhint="go">
+        <button class="btn gold" id="joinBtn" type="button">입장</button>
+      </div>
+      <div class="join-meta">
+        <span class="tag" id="joinCount">현재 <b>0</b> / 50명</span>
+        <span class="tiny">같은 이름으로 다시 들어오면 내 판이 그대로 복원돼요.</span>
+      </div>
+      <div class="join-err" id="joinErr"></div>
+    </section>
+  </div>
+
+  <!-- 참여 -->
+  <div id="playView" class="hide">
+    <section class="card me-card">
+      <div class="me-top">
+        <div style="min-width:0">
+          <p class="label">내 이름</p>
+          <div class="me-name" id="myName">—</div>
+        </div>
+        <div class="me-score"><span class="score-num" id="scoreNum">0</span><span class="score-unit">점</span></div>
+      </div>
+      <div class="me-break" id="scoreBreak"></div>
+      <div class="strip">
+        <span class="tag teal" id="myFilled">도장 <b>0</b>칸</span>
+        <span class="tag gold" id="myLines">빙고 <b>0</b>줄</span>
+        <span class="tag" id="myCount">참여 <b>0</b> / 50명</span>
+      </div>
+    </section>
+
+    <section class="card" id="itemCard">
+      <div class="row" style="justify-content:space-between; align-items:center">
+        <p class="label" style="margin:0">판에 넣을 내용 적기</p>
+        <span class="tiny" id="itemFill">0 / 25칸 채움</span>
+      </div>
+      <p class="tiny" style="margin:6px 0 8px">적은 내용이 내 5×5 판의 빈 칸에 순서대로 들어가요.<br>여러 개는 줄바꿈이나 쉼표로 나눠 한 번에 넣어도 돼요.</p>
+      <textarea id="itemInput" rows="2" maxlength="900" placeholder="예) 안경 쓴 사람, 고양이를 키우는 사람, 여행을 좋아하는 사람"></textarea>
+      <button class="btn block gold" id="itemBtn" type="button" style="margin-top:8px">빈 칸에 넣기</button>
+      <div class="preview hide" id="itemFullNote">25칸이 모두 찼어요. <b>위치 바꾸기</b>나 <b>랜덤 섞기</b>로 순서를 바꿔 보세요.<br>내용을 고치려면 칸을 탭하세요.</div>
+    </section>
+
+    <div class="board-tools">
+      <button class="btn ghost sm" id="swapToggle" type="button">🔀 위치 바꾸기</button>
+      <button class="btn ghost sm" id="shuffleBtn" type="button">🎲 랜덤 섞기</button>
+    </div>
+    <div class="swap-banner hide" id="swapBanner"></div>
+
+    <div class="board" id="board"></div>
+
+    <section class="card legend">
+      <p class="tiny" style="margin:0; line-height:1.6">칸을 탭하면 만난 사람의 이름을 도장으로 찍을 수 있어요. (수정·지우기 가능)<br>
+        도장이 찍힌 칸 <b>+1점</b> · 가로·세로·대각선 한 줄이 모두 차면 <b>+5점</b></p>
+    </section>
+  </div>
+
+  <p class="tiny" style="text-align:center; margin-top:14px">로그인 없이 이름만 적으면 참여할 수 있어요 · 최대 50명</p>
+</div>
+
+<!-- ==================================================================== -->
+<!--  강사 화면                                                            -->
+<!-- ==================================================================== -->
+<div class="wrap wide hide" id="adminApp">
+  <header class="top">
+    <div class="logo">B</div>
+    <div class="ttl">
+      <h1>네트워킹 빙고 · 강사</h1>
+      <p>조이교육컨설팅 · 진행 화면</p>
+    </div>
+    <div class="live" id="aLive"><i></i><span>연결 중</span></div>
+  </header>
+
+  <div class="pinbox" id="pinGate">
+    <h2>강사 화면</h2>
+    <p class="muted">PIN 번호를 입력해 주세요.</p>
+    <input id="pinInput" type="tel" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off">
+    <div class="err" id="pinErr"></div>
+    <button class="btn block" id="pinBtn" type="button">들어가기</button>
+  </div>
+
+  <div id="adminBody" class="hide">
+    <div class="stats">
+      <div class="stat main">
+        <div class="k">현재 참여 인원</div>
+        <div class="v" id="statCount">0 / 50명</div>
+        <div class="sub" id="statCountNote">—</div>
+      </div>
+      <div class="stat">
+        <div class="k">도장 입력한 참가자</div>
+        <div class="v" id="statStamped">0<small>명</small></div>
+        <div class="sub">다른 사람 이름을 1칸 이상 적은 사람</div>
+      </div>
+      <div class="stat">
+        <div class="k">빙고 완성한 참가자</div>
+        <div class="v" id="statBingo">0<small>명</small></div>
+        <div class="sub">가로·세로·대각선 1줄 이상</div>
+      </div>
+    </div>
+
+    <div class="admin-grid">
+      <section class="card">
+        <div class="row" style="justify-content:space-between; align-items:center; margin-bottom:8px">
+          <p class="label" style="margin:0">참여자 순위표 <span class="tiny" id="rankCount"></span></p>
+          <span class="tiny">점수 = 도장 칸 × 1 + 빙고 줄 × 5</span>
+        </div>
+        <div class="rank-head">
+          <span>순위</span><span>이름</span><span>점수</span><span>칸</span><span>빙고</span>
+        </div>
+        <div id="rankList"></div>
+        <p class="tiny" style="margin:8px 0 0">이름을 누르면 각 칸에 적은 다른 사람 이름을 볼 수 있어요.</p>
+      </section>
+
+      <section class="card" id="detailCard"></section>
+    </div>
+
+    <div class="admin-grid3">
+      <section class="card">
+        <p class="label">25칸 기본 항목 일괄 입력 · 전체 배포</p>
+        <p class="tiny" id="distStatus" style="margin:0 0 8px; line-height:1.5"></p>
+        <textarea id="distInput" rows="8" maxlength="4000" placeholder="한 줄에 하나씩, 또는 쉼표로 구분해 25개 항목을 입력하세요.&#10;예)&#10;안경 쓴 사람&#10;고양이를 키우는 사람&#10;여행을 좋아하는 사람"></textarea>
+        <div class="dist-count" id="distCount">아직 입력된 항목이 없어요</div>
+        <button class="btn gold block" id="distBtn" type="button">전체에 배포</button>
+        <p class="tiny" style="margin:8px 0 0">줄바꿈·쉼표로 구분해 붙여넣으면 돼요. 앞의 번호(1. 2.)는 자동으로 정리돼요. 배포하면 참가자들의 판 내용이 바뀌고 기존 도장·점수는 초기화됩니다.</p>
+      </section>
+
+      <div>
+        <section class="card">
+          <p class="label">참여자 접속 QR</p>
+          <div id="qrBox"></div>
+          <div class="url-text" id="joinUrlText"></div>
+          <div class="row" style="gap:6px">
+            <button class="btn sm ghost" id="copyJoinUrl" type="button" style="flex:1">주소 복사</button>
+            <button class="btn sm ghost" id="qrSave" type="button" style="flex:1">QR 이미지 저장</button>
+          </div>
+          <p class="tiny" style="margin:8px 0 0">참가자는 로그인 없이 이름만 적고 입장해요. 강사 화면은 이 주소 뒤에 <b>?admin=1</b></p>
+        </section>
+
+        <section class="card">
+          <p class="label">초기화</p>
+          <p class="tiny" style="margin:0 0 10px; line-height:1.5">도장·점수만 초기화하거나, 참가자·판·기본 항목까지 전체를 처음 상태로 되돌릴 수 있어요.</p>
+          <button class="btn danger block" id="resetBtn" type="button">리셋</button>
+        </section>
+      </div>
+    </div>
+
+    <p class="tiny" style="text-align:center; margin-top:14px">네트워킹 빙고 · 최대 50명 · 참여 인원과 순위는 자동으로 새로고침됩니다</p>
+  </div>
+</div>
+
+<div id="modalRoot"></div>
+
+<script src="vendor/qrcode.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var SB_URL = 'https://peurtezdswuigbydogum.supabase.co';
+  var SB_KEY = 'sb_publishable_aGanIH4ygGdhQ7PSLtLEGg_ZzaB2UYM';
+  var POLL_MS = 1800;
+  var LS_NAME = 'bingo.name.v1';
+  var SS_PIN = 'bingo.adminPin.v1';
+  var isAdmin = /[?&]admin=1\b/.test(location.search);
+
+  /* ------------------------------------------------------------------
+     작은 도우미
+     ------------------------------------------------------------------ */
+  function $(sel) { return document.querySelector(sel); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  var toastTimer = null;
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+  function setLive(id, ok, text) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.classList.toggle('bad', !ok);
+    var sp = el.querySelector('span');
+    if (sp) sp.textContent = text || (ok ? '실시간 연결됨' : '연결 끊김');
+  }
+  function pad25(arr) {
+    var out = [];
+    var src = Array.isArray(arr) ? arr : [];
+    for (var i = 0; i < 25; i++) {
+      var v = src[i];
+      out.push(v == null ? null : String(v));
+    }
+    return out;
+  }
+  function normPlayer(p) {
+    if (!p) return null;
+    return {
+      id: p.id, name: p.name,
+      items: pad25(p.items), marks: pad25(p.marks),
+      filled: Number(p.filled) || 0, lines: Number(p.lines) || 0, score: Number(p.score) || 0,
+      joined_at: p.joined_at, updated_at: p.updated_at
+    };
+  }
+  // 내용 입력 파싱: 줄바꿈·쉼표 등으로 나누고, 앞의 번호/불릿은 제거
+  function parseItems(text) {
+    return String(text == null ? '' : text)
+      .split(/[\n\r,，、;；]+/)
+      .map(function (s) {
+        return s.replace(/^\s*\d{1,2}\s*[\.\)、]\s*/, '')
+                .replace(/^\s*[\-•·]\s*/, '')
+                .replace(/\s+/g, ' ').trim();
+      })
+      .filter(function (x) { return !!x; });
+  }
+  function bingoLines(marks) {
+    var lines = [];
+    function on(i) { return !!(marks[i] && String(marks[i]).trim()); }
+    var r, c, L;
+    for (r = 0; r < 5; r++) { L = []; for (c = 0; c < 5; c++) L.push(r * 5 + c); if (L.every(on)) lines.push(L); }
+    for (c = 0; c < 5; c++) { L = []; for (r = 0; r < 5; r++) L.push(r * 5 + c); if (L.every(on)) lines.push(L); }
+    L = [0, 6, 12, 18, 24]; if (L.every(on)) lines.push(L);
+    L = [4, 8, 12, 16, 20]; if (L.every(on)) lines.push(L);
+    return lines;
+  }
+  function bindEnter(input, fn) {
+    if (!input) return;
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); fn(); }
+    });
+  }
+
+  async function rpc(fn, body) {
+    var res = await fetch(SB_URL + '/rest/v1/rpc/' + fn, {
+      method: 'POST',
+      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body || {})
+    });
+    var text = await res.text();
+    var data = null;
+    try { data = text ? JSON.parse(text) : null; } catch (e) {}
+    if (!res.ok) {
+      var m = (data && data.message) ? data.message : ('오류 ' + res.status);
+      var err = new Error(m);
+      err.code = m;
+      throw err;
+    }
+    return data;
+  }
+
+  /* ------------------------------------------------------------------
+     모달
+     ------------------------------------------------------------------ */
+  var modalOpen = false;
+  function openModal(html) {
+    var root = document.getElementById('modalRoot');
+    root.innerHTML = html;
+    modalOpen = true;
+    document.body.style.overflow = 'hidden';
+    return root.firstElementChild;
+  }
+  function closeModal() {
+    document.getElementById('modalRoot').innerHTML = '';
+    modalOpen = false;
+    document.body.style.overflow = '';
+  }
+  document.getElementById('modalRoot').addEventListener('click', function (e) {
+    if (e.target && e.target.classList && e.target.classList.contains('mask-layer')) closeModal();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modalOpen) closeModal();
+  });
+  function showConfirm(opts) {
+    var col = opts.vertical ? ' col' : '';
+    var btns = (opts.buttons || []).map(function (b, i) {
+      return '<button type="button" class="btn ' + (b.cls || '') + '" data-i="' + i + '">' + esc(b.label) + '</button>';
+    }).join('');
+    var el = openModal(
+      '<div class="mask-layer"><div class="modal" role="dialog" aria-modal="true">' +
+        '<h3 style="margin-bottom:10px">' + esc(opts.title) + '</h3>' +
+        '<p>' + (opts.body || '') + '</p>' +
+        '<div class="acts' + col + '">' + btns + '</div>' +
+      '</div></div>'
+    );
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-i]');
+      if (!b) return;
+      var i = Number(b.getAttribute('data-i'));
+      closeModal();
+      var btn = opts.buttons[i];
+      if (btn && btn.onClick) btn.onClick();
+    });
+  }
+  function burstBingo(n) {
+    var el = document.getElementById('burst');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'burst';
+      el.className = 'burst';
+      document.body.appendChild(el);
+    }
+    el.innerHTML = '🎉 빙고' + (n > 1 ? ' ' + n + '줄' : '') + ' 완성!<small>+' + (5 * n) + '점</small>';
+    el.classList.remove('show');
+    void el.offsetWidth;
+    el.classList.add('show');
+    clearTimeout(burstBingo._t);
+    burstBingo._t = setTimeout(function () { el.classList.remove('show'); }, 1700);
+  }
+
+  /* ==================================================================
+     참여자
+     ================================================================== */
+  var S = {
+    name: '', player: null, count: 0, max: 50,
+    view: 'join', swapMode: false, swapFirst: -1,
+    polling: false, mutating: false
+  };
+
+  function showStudent() {
+    document.getElementById('adminApp').classList.add('hide');
+    document.getElementById('studentApp').classList.remove('hide');
+    var saved = '';
+    try { saved = localStorage.getItem(LS_NAME) || ''; } catch (e) {}
+    if (saved) {
+      S.name = saved;
+      document.getElementById('joinName').value = saved;
+      showJoinView();
+      rpc('bingo_state', { p_name: saved }).then(function (d) {
+        if (d && d.ok && d.player) {
+          S.count = d.count; S.max = d.max;
+          enterPlay(d.player, true);
+        } else if (d) {
+          updateJoinCount(d.count, d.max);
+        }
+      }).catch(function () { setLive('sLive', false); });
+    } else {
+      showJoinView();
+    }
+    poll();
+    setInterval(function () { if (!document.hidden) poll(); }, POLL_MS);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) poll(); });
+  }
+
+  function showJoinView() {
+    S.view = 'join';
+    document.getElementById('joinView').classList.remove('hide');
+    document.getElementById('playView').classList.add('hide');
+  }
+
+  function updateJoinCount(count, max) {
+    S.count = Number(count) || 0;
+    S.max = Number(max) || 50;
+    var tag = document.getElementById('joinCount');
+    if (tag) {
+      tag.innerHTML = '현재 <b>' + S.count + '</b> / ' + S.max + '명';
+      tag.classList.toggle('full', S.count >= S.max);
+    }
+    if (S.view === 'play') {
+      var mc = document.getElementById('myCount');
+      if (mc) mc.innerHTML = '참여 <b>' + S.count + '</b> / ' + S.max + '명';
+    }
+  }
+
+  function enterPlay(player, restored) {
+    S.view = 'play';
+    S.player = null;
+    S.swapMode = false; S.swapFirst = -1;
+    try { localStorage.setItem(LS_NAME, S.name); } catch (e) {}
+    document.getElementById('joinView').classList.add('hide');
+    document.getElementById('playView').classList.remove('hide');
+    document.getElementById('joinErr').textContent = '';
+    resetItemInput();
+    applyPlayer(player, true);
+    setSwapModeUI(false);
+    if (restored) toast('내 판을 불러왔어요');
+  }
+
+  function resetItemInput() {
+    var ta = document.getElementById('itemInput');
+    if (ta) ta.value = '';
+  }
+
+  function leaveToJoin(msg) {
+    closeModal();
+    S.player = null;
+    S.swapMode = false; S.swapFirst = -1;
+    S.view = 'join';
+    document.getElementById('joinName').value = S.name || '';
+    document.getElementById('playView').classList.add('hide');
+    document.getElementById('joinView').classList.remove('hide');
+    var er = document.getElementById('joinErr');
+    er.textContent = msg || '';
+    er.classList.add('info');
+  }
+
+  function applyPlayer(player, silent) {
+    var prev = S.player;
+    var np = normPlayer(player);
+    if (!np) return;
+    S.player = np;
+    if (!silent && prev && np.lines > prev.lines) burstBingo(np.lines - prev.lines);
+    renderPlay();
+  }
+
+  function renderPlay() {
+    var p = S.player;
+    if (!p) return;
+    document.getElementById('myName').textContent = p.name;
+    document.getElementById('scoreNum').textContent = p.score;
+    document.getElementById('myFilled').innerHTML = '도장 <b>' + p.filled + '</b>칸';
+    document.getElementById('myLines').innerHTML = '빙고 <b>' + p.lines + '</b>줄';
+    document.getElementById('myCount').innerHTML = '참여 <b>' + S.count + '</b> / ' + S.max + '명';
+    document.getElementById('scoreBreak').innerHTML =
+      '<span>도장 <b>' + p.filled + '</b>칸 × 1점</span><span class="op">+</span>' +
+      '<span>빙고 <b>' + p.lines + '</b>줄 × 5점</span><span class="op">=</span>' +
+      '<span>총점 <b>' + p.score + '</b>점</span>';
+
+    var filledItems = 0;
+    for (var i = 0; i < 25; i++) if (p.items[i]) filledItems++;
+    document.getElementById('itemFill').textContent = filledItems + ' / 25칸 채움';
+    var full = filledItems >= 25;
+    document.getElementById('itemInput').classList.toggle('hide', full);
+    document.getElementById('itemBtn').classList.toggle('hide', full);
+    document.getElementById('itemFullNote').classList.toggle('hide', !full);
+
+    renderBoard();
+    updateSwapUI();
+  }
+
+  function renderBoard() {
+    var p = S.player;
+    if (!p) return;
+    var lines = bingoLines(p.marks);
+    var lineSet = {};
+    lines.forEach(function (L) { L.forEach(function (i) { lineSet[i] = true; }); });
+    var html = '';
+    for (var i = 0; i < 25; i++) {
+      var item = p.items[i];
+      var mark = p.marks[i];
+      var cls = 'cell';
+      if (!item) cls += ' empty';
+      if (mark) cls += ' stamped';
+      if (lineSet[i]) cls += ' line';
+      if (S.swapMode && S.swapFirst === i) cls += ' sel';
+      var aria = '칸 ' + (i + 1) + (item ? ' ' + esc(item) : ' 빈 칸') + (mark ? ' 도장 ' + esc(mark) : '');
+      html += '<button type="button" class="' + cls + '" data-idx="' + i + '" aria-label="' + aria + '">' +
+        '<span class="cno">' + (i + 1) + '</span>' +
+        '<span class="ctext">' + (item ? esc(item) : '빈 칸') + '</span>' +
+        (mark ? '<span class="stamp">✓ ' + esc(mark) + '</span>' : '') +
+      '</button>';
+    }
+    document.getElementById('board').innerHTML = html;
+  }
+
+  async function mutate(fn, body) {
+    if (S.mutating) return null;
+    S.mutating = true;
+    try {
+      var res = await rpc(fn, body);
+      if (res && res.player) applyPlayer(res.player);
+      if (res && res.count != null) { S.count = Number(res.count) || 0; }
+      if (res && res.max != null) { S.max = Number(res.max) || 50; }
+      return res;
+    } catch (err) {
+      var code = String((err && (err.code || err.message)) || '');
+      if (code.indexOf('player_not_found') >= 0) {
+        leaveToJoin('강사의 초기화로 내 판이 사라졌어요. 이름을 확인하고 다시 입장해 주세요.');
+      } else if (code.indexOf('self_mark') >= 0) {
+        toast('본인 이름은 도장으로 찍을 수 없어요');
+      } else {
+        toast('저장하지 못했어요. 잠시 뒤 다시 시도해 주세요');
+        setLive('sLive', false);
+      }
+      return null;
+    } finally {
+      S.mutating = false;
+    }
+  }
+
+  async function doJoin() {
+    var inp = document.getElementById('joinName');
+    var errEl = document.getElementById('joinErr');
+    var name = inp.value.replace(/\s+/g, ' ').trim();
+    errEl.textContent = '';
+    errEl.classList.remove('info');
+    if (!name) { errEl.textContent = '이름(닉네임)을 입력해 주세요.'; inp.focus(); return; }
+    if (name.length > 20) name = name.slice(0, 20);
+    var btn = document.getElementById('joinBtn');
+    btn.disabled = true;
+    try {
+      var d = await rpc('bingo_join', { p_name: name });
+      if (d && d.ok && d.player) {
+        S.name = d.player.name;
+        S.count = d.count; S.max = d.max;
+        enterPlay(d.player, !!d.existing);
+      } else if (d && d.error === 'full') {
+        updateJoinCount(d.count, d.max);
+        errEl.textContent = '정원이 가득 찼어요 (' + d.count + ' / ' + d.max + '명). 같은 이름으로 다시 입장하면 기존 판이 복원돼요.';
+      } else {
+        errEl.textContent = '입장하지 못했어요. 다시 시도해 주세요.';
+      }
+    } catch (e) {
+      errEl.textContent = '입장하지 못했어요. 연결을 확인하고 다시 시도해 주세요.';
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function addItems() {
+    var ta = document.getElementById('itemInput');
+    var list = parseItems(ta.value).map(function (x) { return x.slice(0, 60); });
+    if (!list.length) { toast('넣을 내용을 적어 주세요'); ta.focus(); return; }
+    var btn = document.getElementById('itemBtn');
+    btn.disabled = true;
+    var res = await mutate('bingo_add_items', { p_name: S.name, p_items: list });
+    btn.disabled = false;
+    if (!res) return;
+    var msg;
+    if (res.added) msg = res.added + '개를 빈 칸에 넣었어요';
+    else msg = '빈 칸이 없어 넣지 못했어요';
+    if (res.full) msg += ' · ' + res.full + '개는 25칸이 차서 제외';
+    if (res.added) ta.value = '';
+    toast(msg);
+  }
+
+  /* ---------- 위치 바꾸기 / 랜덤 섞기 ---------- */
+  function setSwapModeUI(on) {
+    S.swapMode = on;
+    S.swapFirst = -1;
+    var btn = document.getElementById('swapToggle');
+    btn.classList.toggle('on', on);
+    btn.textContent = on ? '✓ 위치 바꾸기 끝내기' : '🔀 위치 바꾸기';
+    document.getElementById('board').classList.toggle('swapmode', on);
+    renderBoard();
+    updateSwapUI();
+  }
+  function updateSwapUI() {
+    var ban = document.getElementById('swapBanner');
+    if (!S.swapMode) { ban.classList.add('hide'); return; }
+    ban.classList.remove('hide');
+    if (S.swapFirst < 0) ban.innerHTML = '🔀 <b>위치 바꾸기 모드</b> — 바꿀 첫 번째 칸을 탭하세요.';
+    else ban.innerHTML = '🔀 첫 번째 칸 <b>' + (S.swapFirst + 1) + '번</b> 선택됨 — 바꿀 다른 칸을 탭하세요.';
+  }
+  async function onSwapTap(idx) {
+    if (S.mutating) return;
+    if (S.swapFirst < 0) {
+      S.swapFirst = idx;
+      renderBoard(); updateSwapUI();
+      return;
+    }
+    if (S.swapFirst === idx) {
+      S.swapFirst = -1;
+      renderBoard(); updateSwapUI();
+      toast('선택을 취소했어요');
+      return;
+    }
+    var a = S.swapFirst, b = idx;
+    S.swapFirst = -1;
+    var res = await mutate('bingo_swap', { p_name: S.name, p_a: a, p_b: b });
+    if (res) toast((a + 1) + '번 ↔ ' + (b + 1) + '번 칸을 바꿨어요');
+    renderBoard(); updateSwapUI();
+  }
+  function askShuffle() {
+    var p = S.player;
+    if (!p) return;
+    if (S.mutating) return;
+    if (!p.items.some(function (x) { return !!x; })) { toast('아직 판에 내용이 없어요'); return; }
+    showConfirm({
+      title: '랜덤으로 섞을까요?',
+      body: '내 판의 25칸을 무작위로 다시 섞습니다.<br>항목 내용과 도장이 한 칸씩 <b>함께</b> 움직여요.',
+      buttons: [
+        { label: '섞기', cls: 'gold', onClick: async function () {
+            if (S.swapMode) setSwapModeUI(false);
+            var r = await mutate('bingo_shuffle', { p_name: S.name });
+            if (r) toast('25칸을 랜덤으로 섞었어요');
+        } },
+        { label: '취소', cls: 'ghost', onClick: function () {} }
+      ]
+    });
+  }
+
+  /* ---------- 칸 탭: 도장 / 내용 ---------- */
+  function openCellModal(idx) {
+    var p = S.player;
+    if (!p) return;
+    var item = p.items[idx] || '';
+    var mark = p.marks[idx] || '';
+    var el, input;
+
+    if (!item) {
+      el = openModal(
+        '<div class="mask-layer"><div class="modal" role="dialog" aria-modal="true">' +
+          '<div class="modal-head"><h3>칸 ' + (idx + 1) + ' · 빈 칸</h3>' +
+            '<button type="button" class="icon-btn" data-act="close" aria-label="닫기">✕</button></div>' +
+          '<p class="label" style="margin:12px 0 6px">이 칸에 넣을 내용</p>' +
+          '<input type="text" id="itemOnlyInput" class="m-input" maxlength="60" placeholder="이 칸에 들어갈 내용을 적어 주세요" autocomplete="off">' +
+          '<div class="modal-err" id="cellErr"></div>' +
+          '<div class="acts" style="margin-top:12px">' +
+            '<button type="button" class="btn" data-act="save-item-only">저장</button>' +
+            '<button type="button" class="btn ghost" data-act="close">취소</button>' +
+          '</div>' +
+          '<p class="tiny" style="margin:10px 0 0">여러 개를 한 번에 넣으려면 <b>판에 넣을 내용 적기</b>에 적어 주세요.</p>' +
+        '</div></div>'
+      );
+      input = el.querySelector('#itemOnlyInput');
+      var submitItemOnly = async function () {
+        var v = input.value.replace(/\s+/g, ' ').trim();
+        var errEl = el.querySelector('#cellErr');
+        if (!v) { errEl.textContent = '내용을 입력해 주세요.'; input.focus(); return; }
+        var r = await mutate('bingo_set_item', { p_name: S.name, p_idx: idx, p_item: v });
+        if (r) { closeModal(); toast('칸 내용을 넣었어요'); }
+      };
+      el.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-act]');
+        if (!b) return;
+        var act = b.getAttribute('data-act');
+        if (act === 'close') closeModal();
+        else if (act === 'save-item-only') submitItemOnly();
+      });
+      bindEnter(input, submitItemOnly);
+      setTimeout(function () { try { input.focus(); } catch (e) {} }, 60);
+      return;
+    }
+
+    el = openModal(
+      '<div class="mask-layer"><div class="modal" role="dialog" aria-modal="true">' +
+        '<div class="modal-head"><h3>칸 ' + (idx + 1) + ' · 도장</h3>' +
+          '<button type="button" class="icon-btn" data-act="close" aria-label="닫기">✕</button></div>' +
+        '<div class="modal-item">' + esc(item) + '</div>' +
+        '<p class="label" style="margin:12px 0 6px">만난 사람 이름 <span class="tiny" style="font-weight:700">· 다른 사람만</span></p>' +
+        '<input type="text" id="markInput" class="m-input" maxlength="20" placeholder="예) 김민수" value="' + esc(mark) + '" autocomplete="off">' +
+        '<div class="modal-err" id="cellErr"></div>' +
+        '<div class="acts" style="margin-top:12px">' +
+          '<button type="button" class="btn" data-act="save-mark">저장</button>' +
+          (mark ? '<button type="button" class="btn danger" data-act="clear-mark">도장 지우기</button>' : '') +
+        '</div>' +
+        '<details class="it-edit"><summary>이 칸 내용 바꾸기 / 비우기</summary>' +
+          '<div class="field" style="margin-top:8px">' +
+            '<input type="text" id="itemEditInput" maxlength="60" value="' + esc(item) + '" placeholder="이 칸에 들어갈 내용">' +
+            '<button type="button" class="btn sm ghost" data-act="save-item">저장</button>' +
+          '</div>' +
+          '<button type="button" class="btn sm danger" data-act="clear-item" style="margin-top:6px">내용 지우기</button>' +
+          '<p class="tiny" style="margin:6px 0 0">내용을 지우면 이 칸의 도장도 함께 지워져요.</p>' +
+        '</details>' +
+      '</div></div>'
+    );
+    input = el.querySelector('#markInput');
+
+    var saveMark = async function (val, errEl) {
+      var v = String(val == null ? '' : val).replace(/\s+/g, ' ').trim();
+      if (v && v.toLowerCase() === String(S.name).toLowerCase()) {
+        errEl.textContent = '본인 이름은 도장으로 찍을 수 없어요. 다른 사람 이름을 적어 주세요.';
+        input.focus();
+        return;
+      }
+      if (v === mark) { closeModal(); return; }
+      var prevScore = S.player ? S.player.score : 0;
+      var prevLines = S.player ? S.player.lines : 0;
+      var r = await mutate('bingo_set_mark', { p_name: S.name, p_idx: idx, p_mark: v });
+      if (!r) return;
+      closeModal();
+      if (!v) { toast('도장을 지웠어요'); return; }
+      var after = S.player ? S.player.score : 0;
+      var gained = after - prevScore;
+      toast('도장을 찍었어요' + (gained > 0 ? ' · +' + gained + '점' : ''));
+    };
+
+    el.addEventListener('click', async function (e) {
+      var b = e.target.closest('[data-act]');
+      if (!b) return;
+      var act = b.getAttribute('data-act');
+      var errEl = el.querySelector('#cellErr');
+      if (act === 'close') { closeModal(); }
+      else if (act === 'save-mark') { await saveMark(input.value, errEl); }
+      else if (act === 'clear-mark') {
+        var r = await mutate('bingo_set_mark', { p_name: S.name, p_idx: idx, p_mark: '' });
+        if (r) { closeModal(); toast('도장을 지웠어요'); }
+      }
+      else if (act === 'save-item') {
+        var ip = el.querySelector('#itemEditInput');
+        var v = ip.value.replace(/\s+/g, ' ').trim();
+        if (!v) { errEl.textContent = '내용을 입력해 주세요. 비우려면 아래 [내용 지우기]를 눌러 주세요.'; ip.focus(); return; }
+        if (v === item) { closeModal(); return; }
+        var r2 = await mutate('bingo_set_item', { p_name: S.name, p_idx: idx, p_item: v });
+        if (r2) { closeModal(); toast('칸 내용을 고쳤어요'); }
+      }
+      else if (act === 'clear-item') {
+        var r3 = await mutate('bingo_set_item', { p_name: S.name, p_idx: idx, p_item: '' });
+        if (r3) { closeModal(); toast('칸 내용을 지웠어요 (도장도 함께 지워짐)'); }
+      }
+    });
+    bindEnter(input, function () { saveMark(input.value, el.querySelector('#cellErr')); });
+    setTimeout(function () { try { input.focus(); input.select(); } catch (e) {} }, 60);
+  }
+
+  /* ---------- 참여자 폴링 ---------- */
+  async function poll() {
+    if (isAdmin || S.polling || S.mutating) return;
+    S.polling = true;
+    try {
+      if (S.view === 'join') {
+        var d = await rpc('bingo_state', { p_name: '' });
+        if (d) updateJoinCount(d.count, d.max);
+        setLive('sLive', true);
+      } else {
+        var d2 = await rpc('bingo_state', { p_name: S.name });
+        if (S.mutating) return;
+        if (!d2) { setLive('sLive', false); return; }
+        updateJoinCount(d2.count, d2.max);
+        if (!d2.ok || !d2.player) {
+          leaveToJoin('강사가 판을 초기화했어요. 이름을 확인하고 다시 입장해 주세요.');
+          setLive('sLive', true);
+          return;
+        }
+        var np = normPlayer(d2.player);
+        var cur = S.player;
+        if (!cur || (np.updated_at !== cur.updated_at &&
+            new Date(np.updated_at).getTime() >= new Date(cur.updated_at).getTime())) {
+          var prevItems = cur ? JSON.stringify(cur.items) : '';
+          var prevFilled = cur ? cur.filled : 0;
+          var prevLines = cur ? cur.lines : 0;
+          applyPlayer(d2.player);
+          if (prevItems && JSON.stringify(S.player.items) !== prevItems) {
+            toast('판 내용이 업데이트되었어요');
+          } else if (prevFilled > 0 && S.player.filled === 0 && prevLines === 0) {
+            toast('강사가 도장을 초기화했어요');
+          }
+        }
+        setLive('sLive', true);
+      }
+    } catch (e) {
+      setLive('sLive', false);
+    } finally {
+      S.polling = false;
+    }
+  }
+
+  /* ==================================================================
+     강사
+     ================================================================== */
+  var A = {
+    pin: '', entered: false, data: null, polling: false,
+    selectedId: null, distInit: false, lastDefaultSig: '', busy: false
+  };
+
+  function initAdmin() {
+    document.getElementById('studentApp').classList.add('hide');
+    document.getElementById('adminApp').classList.remove('hide');
+    renderQr();
+    var savedPin = '';
+    try { savedPin = sessionStorage.getItem(SS_PIN) || ''; } catch (e) {}
+    if (savedPin) {
+      document.getElementById('pinInput').value = savedPin;
+      adminEnterWithPin(savedPin, true).then(function (ok) {
+        if (!ok) showGate();
+      });
+    } else {
+      showGate();
+    }
+    setInterval(function () { if (!document.hidden && A.entered && !A.busy) refreshAdmin(); }, POLL_MS);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && A.entered) refreshAdmin(); });
+  }
+
+  function showGate() {
+    A.entered = false;
+    document.getElementById('pinGate').classList.remove('hide');
+    document.getElementById('adminBody').classList.add('hide');
+  }
+
+  async function adminEnterWithPin(pin, silent) {
+    var errEl = document.getElementById('pinErr');
+    if (!silent) errEl.textContent = '';
+    try {
+      var d = await rpc('bingo_admin_state', { p_pin: pin });
+      A.pin = pin;
+      A.entered = true;
+      try { sessionStorage.setItem(SS_PIN, pin); } catch (e) {}
+      document.getElementById('pinGate').classList.add('hide');
+      document.getElementById('adminBody').classList.remove('hide');
+      A.data = d;
+      renderAdmin();
+      setLive('aLive', true);
+      return true;
+    } catch (e) {
+      var code = String((e && (e.code || e.message)) || '');
+      if (code.indexOf('bad_pin') >= 0) {
+        A.pin = '';
+        try { sessionStorage.removeItem(SS_PIN); } catch (e2) {}
+        if (!silent) errEl.textContent = 'PIN이 맞지 않아요. 다시 입력해 주세요.';
+      } else if (!silent) {
+        errEl.textContent = '연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+      }
+      return false;
+    }
+  }
+
+  function tryPinFromInput() {
+    var pin = document.getElementById('pinInput').value.replace(/\s+/g, '');
+    if (!pin) { document.getElementById('pinErr').textContent = 'PIN을 입력해 주세요.'; return; }
+    var btn = document.getElementById('pinBtn');
+    btn.disabled = true;
+    adminEnterWithPin(pin, false).then(function () { btn.disabled = false; });
+  }
+
+  async function refreshAdmin() {
+    if (!A.entered || A.polling || A.busy) return;
+    A.polling = true;
+    try {
+      var d = await rpc('bingo_admin_state', { p_pin: A.pin });
+      A.data = d;
+      if (A.selectedId && !(d.players || []).some(function (p) { return p.id === A.selectedId; })) A.selectedId = null;
+      renderAdmin();
+      setLive('aLive', true);
+    } catch (e) {
+      var code = String((e && (e.code || e.message)) || '');
+      if (code.indexOf('bad_pin') >= 0) {
+        A.pin = '';
+        try { sessionStorage.removeItem(SS_PIN); } catch (e2) {}
+        showGate();
+        document.getElementById('pinErr').textContent = 'PIN이 바뀌었어요. 다시 입력해 주세요.';
+      } else {
+        setLive('aLive', false);
+      }
+    } finally {
+      A.polling = false;
+    }
+  }
+
+  function renderAdmin() {
+    var d = A.data;
+    if (!d) return;
+    var ps = d.players || [];
+    document.getElementById('statCount').innerHTML = '<b>' + d.count + '</b> / ' + d.max + '명';
+    document.getElementById('statCountNote').textContent = d.count >= d.max ? '정원 마감' : '참여 가능 ' + (d.max - d.count) + '명';
+    document.getElementById('statStamped').innerHTML = ps.filter(function (p) { return p.filled > 0; }).length + '<small>명</small>';
+    document.getElementById('statBingo').innerHTML = ps.filter(function (p) { return p.lines > 0; }).length + '<small>명</small>';
+
+    var html = '';
+    var prevScore = null, prevRank = 0;
+    for (var i = 0; i < ps.length; i++) {
+      var p = ps[i];
+      var rank = (prevScore !== null && p.score === prevScore) ? prevRank : i + 1;
+      prevScore = p.score; prevRank = rank;
+      var rkCls = 'rk' + (rank <= 3 ? ' r' + rank : '');
+      html += '<button type="button" class="rank-row' + (p.id === A.selectedId ? ' sel' : '') + '" data-pid="' + p.id + '">' +
+        '<span class="' + rkCls + '">' + rank + '</span>' +
+        '<span class="nm">' + esc(p.name) + '</span>' +
+        '<span class="sc">' + p.score + '점</span>' +
+        '<span class="fl">' + p.filled + '칸</span>' +
+        '<span class="ln">' + p.lines + '줄</span>' +
+      '</button>';
+    }
+    document.getElementById('rankList').innerHTML = html ||
+      '<p class="empty">아직 입장한 참가자가 없어요.<br>참여자에게 QR코드나 주소를 안내해 주세요.</p>';
+    document.getElementById('rankCount').textContent = '(' + ps.length + '명)';
+
+    var defItems = d.default_items || [];
+    document.getElementById('distStatus').innerHTML = defItems.length
+      ? '현재 배포된 기본 항목 <b>' + defItems.length + '개</b> · 이 항목으로 새로 입장하는 사람도 시작해요.'
+      : '아직 배포된 기본 항목이 없어요. 아래에 25개 항목을 적어 전체에 배포해 보세요.';
+    var sig = JSON.stringify(defItems);
+    var ta = document.getElementById('distInput');
+    if (!A.distInit) {
+      A.distInit = true;
+      A.lastDefaultSig = sig;
+      ta.value = defItems.join('\n');
+      updateDistCount();
+    } else if (sig !== A.lastDefaultSig) {
+      A.lastDefaultSig = sig;
+      if (document.activeElement !== ta) {
+        ta.value = defItems.join('\n');
+        updateDistCount();
+      }
+    }
+    renderDetail();
+  }
+
+  function renderDetail() {
+    var box = document.getElementById('detailCard');
+    var d = A.data;
+    var p = null;
+    if (d && A.selectedId) {
+      p = (d.players || []).filter(function (x) { return x.id === A.selectedId; })[0] || null;
+    }
+    if (!p) {
+      box.innerHTML =
+        '<div class="row" style="justify-content:space-between">' +
+          '<p class="label" style="margin:0">참가자 상세 · 적은 다른 사람 이름</p>' +
+        '</div>' +
+        '<p class="empty">순위표에서 참가자를 선택하면<br>그 사람이 5×5 각 칸에 어떤 <b>다른 사람 이름</b>을 적었는지<br>한눈에 볼 수 있어요.</p>';
+      return;
+    }
+    var html =
+      '<div class="detail-head">' +
+        '<div style="min-width:0"><p class="label" style="margin:0">선택한 참가자</p>' +
+        '<div class="detail-name">' + esc(p.name) + '</div></div>' +
+        '<button type="button" class="btn sm ghost" data-act="close-detail">닫기</button>' +
+      '</div>' +
+      '<div class="strip" style="margin:9px 0 10px">' +
+        '<span class="tag navy">총점 <b>' + p.score + '</b>점</span>' +
+        '<span class="tag teal">도장 <b>' + p.filled + '</b>칸</span>' +
+        '<span class="tag gold">빙고 <b>' + p.lines + '</b>줄</span>' +
+      '</div>' +
+      '<div class="dgrid">';
+    for (var i = 0; i < 25; i++) {
+      var item = p.items[i] || '';
+      var mark = p.marks[i] || '';
+      var cls = 'dcell' + (mark ? ' stamped' : '') + (!item ? ' empty' : '');
+      html += '<div class="' + cls + '">' +
+        '<span class="di">' + (i + 1) + '</span>' +
+        '<span class="dt">' + (item ? esc(item) : '빈 칸') + '</span>' +
+        (mark ? '<span class="dm" title="' + esc(mark) + '">✓ ' + esc(mark) + '</span>'
+              : '<span class="dm none">—</span>') +
+      '</div>';
+    }
+    html += '</div>';
+    var rows = [];
+    for (var j = 0; j < 25; j++) {
+      if (p.marks[j]) {
+        rows.push('<div class="drow">' +
+          '<span class="dn">' + (j + 1) + '번 칸</span>' +
+          '<span class="di2">' + esc(p.items[j] || '빈 칸') + '</span>' +
+          '<span class="dm2">' + esc(p.marks[j]) + '</span>' +
+        '</div>');
+      }
+    }
+    html += '<p class="label" style="margin:14px 0 7px">적은 다른 사람 이름 목록 <span class="tiny" style="font-weight:700">· ' + rows.length + '개</span></p>';
+    html += rows.length ? '<div class="dlist">' + rows.join('') + '</div>'
+                        : '<p class="empty">아직 다른 사람 이름을 적지 않았어요.</p>';
+    box.innerHTML = html;
+  }
+
+  function updateDistCount() {
+    var items = parseItems(document.getElementById('distInput').value);
+    var el = document.getElementById('distCount');
+    el.classList.remove('ok', 'over');
+    if (items.length === 0) {
+      el.textContent = '아직 입력된 항목이 없어요';
+    } else if (items.length < 25) {
+      el.textContent = items.length + ' / 25개 인식 · 빈 칸 ' + (25 - items.length) + '개는 참가자가 직접 채울 수 있어요';
+      el.classList.add('ok');
+    } else if (items.length === 25) {
+      el.textContent = '25 / 25개 인식 · 딱 좋아요!';
+      el.classList.add('ok');
+    } else {
+      el.textContent = items.length + '개 인식 · 25개를 넘어요 (' + (items.length - 25) + '개 줄여 주세요)';
+      el.classList.add('over');
+    }
+  }
+
+  function askDistribute() {
+    var items = parseItems(document.getElementById('distInput').value).map(function (x) { return x.slice(0, 60); });
+    if (!items.length) { toast('배포할 항목을 입력해 주세요'); return; }
+    if (items.length > 25) { toast('25개까지만 배포할 수 있어요 (지금 ' + items.length + '개)'); return; }
+    var ps = (A.data && A.data.players) || [];
+    var body = '총 <b>' + items.length + '개</b> 항목을 배포합니다.<br>' +
+      (ps.length
+        ? '참가자 <b>' + ps.length + '명</b>의 판 내용이 이 항목으로 바뀌고, 기존 <b>도장·점수는 초기화</b>됩니다.<br>'
+        : '아직 참가자가 없어요. 기본 항목으로 저장되어 새로 입장하는 사람의 판에 자동으로 들어갑니다.<br>') +
+      '새로 입장하는 사람도 이 항목으로 시작합니다.' +
+      (items.length < 25 ? '<br><span style="color:#8a6400; font-weight:800">빈 칸 ' + (25 - items.length) + '개는 참가자가 직접 채울 수 있어요.</span>' : '');
+    showConfirm({
+      title: '전체에 배포할까요?',
+      body: body,
+      buttons: [
+        { label: '전체에 배포', cls: 'gold', onClick: function () { doDistribute(items); } },
+        { label: '취소', cls: 'ghost', onClick: function () {} }
+      ]
+    });
+  }
+
+  async function doDistribute(items) {
+    if (A.busy) return;
+    A.busy = true;
+    try {
+      var r = await rpc('bingo_admin_distribute', { p_pin: A.pin, p_items: items });
+      toast('배포 완료 · 참가자 ' + r.updated + '명에게 적용했어요');
+    } catch (e) {
+      var code = String((e && (e.code || e.message)) || '');
+      if (code.indexOf('bad_pin') >= 0) toast('PIN이 아닙니다');
+      else if (code.indexOf('too_many_items') >= 0) toast('25개까지만 배포할 수 있어요');
+      else toast('배포하지 못했어요. 다시 시도해 주세요');
+    } finally {
+      A.busy = false;
+    }
+    refreshAdmin();
+  }
+
+  function askReset() {
+    var ps = (A.data && A.data.players) || [];
+    showConfirm({
+      title: '초기화 선택',
+      vertical: true,
+      body: '무엇을 지울까요?<br><br><b>도장·점수만 초기화</b> — 참가자 ' + ps.length + '명의 이름과 판 내용(항목)은 그대로 두고, 모든 도장·점수만 지웁니다.<br><br><b>전체 초기화</b> — 참가자·판·도장·배포한 기본 항목까지 모두 지워 처음 상태로 돌립니다.',
+      buttons: [
+        { label: '도장·점수만 초기화', cls: 'ghost', onClick: function () { doReset('marks'); } },
+        { label: '전체 초기화', cls: 'danger-solid', onClick: function () { doReset('all'); } },
+        { label: '취소', cls: 'ghost', onClick: function () {} }
+      ]
+    });
+  }
+
+  async function doReset(mode) {
+    if (A.busy) return;
+    A.busy = true;
+    try {
+      var r = await rpc('bingo_admin_reset', { p_pin: A.pin, p_mode: mode });
+      toast(mode === 'all'
+        ? ('전체 초기화했습니다 · 참가자 ' + r.deleted + '명 삭제')
+        : ('도장·점수를 초기화했습니다 · ' + r.affected + '명'));
+      A.selectedId = null;
+    } catch (e) {
+      toast('초기화하지 못했어요. 다시 시도해 주세요');
+    } finally {
+      A.busy = false;
+    }
+    refreshAdmin();
+  }
+
+  /* ---------- QR · 복사 · 저장 ---------- */
+  function renderQr() {
+    var url = location.origin + location.pathname;
+    var el = document.getElementById('joinUrlText');
+    if (el) el.textContent = url;
+    var box = document.getElementById('qrBox');
+    if (!box) return;
+    if (window.qrcode) {
+      try {
+        var qr = window.qrcode(0, 'M');
+        qr.addData(url);
+        qr.make();
+        box.innerHTML = qr.createSvgTag({ cellSize: 5, margin: 1, scalable: true });
+      } catch (e) {
+        box.innerHTML = '<p class="tiny" style="word-break:break-all">' + esc(url) + '</p>';
+      }
+    } else {
+      box.innerHTML = '<p class="tiny">QR 라이브러리를 불러오지 못했어요.<br>' + esc(url) + '</p>';
+    }
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text) {
+    var done = function () { toast('주소를 복사했어요'); };
+    var fail = function () { toast('복사하지 못했어요. 주소를 길게 눌러 복사해 주세요'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { if (fallbackCopy(text)) done(); else fail(); });
+    } else if (fallbackCopy(text)) done();
+    else fail();
+  }
+  function downloadBlob(filename, blob) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+  function svgToPng(svgEl, filename) {
+    var svgText = new XMLSerializer().serializeToString(svgEl);
+    var img = new Image();
+    var blob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    img.onload = function () {
+      var size = 1000;
+      var canvas = document.createElement('canvas');
+      canvas.width = size; canvas.height = size;
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, size, size);
+      ctx.drawImage(img, 0, 0, size, size);
+      URL.revokeObjectURL(url);
+      canvas.toBlob(function (b) { if (b) downloadBlob(filename, b); }, 'image/png');
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); toast('QR 이미지를 저장하지 못했어요'); };
+    img.src = url;
+  }
+
+  /* ------------------------------------------------------------------
+     이벤트 연결 · 시작
+     ------------------------------------------------------------------ */
+  function bindEvents() {
+    // 참여자
+    document.getElementById('joinBtn').addEventListener('click', doJoin);
+    bindEnter(document.getElementById('joinName'), doJoin);
+    document.getElementById('itemBtn').addEventListener('click', addItems);
+    document.getElementById('itemInput').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.isComposing) {
+        e.preventDefault(); addItems();
+      }
+    });
+    document.getElementById('swapToggle').addEventListener('click', function () {
+      setSwapModeUI(!S.swapMode);
+      if (S.swapMode) toast('바꿀 두 칸을 차례로 탭하세요');
+    });
+    document.getElementById('shuffleBtn').addEventListener('click', askShuffle);
+    document.getElementById('board').addEventListener('click', function (e) {
+      var cell = e.target.closest('.cell');
+      if (!cell) return;
+      var idx = Number(cell.getAttribute('data-idx'));
+      if (S.swapMode) onSwapTap(idx);
+      else openCellModal(idx);
+    });
+
+    // 강사
+    document.getElementById('pinBtn').addEventListener('click', tryPinFromInput);
+    bindEnter(document.getElementById('pinInput'), tryPinFromInput);
+    document.getElementById('rankList').addEventListener('click', function (e) {
+      var row = e.target.closest('.rank-row');
+      if (!row) return;
+      var pid = row.getAttribute('data-pid');
+      A.selectedId = (A.selectedId === pid) ? null : pid;
+      renderAdmin();
+      if (A.selectedId && window.innerWidth <= 900) {
+        var card = document.getElementById('detailCard');
+        if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+    document.getElementById('detailCard').addEventListener('click', function (e) {
+      if (e.target.closest('[data-act="close-detail"]')) { A.selectedId = null; renderAdmin(); }
+    });
+    document.getElementById('distInput').addEventListener('input', updateDistCount);
+    document.getElementById('distBtn').addEventListener('click', askDistribute);
+    document.getElementById('resetBtn').addEventListener('click', askReset);
+    document.getElementById('copyJoinUrl').addEventListener('click', function () {
+      copyText(location.origin + location.pathname);
+    });
+    document.getElementById('qrSave').addEventListener('click', function () {
+      var svgEl = document.querySelector('#qrBox svg');
+      if (!svgEl) { toast('QR 이미지를 만들지 못했어요'); return; }
+      svgToPng(svgEl, '네트워킹_빙고_QR.png');
+    });
+  }
+
+  function init() {
+    bindEvents();
+    if (isAdmin) initAdmin();
+    else showStudent();
+  }
+  init();
+})();
+</script>
+</body>
+</html>

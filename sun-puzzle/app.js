@@ -76,6 +76,80 @@
     return CFG.DEFAULT_GRID;
   }
   function totalPieces() { return App.pieces || CFG.PIECES; }
+  function hintAllowed() { return !!(App.room && App.room.allowHint === true); }
+
+  /* ------------------------------------------------------------------ 직소 조각 모양
+     · 칸 경계마다 +1(위/왼쪽 조각의 탭이 튀어나옴) 또는 -1(반대쪽 오목)을 결정적으로 배정한다.
+     · 안쪽 경계는 이웃한 두 조각이 같은 곡선을 서로 반대로 써서 정확히 맞물린다. 바깥 경계는 0(직선). */
+  function edgeSign(seed) {
+    var x = seed | 0;
+    x = Math.imul(x ^ (x >>> 16), 0x45d9f3b);
+    x = Math.imul(x ^ (x >>> 16), 0x45d9f3b);
+    x ^= x >>> 16;
+    return (x & 1) ? 1 : -1;
+  }
+  function jigsawEdgeTables(G) {
+    var v = [], h = [], r, c;
+    for (r = 0; r < G; r++) {
+      v[r] = [];
+      for (c = 0; c <= G; c++) {
+        v[r][c] = (c === 0 || c === G) ? 0 : edgeSign(G * 73856093 + r * 19349663 + c * 83492791);
+      }
+    }
+    for (r = 0; r <= G; r++) {
+      h[r] = [];
+      for (c = 0; c < G; c++) {
+        h[r][c] = (r === 0 || r === G) ? 0 : edgeSign(G * 389017 + r * 2971215073 + c * 49979687 + 17);
+      }
+    }
+    return { v: v, h: h };
+  }
+  function getJigsawTables(G) {
+    if (!App.jigCache || App.jigCache.G !== G) App.jigCache = { G: G, t: jigsawEdgeTables(G) };
+    return App.jigCache.t;
+  }
+  function pieceEdgesFor(pid, G, tables) {
+    var r = Math.floor(pid / G), c = pid % G;
+    return {
+      top: r === 0 ? 0 : -tables.h[r][c],
+      right: c === G - 1 ? 0 : tables.v[r][c + 1],
+      bottom: r === G - 1 ? 0 : tables.h[r + 1][c],
+      left: c === 0 ? 0 : -tables.v[r][c]
+    };
+  }
+  function f2(n) { return Math.round(n * 100) / 100; }
+  function jigsawEdgePath(parts, ax, ay, bx, by, outward, cellW, cellH) {
+    var dx = bx - ax, dy = by - ay, L = Math.sqrt(dx * dx + dy * dy);
+    if (!outward || !L) { parts.push('L' + f2(bx) + ' ' + f2(by)); return; }
+    var sgn = outward > 0 ? 1 : -1;
+    var ux = dx / L, uy = dy / L;
+    var nx = uy, ny = -ux; // 시계 방향 테두리의 바깥쪽 법선
+    var minCell = Math.min(cellW, cellH);
+    var d = Math.min(0.28 * minCell, 0.30 * L);
+    var head = Math.min(0.135 * L, d * 0.62);
+    var neck = Math.min(head * 0.55, Math.max(0.045 * L, head * 0.38));
+    var c = d - head;
+    var K = 0.5522847498;
+    function pt(t, n) {
+      var along = L / 2 + t, out = n * sgn;
+      return f2(ax + ux * along + nx * out) + ' ' + f2(ay + uy * along + ny * out);
+    }
+    parts.push('L' + pt(-neck, 0));
+    parts.push('C' + pt(-neck * 0.95, c * 0.55) + ' ' + pt(-head * 1.02, c * 0.35) + ' ' + pt(-head, c));
+    parts.push('C' + pt(-head, c + head * K) + ' ' + pt(-head * K, d) + ' ' + pt(0, d));
+    parts.push('C' + pt(head * K, d) + ' ' + pt(head, c + head * K) + ' ' + pt(head, c));
+    parts.push('C' + pt(head * 1.02, c * 0.35) + ' ' + pt(neck * 0.95, c * 0.55) + ' ' + pt(neck, 0));
+    parts.push('L' + f2(bx) + ' ' + f2(by));
+  }
+  function pieceShapePath(cellW, cellH, edges) {
+    var parts = ['M0 0'];
+    jigsawEdgePath(parts, 0, 0, cellW, 0, edges.top || 0, cellW, cellH);
+    jigsawEdgePath(parts, cellW, 0, cellW, cellH, edges.right || 0, cellW, cellH);
+    jigsawEdgePath(parts, cellW, cellH, 0, cellH, edges.bottom || 0, cellW, cellH);
+    jigsawEdgePath(parts, 0, cellH, 0, 0, edges.left || 0, cellW, cellH);
+    parts.push('Z');
+    return parts.join(' ');
+  }
   function uid() {
     if (window.crypto && window.crypto.randomUUID) { try { return window.crypto.randomUUID(); } catch (e) { } }
     return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
@@ -99,6 +173,7 @@
     homeGrid: 6,
     joinRefs: null, regionEls: null, pieceEls: null,
     playBound: false, allDone: false,
+    hintBusy: false, hintPendingUntil: 0, jigCache: null,
     ro: null
   };
   var P = (function () {
@@ -177,7 +252,7 @@
     gridSize = (gridSize === 4 || gridSize === 6) ? gridSize : CFG.DEFAULT_GRID;
     var body = {
       title: '[퍼즐] 뭉크의 태양 (' + teams + '조)',
-      description: JSON.stringify({ app: CFG.APP_TAG, teams: teams, gridSize: gridSize, piecesPerTeam: piecesOf(gridSize), createdAt: new Date().toISOString() }),
+      description: JSON.stringify({ app: CFG.APP_TAG, teams: teams, gridSize: gridSize, piecesPerTeam: piecesOf(gridSize), allowHint: false, createdAt: new Date().toISOString() }),
       layout: 'wall',
       theme: 'dark'
     };
@@ -194,7 +269,14 @@
       try { meta = JSON.parse(rows[0].description || '{}'); } catch (e) { }
       if (!meta || meta.app !== CFG.APP_TAG || !CFG.LAYOUTS[meta.teams]) throw new Error('NOT_FOUND');
       var gridSize = normalizeGrid(meta);
-      return { id: rows[0].id, title: rows[0].title || ('[퍼즐] 뭉크의 태양 (' + meta.teams + '조)'), teams: Number(meta.teams), gridSize: gridSize, pieces: piecesOf(gridSize), createdAt: meta.createdAt || rows[0].created_at };
+      return {
+        id: rows[0].id,
+        title: rows[0].title || ('[퍼즐] 뭉크의 태양 (' + meta.teams + '조)'),
+        teams: Number(meta.teams), gridSize: gridSize, pieces: piecesOf(gridSize),
+        allowHint: meta.allowHint === true,
+        meta: meta,
+        createdAt: meta.createdAt || rows[0].created_at
+      };
     });
   }
 
@@ -289,6 +371,101 @@
     });
   }
 
+  /* ------------------------------------------------------------------ 방 메타(원본 힌트 허용) 동기화 */
+  function applyRoomMeta(meta) {
+    if (!App.room || !meta || typeof meta !== 'object') return;
+    App.room.meta = meta;
+    var allow = meta.allowHint === true;
+    if (allow !== !!App.room.allowHint) {
+      App.room.allowHint = allow;
+      onHintPermissionChanged();
+      if (App.route === 'play') toast(allow ? '강사가 원본 힌트를 허용했어요.' : '강사가 원본 힌트를 잠갔어요.');
+    }
+  }
+  function mergeBoardRow(row) {
+    if (!App.room || !row || row.id !== App.room.id) return;
+    if (App.hintPendingUntil && Date.now() < App.hintPendingUntil) return;
+    var meta = null;
+    try { meta = JSON.parse(row.description || '{}'); } catch (e) { return; }
+    if (!meta || meta.app !== CFG.APP_TAG) return;
+    applyRoomMeta(meta);
+  }
+  function refreshRoomMeta() {
+    if (!App.room) return Promise.resolve();
+    return sbRest('boards?id=eq.' + encodeURIComponent(App.room.id) + '&select=id,description')
+      .then(function (rows) { if (rows && rows[0]) mergeBoardRow(rows[0]); })
+      .catch(function (e) { console.warn('refreshRoomMeta', e); });
+  }
+  function refreshAll() { return Promise.all([refreshCards(), refreshRoomMeta()]); }
+
+  function hintButtonLabel(allow) {
+    return allow ? '🔓 원본 힌트 허용 중 (클릭해 잠금)' : '🔒 원본 힌트 잠금 중 (클릭해 허용)';
+  }
+  function updateHintControls() {
+    var allow = hintAllowed();
+    ['#btnHostHint', '#btnProjHint'].forEach(function (sel) {
+      var b = $(sel); if (!b) return;
+      b.textContent = hintButtonLabel(allow);
+      b.classList.toggle('on', allow);
+      b.classList.toggle('locked', !allow);
+      b.setAttribute('aria-pressed', allow ? 'true' : 'false');
+    });
+    var state = $('#hostHintState');
+    if (state) { state.textContent = allow ? '허용 중' : '잠김'; state.classList.toggle('on', allow); }
+  }
+  function onHintPermissionChanged() {
+    updateHintControls();
+    if (App.route === 'play') syncPlayHintUI();
+  }
+  function setAllowHint(allow) {
+    if (!App.room || App.hintBusy) return Promise.resolve(false);
+    allow = !!allow;
+    var prev = hintAllowed();
+    if (prev === allow) return Promise.resolve(true);
+    App.hintBusy = true;
+    App.hintPendingUntil = Date.now() + 5000;
+    App.room.allowHint = allow;
+    if (App.room.meta) App.room.meta.allowHint = allow;
+    onHintPermissionChanged();
+    toast(allow ? '원본 힌트를 허용했어요.' : '원본 힌트를 잠갔어요.');
+    return sbRest('boards?id=eq.' + encodeURIComponent(App.room.id) + '&select=id,description')
+      .then(function (rows) {
+        if (!rows || !rows.length) throw new Error('room not found');
+        var latest = null;
+        try { latest = JSON.parse(rows[0].description || '{}'); } catch (e) { }
+        if (!latest || typeof latest !== 'object') latest = {};
+        var merged = Object.assign({}, latest, {
+          app: CFG.APP_TAG,
+          teams: Number(App.teams),
+          gridSize: App.gridSize,
+          piecesPerTeam: App.pieces,
+          allowHint: allow,
+          createdAt: latest.createdAt || (App.room.meta && App.room.meta.createdAt) || App.room.createdAt
+        });
+        return sbRest('boards?id=eq.' + encodeURIComponent(App.room.id), {
+          method: 'PATCH', headers: { 'Prefer': 'return=representation' }, body: JSON.stringify({ description: JSON.stringify(merged) })
+        }).then(function (out) {
+          var saved = merged;
+          if (out && out[0] && out[0].description) { try { saved = JSON.parse(out[0].description) || merged; } catch (e) { } }
+          App.room.meta = saved;
+          App.room.allowHint = saved.allowHint === true;
+          App.hintPendingUntil = Date.now() + 350;
+          App.hintBusy = false;
+          onHintPermissionChanged();
+          return App.room.allowHint === allow;
+        });
+      }).catch(function (e) {
+        console.warn('setAllowHint', e);
+        App.hintBusy = false;
+        App.hintPendingUntil = 0;
+        App.room.allowHint = prev;
+        if (App.room.meta) App.room.meta.allowHint = prev;
+        onHintPermissionChanged();
+        toast('힌트 설정을 저장하지 못했어요. 다시 시도해 주세요.');
+        return false;
+      });
+  }
+
   /* ------------------------------------------------------------------ realtime + polling */
   function loadScript(src) {
     return new Promise(function (res, rej) {
@@ -310,14 +487,16 @@
             if (payload && payload.eventType === 'DELETE') { refreshCards(); return; }
             if (payload && payload.new) mergeCardRow(payload.new);
           })
-          .on('postgres_changes', { event: '*', schema: 'public', table: 'boards', filter: 'id=eq.' + App.room.id }, function () { })
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'boards', filter: 'id=eq.' + App.room.id }, function (payload) {
+            if (payload && payload.eventType !== 'DELETE' && payload.new) mergeBoardRow(payload.new);
+          })
           .subscribe(function (status) { App.rtStatus = status; });
       } catch (e) { console.warn('realtime subscribe', e); }
     }).catch(function (e) { console.warn('realtime unavailable (polling only)', e); });
   }
   function startPolling() {
     if (App.pollTimer) clearInterval(App.pollTimer);
-    App.pollTimer = setInterval(function () { if (!document.hidden) refreshCards(); }, CFG.POLL_MS);
+    App.pollTimer = setInterval(function () { if (!document.hidden) refreshAll(); }, CFG.POLL_MS);
   }
 
   /* ------------------------------------------------------------------ 공통 파생 값 */
@@ -504,6 +683,8 @@
     $('#btnForceAll').addEventListener('click', function () { for (var i = 1; i <= App.teams; i++) hostForce(i, true); });
     $('#btnResetAll').addEventListener('click', function () { for (var i = 1; i <= App.teams; i++) hostForce(i, false); });
     $('#btnDeleteRoom').addEventListener('click', deleteRoom);
+    $('#btnHostHint').addEventListener('click', function () { setAllowHint(!hintAllowed()); });
+    updateHintControls();
     updateHostDynamic();
   }
   function updateHostDynamic() {
@@ -599,6 +780,57 @@
   function elapsedSec() { return play.completed ? play.elapsedSec : Math.max(0, Math.floor((Date.now() - play.startedAt) / 1000)); }
   function updatePlayTimer() { var el = $('#playTimer'); if (el) el.textContent = fmtTime(elapsedSec()); }
 
+  /* 원본 힌트: 강사가 허용한 동안에만 버튼이 열리고, 허용이 풀리면 열려 있던 창도 즉시 닫힌다. */
+  function setHintView(view) {
+    if (!play.region) return;
+    view = view === 'full' ? 'full' : 'region';
+    play.hintView = view;
+    var hv = $('#hintView'), img = $('#hintBigImg'), cap = $('#hintCap');
+    if (!hv || !img) return;
+    if (view === 'full') {
+      hv.style.aspectRatio = (CFG.IMG_W / CFG.IMG_H).toFixed(6);
+      img.style.cssText = 'position:absolute;display:block;max-width:none;width:100%;height:100%;left:0;top:0;object-fit:contain;';
+      img.alt = '에드바르 뭉크, 태양 전체 원본';
+      if (cap) cap.textContent = '에드바르 뭉크 《태양》 전체 그림입니다.';
+    } else {
+      hv.style.aspectRatio = ((play.region.w * CFG.IMG_W) / (play.region.h * CFG.IMG_H)).toFixed(6);
+      img.style.cssText = cropStyle(play.region);
+      img.alt = '우리 조 구역의 원본 그림';
+      if (cap) cap.textContent = '우리 조 구역의 원본 그림입니다.';
+    }
+    var br = $('#btnHintRegion'), bf = $('#btnHintFull');
+    if (br) { br.classList.toggle('on', view === 'region'); br.setAttribute('aria-selected', view === 'region' ? 'true' : 'false'); }
+    if (bf) { bf.classList.toggle('on', view === 'full'); bf.setAttribute('aria-selected', view === 'full' ? 'true' : 'false'); }
+  }
+  function syncPlayHintUI() {
+    var btn = $('#btnHint'); if (!btn) return;
+    var allowed = hintAllowed();
+    if (!allowed && play.hint) {
+      play.hint = false;
+      var m = $('#hintModal'); if (m) m.classList.add('hide');
+    }
+    btn.disabled = !allowed;
+    btn.classList.toggle('locked', !allowed);
+    btn.classList.toggle('on', allowed && !!play.hint);
+    btn.setAttribute('aria-disabled', allowed ? 'false' : 'true');
+    btn.setAttribute('aria-pressed', allowed && play.hint ? 'true' : 'false');
+    btn.setAttribute('title', allowed ? '' : '강사가 허용하면 원본 힌트를 볼 수 있어요.');
+    var sp = btn.querySelector('span');
+    if (sp) sp.textContent = !allowed ? '🔒 원본 힌트 (강사 허용 시)' : (play.hint ? '원본 힌트 닫기' : '원본 힌트 보기');
+  }
+  function openHintModal() {
+    if (!hintAllowed()) return;
+    play.hint = true;
+    setHintView(play.hintView || 'region');
+    var m = $('#hintModal'); if (m) m.classList.remove('hide');
+    syncPlayHintUI();
+  }
+  function closeHintModal() {
+    play.hint = false;
+    var m = $('#hintModal'); if (m) m.classList.add('hide');
+    syncPlayHintUI();
+  }
+
   function initPlay() {
     App.team = parseInt(P.team, 10);
     play.team = App.team;
@@ -636,7 +868,7 @@
       play.startedAt = Date.now();
       play.completed = false; play.elapsedSec = 0;
     }
-    play.sel = null; play.hint = false;
+    play.sel = null; play.hint = false; play.hintView = 'region';
 
     var s = App.states[play.team];
     if (s && s.completed && !play.completed) {
@@ -645,6 +877,7 @@
     }
 
     bindPlayHandlers();
+    syncPlayHintUI();
     renderBoard();
     updatePlayTimer();
     clearInterval(play.timer);
@@ -658,20 +891,49 @@
     }
   }
 
+  var SVG_NS = 'http://www.w3.org/2000/svg';
   function buildBoardDOM(board, region) {
     board.innerHTML = '';
     var grid = document.createElement('div'); grid.className = 'boardgrid';
-    grid.style.setProperty('--grid', String(App.gridSize));
     for (var i = 0; i < App.pieces; i++) {
       var el = document.createElement('div'); el.className = 'piece'; el.dataset.slot = i;
-      var img = document.createElement('img'); img.src = CFG.IMG; img.alt = ''; img.draggable = false;
-      el.appendChild(img);
+      var svg = document.createElementNS(SVG_NS, 'svg');
+      svg.setAttribute('class', 'psvg');
+      svg.setAttribute('preserveAspectRatio', 'none');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('focusable', 'false');
+      var defs = document.createElementNS(SVG_NS, 'defs');
+      var cp = document.createElementNS(SVG_NS, 'clipPath');
+      cp.setAttribute('id', 'sunclip-' + i);
+      cp.setAttribute('clipPathUnits', 'userSpaceOnUse');
+      var cpath = document.createElementNS(SVG_NS, 'path'); cpath.setAttribute('class', 'clip-path');
+      cp.appendChild(cpath); defs.appendChild(cp); svg.appendChild(defs);
+      var base = document.createElementNS(SVG_NS, 'path');
+      base.setAttribute('class', 'base'); base.setAttribute('fill', '#1b1209'); base.setAttribute('pointer-events', 'none');
+      svg.appendChild(base);
+      var img = document.createElementNS(SVG_NS, 'image');
+      img.setAttribute('class', 'pimg');
+      img.setAttribute('href', CFG.IMG);
+      img.setAttribute('preserveAspectRatio', 'none');
+      img.setAttribute('pointer-events', 'none');
+      img.setAttribute('clip-path', 'url(#sunclip-' + i + ')');
+      svg.appendChild(img);
+      var outline = document.createElementNS(SVG_NS, 'path');
+      outline.setAttribute('class', 'outline'); outline.setAttribute('pointer-events', 'none');
+      svg.appendChild(outline);
+      var hit = document.createElementNS(SVG_NS, 'path');
+      hit.setAttribute('class', 'hit'); hit.setAttribute('pointer-events', 'all');
+      svg.appendChild(hit);
+      el.appendChild(svg);
       grid.appendChild(el);
     }
-    var hint = document.createElement('img'); hint.id = 'hintImg'; hint.className = 'hintimg'; hint.src = CFG.IMG; hint.alt = '에드바르 뭉크, 태양 원본'; hint.draggable = false;
-    hint.style.cssText = cropStyle(region);
-    grid.appendChild(hint);
     board.appendChild(grid);
+    var compWrap = document.createElement('div'); compWrap.className = 'completewrap';
+    var comp = document.createElement('img');
+    comp.id = 'completeImg'; comp.className = 'completeimg';
+    comp.src = CFG.IMG; comp.alt = ''; comp.draggable = false;
+    comp.style.cssText = cropStyle(region);
+    compWrap.appendChild(comp); board.appendChild(compWrap);
     App.pieceEls = $$('.piece', grid);
     App.boardGrid = grid;
   }
@@ -679,19 +941,43 @@
   function renderBoard() {
     var els = App.pieceEls; if (!els) return;
     var region = play.region; if (!region) return;
-    var board = $('#board');
+    var board = $('#board'); if (!board) return;
     var bw = board.clientWidth, bh = board.clientHeight;
+    if (!bw || !bh) return;
     var solved = 0;
-    // 전체 그림을 구역 크기에 맞춰 확대한 픽셀 크기 (조각 상자 기준으로 위치를 계산)
-    var fullW = bw / region.w, fullH = bh / region.h;
     var G = App.gridSize || CFG.GRID, total = totalPieces();
+    var cellW = bw / G, cellH = bh / G;
+    var pad = Math.ceil(0.30 * Math.min(cellW, cellH) + 2);
+    var boxW = cellW + pad * 2, boxH = cellH + pad * 2;
+    var tables = getJigsawTables(G);
+    // 전체 그림을 이 조 구역 크기에 맞춰 확대한 픽셀 크기
+    var imgW = bw / region.w, imgH = bh / region.h;
     for (var i = 0; i < total; i++) {
       var el = els[i], pid = play.order[i];
-      var r = Math.floor(pid / G), c = pid % G;
-      var img = el.firstElementChild;
-      img.style.width = fullW + 'px'; img.style.height = fullH + 'px';
-      img.style.left = (-(region.x * fullW + c * (region.w / G) * fullW)) + 'px';
-      img.style.top = (-(region.y * fullH + r * (region.h / G) * fullH)) + 'px';
+      var slotR = Math.floor(i / G), slotC = i % G;
+      el.style.left = (slotC * cellW) + 'px';
+      el.style.top = (slotR * cellH) + 'px';
+      el.style.width = cellW + 'px';
+      el.style.height = cellH + 'px';
+      var svg = el.firstElementChild;
+      if (svg) {
+        svg.setAttribute('viewBox', (-pad) + ' ' + (-pad) + ' ' + f2(boxW) + ' ' + f2(boxH));
+        svg.style.left = (-pad) + 'px'; svg.style.top = (-pad) + 'px';
+        svg.style.width = f2(boxW) + 'px'; svg.style.height = f2(boxH) + 'px';
+        // 조각 모양은 조각 고유의 원래 위치(pid)를 따른다 → 모양 자체가 힌트가 된다
+        var d = pieceShapePath(cellW, cellH, pieceEdgesFor(pid, G, tables));
+        ['clip-path', 'base', 'outline', 'hit'].forEach(function (cls) {
+          var p = svg.querySelector('.' + cls); if (p) p.setAttribute('d', d);
+        });
+        var pr = Math.floor(pid / G), pc = pid % G;
+        var img = svg.querySelector('.pimg');
+        if (img) {
+          img.setAttribute('x', String(f2(-(region.x * imgW + pc * cellW))));
+          img.setAttribute('y', String(f2(-(region.y * imgH + pr * cellH))));
+          img.setAttribute('width', String(f2(imgW)));
+          img.setAttribute('height', String(f2(imgH)));
+        }
+      }
       var ok = (pid === i); if (ok) solved++;
       el.classList.toggle('correct', ok);
       el.classList.toggle('locked', ok && play.lock);
@@ -700,7 +986,7 @@
     play.solved = solved;
     var ps = $('#playSolved'); if (ps) ps.textContent = solved;
     var pb = $('#playBar'); if (pb) pb.style.width = (solved / total * 100) + '%';
-    var b = $('#board'); if (b) b.classList.toggle('hinting', !!play.hint);
+    board.classList.toggle('is-complete', !!play.completed || solved === total);
   }
   function renderSelOnly() {
     var els = App.pieceEls; if (!els) return;
@@ -799,13 +1085,14 @@
     window.addEventListener('pointerup', onBoardPointerUp);
     window.addEventListener('pointercancel', onBoardPointerCancel);
     $('#btnHint').addEventListener('click', function () {
-      play.hint = !play.hint;
-      var b = $('#btnHint');
-      b.classList.toggle('on', play.hint);
-      b.setAttribute('aria-pressed', play.hint ? 'true' : 'false');
-      var sp = b.querySelector('span'); if (sp) sp.textContent = play.hint ? '원본 힌트 끄기' : '원본 힌트 보기';
-      var bd = $('#board'); if (bd) bd.classList.toggle('hinting', play.hint);
+      if (!hintAllowed()) { toast('강사가 허용하면 원본 힌트를 볼 수 있어요.'); return; }
+      if (play.hint) closeHintModal(); else openHintModal();
     });
+    var hc = $('#btnHintClose'); if (hc) hc.addEventListener('click', closeHintModal);
+    var hb = $('#hintBackdrop'); if (hb) hb.addEventListener('click', closeHintModal);
+    var hr = $('#btnHintRegion'); if (hr) hr.addEventListener('click', function () { setHintView('region'); });
+    var hf = $('#btnHintFull'); if (hf) hf.addEventListener('click', function () { setHintView('full'); });
+    window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && play.hint) closeHintModal(); });
     $('#chkLock').addEventListener('change', function (e) {
       play.lock = !!e.target.checked;
       try { localStorage.setItem(STORE.LOCK, play.lock ? '1' : '0'); } catch (err) { }
@@ -928,9 +1215,12 @@
     buildProjectorDOM();
     var pm0 = $('#projMsg'); if (pm0) pm0.textContent = finaleMsg();
     App.allDone = false;
+    updateHintControls();
     updateProjector();
     fitCanvas();
     $('#btnFullscreen').addEventListener('click', toggleFullscreen);
+    var pjHint = $('#btnProjHint');
+    if (pjHint) pjHint.addEventListener('click', function () { setAllowHint(!hintAllowed()); });
     document.addEventListener('fullscreenchange', function () { updateFsLabel(); setTimeout(fitCanvas, 80); setTimeout(fitCanvas, 300); });
     document.addEventListener('webkitfullscreenchange', function () { updateFsLabel(); setTimeout(fitCanvas, 80); });
     window.addEventListener('resize', fitCanvas);
@@ -1016,7 +1306,7 @@
       else { show('join'); initJoin(); }
       startRealtime();
       startPolling();
-      document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshCards(); });
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshAll(); });
     }).catch(function (e) {
       console.warn(e);
       showError('방을 찾을 수 없어요', 'QR 코드나 링크가 만료되었거나 잘못되었어요. 강사에게 새 QR을 요청해 주세요.');
@@ -1031,6 +1321,8 @@
     regionsFor: regionsFor, layoutName: layoutName, cropStyle: cropStyle,
     buildUrl: buildUrl, refreshCards: refreshCards, pushTeamState: pushTeamState,
     makePayload: makePayload, identity: identity, shuffled: shuffled,
-    piecesOf: piecesOf, normalizeGrid: normalizeGrid, loadRoom: loadRoom, createRoom: createRoom
+    piecesOf: piecesOf, normalizeGrid: normalizeGrid, loadRoom: loadRoom, createRoom: createRoom,
+    hintAllowed: hintAllowed, setAllowHint: setAllowHint, setHintView: setHintView,
+    jigsawEdgeTables: jigsawEdgeTables, pieceEdgesFor: pieceEdgesFor, pieceShapePath: pieceShapePath
   };
 })();

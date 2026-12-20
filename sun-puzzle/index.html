@@ -96,6 +96,25 @@
   </div>
   <p class="playhint"><b>조각 탭 → 다른 조각 탭</b>으로 자리를 바꾸거나, <b>끌어서</b> 놓으세요.</p>
 
+  <div id="hintModal" class="hintmodal hide" role="dialog" aria-modal="true" aria-labelledby="hintModalTitle">
+    <div class="hintbackdrop" id="hintBackdrop"></div>
+    <div class="hintpanel">
+      <div class="hintpanelhead">
+        <div>
+          <span class="hintkicker">강사 허용 중</span>
+          <h2 id="hintModalTitle">원본 그림 힌트</h2>
+        </div>
+        <button id="btnHintClose" class="roundbtn" type="button" aria-label="힌트 닫기">✕</button>
+      </div>
+      <div class="hintview" id="hintView"><img id="hintBigImg" src="the-sun.jpg" alt="에드바르 뭉크, 태양 원본" draggable="false"></div>
+      <div class="hinttabs" role="tablist" aria-label="힌트 보기 범위">
+        <button class="hinttab on" id="btnHintRegion" type="button" role="tab" aria-selected="true">우리 조 구역</button>
+        <button class="hinttab" id="btnHintFull" type="button" role="tab" aria-selected="false">전체 그림</button>
+      </div>
+      <p class="hintcap" id="hintCap">우리 조 구역의 원본 그림입니다.</p>
+    </div>
+  </div>
+
   <div id="celebrate" class="celebrate hide" role="dialog" aria-modal="true">
     <div class="confetti" id="confetti"></div>
     <div class="celebox">
@@ -131,6 +150,11 @@
         <button id="btnCopy2" class="btn ghost" type="button">참여 링크 복사</button>
       </div>
     </div>
+    <div class="card hintcard">
+      <div class="sec-head"><h2>원본 힌트 제어</h2><span class="hintstate" id="hostHintState">잠김</span></div>
+      <p class="tiny hintdesc">참여자 화면의 <b>원본 힌트 보기</b>는 강사가 허용할 때만 열립니다. 방을 만들면 기본은 <b>잠금</b>입니다.</p>
+      <button id="btnHostHint" class="btn hinttoggle locked" type="button" aria-pressed="false">🔒 원본 힌트 잠금 중 (클릭해 허용)</button>
+    </div>
     <div class="card">
       <div class="sec-head"><h2>조별 진행 현황</h2><span class="countpill" id="hostSummary">완성 0 / 6조</span></div>
       <div id="hostTeams" class="hlist"></div>
@@ -163,6 +187,7 @@
     <div class="grow"></div>
     <div class="proj-dots" id="projDots" aria-hidden="true"></div>
     <div class="proj-count" id="projCount">완성 0 / 6조</div>
+    <button class="proj-hint locked" id="btnProjHint" type="button" aria-pressed="false">🔒 원본 힌트 잠금 중 (클릭해 허용)</button>
     <a class="proj-mini" id="projHostLink" href="#" title="강사 화면으로">강사 화면</a>
     <button class="proj-full" id="btnFullscreen" type="button">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>

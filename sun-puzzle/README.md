@@ -13,8 +13,8 @@
 | 홈(강사) | `/sun-puzzle/` | 조 개수(4~10조) · 조당 조각 수(16조각 4×4 쉬움 / 36조각 6×6 보통) 선택 → 방 만들기, 최근 방·링크로 열기 |
 | 강사 화면 | `?room=<id>&mode=host` | 참여 QR·링크, 조별 진행 현황, 빔 화면 열기, 테스트(강제 완성/초기화), 방 삭제 |
 | 참여자 조 선택 | `?room=<id>` | QR로 들어오는 첫 화면. 1~N조 중 자기 조 선택 |
-| 참여자 퍼즐 | `?room=<id>&team=<n>` | 그 조 구역의 4×4 = 16조각 또는 6×6 = 36조각 퍼즐 (탭-투-스왑 · 드래그, 힌트, 잠금) |
-| 빔 프로젝터 | `?room=<id>&mode=projector` | 다크 갤러리 프레임 전체 화면, 완성된 조 구역이 원화로 채워지고 전 조 완성 시 피날레 + 작품 배너 |
+| 참여자 퍼즐 | `?room=<id>&team=<n>` | 그 조 구역의 4×4 = 16조각 또는 6×6 = 36조각 직소 퍼즐 (조각 모양이 원래 위치를 따르는 탭·오목 SVG 클립, 탭-투-스왑 · 드래그, 잠금, 강사 허용 시에만 열리는 원본 힌트) |
+| 빔 프로젝터 | `?room=<id>&mode=projector` | 다크 갤러리 프레임 전체 화면, 완성된 조 구역이 원화로 채워지고 전 조 완성 시 피날레 + 작품 배너. 상단에서 원본 힌트 허용/잠금 토글 가능 |
 
 ## 조 분할 (조당 16조각 = 4×4 또는 36조각 = 6×6)
 
@@ -32,8 +32,9 @@
 
 ## 데이터 구조
 
-- `boards`: `title: "[퍼즐] 뭉크의 태양 (N조)"`, `description: {app:'sun-puzzle', teams:N, gridSize:4|6, piecesPerTeam:16|36, createdAt}`, `layout:'wall'`, `theme:'dark'`
+- `boards`: `title: "[퍼즐] 뭉크의 태양 (N조)"`, `description: {app:'sun-puzzle', teams:N, gridSize:4|6, piecesPerTeam:16|36, allowHint:false|true, createdAt}`, `layout:'wall'`, `theme:'dark'`
   - `gridSize`/`piecesPerTeam`이 없는 기존 방은 6×6 = 36조각으로 동작한다.
+  - `allowHint`가 없는 기존 방은 `false`(잠금)로 동작한다. 강사 화면·빔 화면의 토글이 `boards.description`을 최신 내용에 합쳐 PATCH하며, 참여자 화면은 Realtime + 2.5초 폴링으로 허용 상태를 따라간다. 허용이 풀리면 열려 있던 원본 힌트 창도 즉시 닫힌다.
 - `cards` (1조 1행): `board_id`, `author: "team-N"`, `title: {team, solved, total:16|36, completed, elapsedSec}`
   - 같은 `board_id` + `author`가 있으면 PATCH, 없으면 POST
 - 로컬 진행 저장: `localStorage` 키 `sunpuzzle:v2:<roomId>:g<gridSize>:t<team>` (업데이트 전 36조각 방의 `sunpuzzle:v1:<roomId>:t<team>` 키는 읽기만 호환)

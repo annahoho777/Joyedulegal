@@ -14,21 +14,24 @@
    - 정답 조가 없으면 → 출제조에 차수 점수 (1차 +1, 2차 +2, 3차 +3, 2라운드는 ×2)
 5. 힌트가 **95% 이상**이면 "힌트 자동 종료"로 결과 공개 단계로 넘어갑니다.
 
-## 유사도 계산 방식
-- 한국어 단어 40,000개 × 64차원 임베딩(`vocab.txt`, `vecs.bin`, 2.9MB)을 휴대폰에서 직접 계산합니다.
-  - 원본: fastText Wikipedia 한국어 벡터(300차원) → 평균 중심화 → 고정 랜덤투영 64차원 → int8 양자화
-  - 추가 API나 유료 키가 필요 없습니다. 처음 한 번만 내려받고 이후에는 캐시됩니다.
-- 코사인 유사도를 0~100%로 보정하고, 한 단어가 다른 단어를 포함하면(예: 나무/소나무) 82~96%를 보장합니다.
-- 사전에 없는 단어는 자모 2-gram 유사도로 대체 계산합니다.
+## 유사도 계산 방식 (2026-12-20 AI 엔진 교체)
+- 기본: Supabase Edge Function **`hidden-word-sim`** (`supabase/functions/hidden-word-sim/index.ts`)이 정답·힌트 두 단어를 Google Gemini(`gemini-3.5-flash-lite`, 한도 시 `gemini-3.1-flash-lite`)에게 보내 의미 유사도를 0~99.9%로 평가받습니다.
+  - 한글·한자어(이중어)·영어·외래어·동의어·반의어·상하위어·다의어를 문맥으로 판단합니다. 예: `나무↔가지` 약 75%, `태양↔sun` 98%, `가옥↔집` 98%, `겨울↔여름` 85%, `나무↔컴퓨터` 10%.
+  - 대소문자·띄어쓰기만 다른 같은 단어는 서버에서 바로 `100%`.
+  - Edge Function 환경 변수 `GEMINI_API_KEY` 필요(앱 코드에는 키 없음). 로그인 없이 호출(`verify_jwt=false`), IP당 분당 120회 제한, 결과는 12시간 메모리 캐시·브라우저 7일 캐시.
+  - 응답 형식: `{ "pct": 75, "method": "ai" }` (정규화 일치 시 `method: "exact", pct: 100`)
+- 폴백: AI 호출이 타임아웃·오류·무료 한도(분당 15회)로 실패하면, 기존 오프라인 fastText 엔진(`sim.js`, 한국어 40,000단어 × 64차원)으로 자동 대체합니다.
 - 강사 화면에서 힌트의 %를 눌러 직접 수정할 수도 있습니다.
 
 ## 파일
 | 파일 | 설명 |
 |---|---|
 | `index.html` | 참가자·강사 화면 전체 (단일 파일) |
-| `sim.js` | 한국어 단어 유사도 엔진 |
+| `sim.js` | (오프라인 폴백용) 한국어 단어 유사도 엔진 |
 | `vocab.txt` / `vecs.bin` / `meta.json` | 단어 목록·임베딩·양자화 스케일 |
+| `../supabase/functions/hidden-word-sim/index.ts` | AI 유사도 Edge Function 소스 (Gemini 호출·캐시·폴백 프롬프트) |
 
 ## 데이터
-Supabase `joyedu-board`(`peurtezdswuigbydogum`)의 `hw_*` 테이블과 RPC만 사용합니다.
+Supabase `joyedu-board`(`peurtezdswuigbydogum`)의 `hw_*` 테이블과 RPC, 그리고 Edge Function `hidden-word-sim`을 사용합니다.
 테이블 직접 접근은 막혀 있고, 모든 읽기·쓰기는 함수로만 이뤄집니다. 강사 기능은 PIN(`1234`)으로 서버에서 확인합니다.
+Edge Function 비밀 값 `GEMINI_API_KEY`는 Supabase 프로젝트 secrets에 저장되어 있습니다.

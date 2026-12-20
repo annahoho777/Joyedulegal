@@ -413,6 +413,96 @@
     return (Math.round(p*10)/10).toFixed(1) + '%';
   }
 
+  /* ---------- AI 유사도 (Gemini Edge Function) ---------- */
+  var AI_URL = SB_URL + '/functions/v1/hidden-word-sim';
+  var AI_TTL_MS = 7 * 24 * 3600 * 1000;
+  var AIX = { cache:null, inflight:{}, mem:{} };
+  function aiLoad(){
+    if(AIX.cache) return AIX.cache;
+    try{ AIX.cache = JSON.parse(localStorage.getItem('hw_ai_sim') || '{}') || {}; }
+    catch(e){ AIX.cache = {}; }
+    return AIX.cache;
+  }
+  function aiKey(a, b){ return HWSim.normalize(a) + '|' + HWSim.normalize(b); }
+  function aiGet(a, b){
+    var k = aiKey(a, b);
+    if(AIX.mem[k] != null) return AIX.mem[k];
+    var c = aiLoad()[k];
+    if(c && typeof c.pct === 'number' && Date.now() - c.t < AI_TTL_MS){ AIX.mem[k] = c.pct; return c.pct; }
+    return null;
+  }
+  function aiPut(a, b, pct, method){
+    var k = aiKey(a, b);
+    AIX.mem[k] = pct;
+    var c = aiLoad();
+    c[k] = { pct:pct, m:method || 'ai', t:Date.now() };
+    try{ localStorage.setItem('hw_ai_sim', JSON.stringify(c)); }
+    catch(e){
+      /* 저장 공간이 부족하면 캐시의 절반만 남긴다 */
+      try{
+        var keys = Object.keys(c);
+        var half = {};
+        keys.slice(Math.floor(keys.length / 2)).forEach(function(x){ half[x] = c[x]; });
+        AIX.cache = half; localStorage.setItem('hw_ai_sim', JSON.stringify(half));
+      }catch(e2){}
+    }
+  }
+  function sleepMs(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+  /* AI 유사도 호출. 실패하면 null 반환(호출부에서 오프라인 엔진으로 대체) */
+  async function aiSim(wordA, wordB, timeoutMs){
+    var na = HWSim.normalize(wordA), nb = HWSim.normalize(wordB);
+    if(!na || !nb) return null;
+    if(na === nb) return { pct:100, method:'exact' };
+    var k = na + '|' + nb;
+    var cached = aiGet(wordA, wordB);
+    if(cached != null) return { pct:cached, method:'ai', cached:true };
+    if(AIX.inflight[k]) return AIX.inflight[k];
+    var p = (async function(){
+      for(var attempt = 0; attempt < 2; attempt++){
+        var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, timeoutMs || 12000) : null;
+        try{
+          var headers = { 'Content-Type':'application/json', 'apikey':SB_KEY };
+          if(SB_KEY) headers['Authorization'] = 'Bearer ' + SB_KEY;
+          var res = await fetch(AI_URL, {
+            method:'POST', headers:headers,
+            body: JSON.stringify({ wordA:wordA, wordB:wordB }),
+            signal: ctrl ? ctrl.signal : undefined
+          });
+          var text = await res.text();
+          var data = null; try{ data = text ? JSON.parse(text) : null; }catch(e){}
+          if(res.ok && data && typeof data.pct === 'number' && isFinite(data.pct)){
+            var pct = Math.max(0, Math.min(99.9, data.pct));
+            aiPut(wordA, wordB, pct, data.method || 'ai');
+            return { pct:pct, method:data.method || 'ai' };
+          }
+          if((res.status === 429 || res.status >= 500) && attempt === 0){ await sleepMs(1500); continue; }
+          return null;
+        }catch(e){
+          /* 타임아웃·네트워크 오류는 재시도해도 오래 걸리므로 바로 오프라인 대체로 넘긴다 */
+          return null;
+        }finally{
+          if(timer) clearTimeout(timer);
+        }
+      }
+      return null;
+    })();
+    AIX.inflight[k] = p;
+    try{ return await p; } finally{ delete AIX.inflight[k]; }
+  }
+
+  /* AI 우선, 실패 시 오프라인 HWSim 엔진으로 폴백 */
+  async function simBest(wordA, wordB){
+    var ai = await aiSim(wordA, wordB);
+    if(ai && typeof ai.pct === 'number') return { pct:ai.pct, method:ai.method || 'ai' };
+    if(window.HWSim && HWSim.ready()){
+      var r = HWSim.similarity(wordA, wordB);
+      return { pct:r.pct, method:'offline' };
+    }
+    return { pct:null, method:'none' };
+  }
+
   /* ================================================================== */
   /*  참여자                                                             */
   /* ================================================================== */
@@ -677,44 +767,93 @@
       var pv = h('div','preview','유사도를 계산하는 중…');
       card.appendChild(pv);
 
-      var enginePct = null;
-      function preview(){
-        var v = (hin.value||'').trim();
-        if(!v){ pv.innerHTML = '힌트 단어를 입력하면 <b>정답과의 유사도</b>가 자동으로 계산됩니다.'; enginePct=null; return; }
-        if(!window.HWSim || !HWSim.ready()){
-          pv.innerHTML = '유사도 엔진을 준비하는 중입니다… (잠시 후 다시 입력해 주세요)';
+      var previewSeq = 0, previewTimer = null;
+      var lastSim = null;   /* { word, pct, method } — 이 힌트에 대해 이미 계산된 결과 */
+
+      function paintSim(res){
+        if(!res || res.pct == null){
+          pv.textContent = '유사도를 계산하지 못했습니다. 잠시 후 다시 시도해 주세요.';
           return;
         }
-        var r = HWSim.similarity(d.my.word, v);
-        enginePct = r.pct;
-        if(r.pct == null){ pv.textContent='사전에 없는 단어입니다. 강사 확인 또는 다른 힌트가 필요합니다.'; return; }
-        var cls = r.pct >= 95 ? 'color:#c0392b' : (r.pct >= 60 ? 'color:#8a6400' : '');
-        pv.innerHTML = '유사도 <b style="font-size:16px;' + cls + '">' + fmtPct(r.pct) + '</b>' +
-          (r.pct >= 95 ? ' · <b style="color:#c0392b">95% 이상, 힌트 단계가 자동 종료됩니다</b>' : '');
+        var cls = res.pct >= 95 ? 'color:#c0392b' : (res.pct >= 60 ? 'color:#8a6400' : '');
+        var tagTxt = res.method === 'exact' ? '동일 단어' : (res.method === 'ai' ? 'AI 의미 분석' : '오프라인 대체');
+        pv.innerHTML = '유사도 <b style="font-size:16px;' + cls + '">' + fmtPct(res.pct) + '</b>' +
+          ' <span class="tiny">· ' + tagTxt + '</span>' +
+          (res.pct >= 95 ? ' · <b style="color:#c0392b">95% 이상, 힌트 단계가 자동 종료됩니다</b>' : '');
+      }
+
+      function preview(){
+        var v = (hin.value||'').trim();
+        var seq = ++previewSeq;
+        if(previewTimer){ clearTimeout(previewTimer); previewTimer = null; }
+        lastSim = null;
+        if(!v){ pv.innerHTML = '힌트 단어를 입력하면 <b>정답과의 유사도</b>가 AI로 자동 계산됩니다.'; return; }
+        var nv = HWSim.normalize(v), nt = HWSim.normalize(d.my.word);
+        if(nv === nt){
+          pv.innerHTML = '<b style="color:#c0392b">정답과 같은 단어입니다.</b> 다른 힌트를 입력해 주세요.'; return;
+        }
+        if((d.hints||[]).some(function(x){return HWSim.normalize(x.word)===nv;})){
+          pv.innerHTML = '이미 낸 힌트입니다.'; return;
+        }
+        var hit = aiGet(d.my.word, v);
+        if(hit != null){
+          lastSim = { word:nv, pct:hit, method:'ai' };
+          paintSim({ pct:hit, method:'ai' }); return;
+        }
+        pv.innerHTML = 'AI가 의미 유사도를 분석하는 중…';
+        previewTimer = setTimeout(function(){
+          previewTimer = null;
+          var target = d.my.word;
+          aiSim(target, v).then(function(res){
+            if(seq !== previewSeq) return;
+            if(res){
+              lastSim = { word:nv, pct:res.pct, method:res.method || 'ai' };
+              paintSim(res);
+              return;
+            }
+            /* AI 실패 → 오프라인 엔진으로 폴백 */
+            HWSim.load().then(function(){
+              if(seq !== previewSeq) return;
+              var r = HWSim.similarity(target, v);
+              lastSim = { word:nv, pct:r.pct, method:'offline' };
+              paintSim({ pct:r.pct, method:'offline' });
+            }).catch(function(){
+              if(seq !== previewSeq) return;
+              pv.textContent = '유사도를 계산하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+            });
+          });
+        }, 700);
       }
       hin.addEventListener('input', function(){ P.draft.hint = this.value; preview(); });
-
-      HWSim.load().then(function(){ preview(); }).catch(function(){
-        enginePct=null; pv.textContent='유사도 엔진 오류: 새로고침 후 다시 시도해 주세요.';
-      });
 
       hbtn.addEventListener('click', function(){
         var v = (hin.value||'').trim();
         if(!v) return toast('힌트 단어를 입력해 주세요');
-        if(!window.HWSim || !HWSim.ready()) return toast('유사도 엔진 준비 중');
-        if(HWSim.normalize(v) === HWSim.normalize(d.my.word)) return toast('정답과 동일한 힌트는 제출할 수 없습니다');
-        if((d.hints||[]).some(function(x){return HWSim.normalize(x.word)===HWSim.normalize(v);})) return toast('이미 제출한 힌트입니다');
-        var pct = HWSim.similarity(d.my.word,v).pct;
-        if(pct == null){ return toast('유사도를 계산할 수 없어요. 잠시 후 다시 시도해 주세요'); }
-        hbtn.disabled = true; hbtn.textContent='보내는 중…';
-        rpc('hw_add_hint', { p_team:P.team, p_word:v, p_sim:Number(pct) }).then(function(r){
-          P.draft.hint=''; hin.value='';
-          if(r && r.auto_closed) toast('힌트 95% 이상 · 힌트 단계가 자동 종료되었습니다');
-          else toast('힌트를 공개했습니다 (' + fmtPct(Number(pct)) + ')');
-          preview(); refresh();
-        }).catch(function(e){
-          toast(e.code === 'phase_closed' ? '이미 결과 공개 단계입니다' : '힌트를 보내지 못했어요');
-        }).finally(function(){ hbtn.disabled=false; hbtn.textContent='힌트 내기'; });
+        if(hbtn.disabled) return;
+        var nv = HWSim.normalize(v), nt = HWSim.normalize(d.my.word);
+        if(nv === nt) return toast('정답과 동일한 힌트는 제출할 수 없습니다');
+        if((d.hints||[]).some(function(x){return HWSim.normalize(x.word)===nv;})) return toast('이미 제출한 힌트입니다');
+        hbtn.disabled = true; hbtn.textContent = '유사도 계산 중…';
+        (async function(){
+          var res = null;
+          if(lastSim && lastSim.word === nv && typeof lastSim.pct === 'number') res = lastSim;
+          else res = await simBest(d.my.word, v);
+          if(!res || res.pct == null){
+            hbtn.disabled = false; hbtn.textContent = '힌트 내기';
+            return toast('유사도를 계산할 수 없어요. 잠시 후 다시 시도해 주세요');
+          }
+          var pct = res.pct;
+          hbtn.textContent = '보내는 중…';
+          try{
+            var rr = await rpc('hw_add_hint', { p_team:P.team, p_word:v, p_sim:Number(pct) });
+            P.draft.hint=''; hin.value='';
+            if(rr && rr.auto_closed) toast('힌트 95% 이상 · 힌트 단계가 자동 종료되었습니다');
+            else toast('힌트를 공개했습니다 (' + fmtPct(Number(pct)) + ')');
+            preview(); refresh();
+          }catch(e){
+            toast(e.code === 'phase_closed' ? '이미 결과 공개 단계입니다' : '힌트를 보내지 못했어요');
+          }finally{ hbtn.disabled=false; hbtn.textContent='힌트 내기'; }
+        })();
       });
       bindEnter(hin, hbtn);
       preview();
@@ -793,7 +932,7 @@
   /* ================================================================== */
   /*  강사                                                              */
   /* ================================================================== */
-  var A = { pin:'', data:null, hideWord:true, hideGuess:true, correct:{}, sims:{}, editing:null, timer:null, sig:'' };
+  var A = { pin:'', data:null, hideWord:true, hideGuess:true, correct:{}, sims:{}, simPending:{}, editing:null, timer:null, sig:'' };
 
   function initAdmin(){
     $('#adminApp').classList.remove('hide');
@@ -1016,14 +1155,18 @@
         var wd = h('td','wd'); wd.className = 'wd' + (A.hideGuess ? ' mask' : ''); wd.textContent = g.word;
         tr.appendChild(wd);
 
-        var sim = null;
-        if(st.hidden_word && window.HWSim && HWSim.ready()){
+        var sim = null, simMethod = '';
+        if(st.hidden_word){
           var ck = st.hidden_word + ':' + g.id + ':' + g.word;
-          if(A.sims[ck] == null) A.sims[ck] = HWSim.similarity(st.hidden_word, g.word);
-          sim = A.sims[ck].pct;
+          var sc = A.sims[ck];
+          var fresh = sc && (Date.now() - (sc.at || 0) < (sc.method === 'none' ? 6000 : 45000) || sc.method === 'ai' || sc.method === 'exact');
+          if(fresh){ sim = sc.pct; simMethod = sc.method || ''; }
+          else requestGuessSim(st.hidden_word, g.word, ck);
         }
-        var pc = h('td','pc'); pc.textContent = sim == null ? '—' : fmtPct(sim);
+        var pc = h('td','pc');
+        pc.textContent = !st.hidden_word ? '—' : (sim == null ? '…' : fmtPct(sim));
         if(sim != null){ pc.style.color = sim >= 90 ? '#127a63' : (sim >= 60 ? '#8a6400' : '#93a1b1'); }
+        if(sim != null && simMethod === 'offline') pc.title = 'AI 연결 실패로 오프라인 엔진으로 계산';
         tr.appendChild(pc);
 
         var td = h('td');
@@ -1072,6 +1215,20 @@
       p.addEventListener('click', function(){ adjust(r.team, +1); });
       row.appendChild(m); row.appendChild(p);
       sc.appendChild(row);
+    });
+  }
+
+  function requestGuessSim(target, word, ck){
+    if(A.simPending[ck]) return;
+    A.simPending[ck] = true;
+    simBest(target, word).then(function(res){
+      if(res && res.pct != null) A.sims[ck] = { pct:res.pct, method:res.method || 'ai', at:Date.now() };
+      else A.sims[ck] = { pct:null, method:'none', at:Date.now() };
+    }).catch(function(){
+      A.sims[ck] = { pct:null, method:'none', at:Date.now() };
+    }).finally(function(){
+      delete A.simPending[ck];
+      if(A.data && !A.editing && A.data.state.hidden_word === target) renderAdmin();
     });
   }
 

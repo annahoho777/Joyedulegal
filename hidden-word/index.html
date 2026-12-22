@@ -113,6 +113,12 @@
   .preview b{color:var(--navy);}
   .preview .big{font-size:15px;}
 
+  /* ---------- admin override (출제조 대신 입력) ---------- */
+  .admin-send{margin-top:14px; padding:12px 13px; border:1.5px dashed #cbd8e9; border-radius:13px; background:#f8fbff;}
+  .admin-send .field input{font-size:16px; padding:11px 12px;}
+  .admin-send .field .btn{padding:11px 14px; font-size:14.5px;}
+  .admin-send .prac-sep{margin:11px 0;}
+
   /* ---------- scores ---------- */
   .score-list{display:flex; flex-direction:column; gap:6px;}
   .score-row{display:flex; align-items:center; gap:10px; padding:9px 11px; border-radius:11px; background:#f8fafc;
@@ -373,6 +379,28 @@
 
           <p class="label" style="margin:16px 0 8px">힌트 <span class="tiny" id="adminHintCount"></span></p>
           <div id="adminHints"></div>
+
+          <div class="admin-send" id="adminSend">
+            <div class="row" style="justify-content:space-between; align-items:center">
+              <p class="label" style="margin:0">출제조 대신 입력</p>
+              <span class="tag" id="adminSendTeam">출제조</span>
+            </div>
+            <p class="tiny" style="margin:5px 0 9px">출제조가 정답·힌트를 화면에 넣지 못할 때 강사가 대신 저장합니다.</p>
+            <div class="field">
+              <input id="adminWordInput" type="text" maxlength="20" placeholder="정답(히든워드) 단어" autocomplete="off">
+              <button class="btn" id="adminWordBtn" type="button">정답 저장</button>
+            </div>
+            <div class="row" style="margin-top:6px; justify-content:space-between">
+              <span class="tiny" id="adminWordNote"></span>
+              <button class="btn sm danger hide" id="adminWordClear" type="button">정답 비우기</button>
+            </div>
+            <div class="prac-sep"></div>
+            <div class="field">
+              <input id="adminHintInput" type="text" maxlength="20" placeholder="힌트 단어" autocomplete="off">
+              <button class="btn gold" id="adminHintBtn" type="button">힌트 대신 추가</button>
+            </div>
+            <div class="preview" id="adminHintPreview">정답을 저장한 뒤 힌트를 입력하면 유사도가 자동 계산됩니다.</div>
+          </div>
         </section>
 
         <section class="card">
@@ -1112,7 +1140,7 @@
   /* ================================================================== */
   /*  강사                                                              */
   /* ================================================================== */
-  var A = { pin:'', data:null, hideWord:true, hideGuess:true, correct:{}, sims:{}, simPending:{}, editing:null, timer:null, sig:'' };
+  var A = { pin:'', data:null, hideWord:true, hideGuess:true, correct:{}, sims:{}, simPending:{}, editing:null, timer:null, sig:'', syncOverride:null };
 
   function initAdmin(){
     $('#adminApp').classList.remove('hide');
@@ -1240,6 +1268,7 @@
     });
     $('#pracRevealBtn').addEventListener('click', doPracticeReveal);
     setupExplorer('aex');
+    setupAdminOverride();
 
     HWSim.load().catch(function(){});
     refreshAdmin();
@@ -1352,6 +1381,7 @@
       });
       hb.appendChild(list);
     }
+    if(A.syncOverride) A.syncOverride(st, d);
 
     /* 답안 */
     var gb = $('#guessTable'); gb.innerHTML='';
@@ -1459,6 +1489,178 @@
       sc.appendChild(row);
     });
     if(prac) sc.appendChild(h('p','tiny','연습 게임 중에는 점수가 바뀌지 않아요. 위 점수는 본게임 점수예요.'));
+  }
+
+  /* ---------- 강사: 출제조 대신 정답·힌트 입력 ---------- */
+  function setupAdminOverride(){
+    var wIn = $('#adminWordInput'), wBtn = $('#adminWordBtn'), wClr = $('#adminWordClear'), wNote = $('#adminWordNote');
+    var hIn = $('#adminHintInput'), hBtn = $('#adminHintBtn'), hPv = $('#adminHintPreview');
+    var teamTag = $('#adminSendTeam');
+    if(!wIn || !hIn) return;
+    var seq = 0, timer = null, lastSim = null, lastWord = null;
+
+    function curState(){ return (A.data && A.data.state) || null; }
+    function curWord(){ var st = curState(); return (st && st.hidden_word) || ''; }
+    function curHints(){ return (A.data && A.data.hints) || []; }
+
+    function paintSim(res){
+      var cls = res.pct >= 95 ? 'color:#c0392b' : (res.pct >= 60 ? 'color:#8a6400' : '');
+      var tagTxt = res.method === 'exact' ? '동일 단어' : (res.method === 'ai' ? 'AI 의미 분석' : '오프라인 대체');
+      hPv.innerHTML = '유사도 <b style="font-size:16px;' + cls + '">' + fmtPct(res.pct) + '</b>' +
+        ' <span class="tiny">· ' + tagTxt + (res.reason ? ' · ' + esc(res.reason) : '') + '</span>' +
+        (res.pct >= 95 ? ' · <b style="color:#c0392b">95% 이상, 힌트 단계가 자동 종료됩니다</b>' : '');
+    }
+    function paintInvalid(v, why){
+      lastSim = null;
+      hPv.innerHTML = '<b style="color:#c0392b">' + esc(v) + '</b> 은(는) 힌트로 쓸 수 없어요' +
+        (why ? ' · ' + esc(why) : '') + ' 다른 힌트를 입력해 주세요.';
+    }
+
+    function preview(){
+      var v = (hIn.value || '').trim();
+      var my = ++seq;
+      if(timer){ clearTimeout(timer); timer = null; }
+      lastSim = null;
+      var word = curWord();
+      if(!word){
+        hPv.innerHTML = '먼저 위에서 <b>정답</b>을 저장하면 힌트 유사도를 계산할 수 있습니다.';
+        return;
+      }
+      if(!v){
+        hPv.innerHTML = '힌트 단어를 입력하면 <b>정답과의 유사도</b>가 AI로 자동 계산됩니다. 고유명사(사람 이름·지명·상호 등)는 힌트로 쓸 수 없어요.';
+        return;
+      }
+      var nv = HWSim.normalize(v), nt = HWSim.normalize(word);
+      if(nv === nt){
+        hPv.innerHTML = '<b style="color:#c0392b">정답과 같은 단어입니다.</b> 다른 힌트를 입력해 주세요.';
+        return;
+      }
+      if(curHints().some(function(x){ return HWSim.normalize(x.word) === nv; })){
+        hPv.innerHTML = '이미 낸 힌트입니다.';
+        return;
+      }
+      var hit = aiGet(word, v);
+      if(hit){
+        if(hit.invalid){ paintInvalid(v, hit.invalid); return; }
+        lastSim = { word:nv, pct:hit.pct, method:hit.m || 'ai', reason:hit.reason || '' };
+        paintSim(lastSim); return;
+      }
+      hPv.innerHTML = 'AI가 의미 유사도를 분석하는 중…';
+      timer = setTimeout(function(){
+        timer = null;
+        var target = word;
+        simBest(target, v).then(function(res){
+          if(my !== seq) return;
+          if(res && res.invalid){ paintInvalid(v, res.invalid); return; }
+          if(!res || res.pct == null){ hPv.textContent = '유사도를 계산하지 못했습니다. 잠시 후 다시 시도해 주세요.'; return; }
+          lastSim = { word:nv, pct:res.pct, method:res.method || 'ai', reason:res.reason || '' };
+          paintSim(lastSim);
+        }).catch(function(){
+          if(my === seq) hPv.textContent = '유사도를 계산하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+        });
+      }, 700);
+    }
+    hIn.addEventListener('input', preview);
+    bindEnter(hIn, hBtn);
+
+    wBtn.addEventListener('click', function(){
+      var v = (wIn.value || '').trim();
+      if(!v) return toast('정답 단어를 입력해 주세요');
+      if(wBtn.disabled) return;
+      var st = curState(); if(!st) return;
+      if(st.phase === 'reveal') return toast('결과 공개 단계에서는 정답을 바꿀 수 없어요. 단계를 바꾼 뒤 다시 시도해 주세요');
+      var cur = st.hidden_word || '';
+      if(cur === v) return toast('이미 같은 정답이 저장되어 있습니다');
+      var hintCount = curHints().length;
+      var hasGuesses = (A.data.guesses || []).some(function(g){ return Number(g.attempt) === Number(st.attempt); });
+      function save(){
+        wBtn.disabled = true; wBtn.textContent = '저장 중…';
+        rpc('hw_admin_set_word', { p_pin:A.pin, p_word:v }).then(function(r){
+          wIn.value = '';
+          toast('출제조 대신 정답을 저장했습니다' + (r && r.hints ? ' (힌트 ' + r.hints + '개 유지)' : ''));
+          preview(); refreshAdmin();
+        }).catch(function(e){
+          toast(e.code === 'phase_closed' ? '결과 공개 단계에서는 정답을 바꿀 수 없어요'
+            : e.code === 'word_required' ? '정답 단어를 입력해 주세요'
+            : e.code === 'bad_pin' ? 'PIN이 만료되었습니다. 새로고침해 주세요'
+            : '정답을 저장하지 못했어요');
+        }).finally(function(){ wBtn.disabled = false; wBtn.textContent = '정답 저장'; });
+      }
+      if(cur && (hintCount > 0 || hasGuesses)){
+        askConfirm('정답 덮어쓰기', '이미 정답 \'' + cur + '\'이(가) 저장되어 있습니다.\n\'' + v + '\'(으)로 바꿀까요?' +
+          (hintCount ? '\n이미 나온 힌트 ' + hintCount + '개는 그대로 남습니다.' : '') +
+          (hasGuesses ? '\n이미 제출된 추리조 답안도 그대로 남습니다.' : ''), '덮어쓰기', true)
+          .then(function(ok){ if(ok) save(); });
+      } else save();
+    });
+
+    wClr.addEventListener('click', function(){
+      var st = curState(); if(!st) return;
+      if(!st.hidden_word) return toast('비울 정답이 없습니다');
+      if(curHints().length) return toast('힌트가 이미 있어 정답을 비울 수 없어요');
+      if(st.phase === 'reveal') return toast('결과 공개 단계에서는 정답을 비울 수 없어요');
+      askConfirm('정답 비우기', '출제조 자리에 저장된 정답 \'' + st.hidden_word + '\'을(를) 비웁니다.\n출제조 화면에서 다시 정답을 입력할 수 있게 됩니다.', '비우기', true)
+        .then(function(ok){
+          if(!ok) return;
+          rpc('hw_admin_clear_word', { p_pin:A.pin }).then(function(){
+            toast('정답을 비웠습니다'); wIn.value = ''; preview(); refreshAdmin();
+          }).catch(function(e){
+            toast(e.code === 'hints_exist' ? '힌트가 이미 있어 정답을 비울 수 없어요'
+              : e.code === 'guesses_exist' ? '추리조 답안이 이미 있어 정답을 비울 수 없어요'
+              : e.code === 'phase_closed' ? '결과 공개 단계에서는 정답을 비울 수 없어요'
+              : '정답을 비우지 못했어요');
+          });
+        });
+    });
+
+    hBtn.addEventListener('click', async function(){
+      var v = (hIn.value || '').trim();
+      if(!v) return toast('힌트 단어를 입력해 주세요');
+      if(hBtn.disabled) return;
+      var st = curState(); if(!st) return;
+      if(st.phase === 'reveal') return toast('결과 공개 단계에서는 힌트를 추가할 수 없어요. 단계를 바꾼 뒤 다시 시도해 주세요');
+      var word = st.hidden_word || '';
+      if(!word) return toast('먼저 정답(히든워드)을 저장해 주세요');
+      var nv = HWSim.normalize(v), nt = HWSim.normalize(word);
+      if(nv === nt) return toast('정답과 동일한 힌트는 추가할 수 없습니다');
+      if(curHints().some(function(x){ return HWSim.normalize(x.word) === nv; })) return toast('이미 등록된 힌트입니다');
+      hBtn.disabled = true; hBtn.textContent = '유사도 계산 중…';
+      try{
+        var res = (lastSim && lastSim.word === nv && typeof lastSim.pct === 'number') ? lastSim : await simBest(word, v);
+        if(res && res.invalid){
+          paintInvalid(v, res.invalid);
+          return toast("'" + v + "'은(는) 힌트로 쓸 수 없어요. " + res.invalid);
+        }
+        if(!res || res.pct == null) return toast('유사도를 계산할 수 없어요. 잠시 후 다시 시도해 주세요');
+        var pct = res.pct;
+        hBtn.textContent = '추가 중…';
+        var rr = await rpc('hw_admin_add_hint', { p_pin:A.pin, p_word:v, p_pct:Number(pct) });
+        hIn.value = '';
+        if(rr && rr.auto_closed) toast('힌트 95% 이상 · 힌트 단계가 자동 종료되었습니다');
+        else toast('출제조 대신 힌트를 추가했습니다 (' + fmtPct(Number(pct)) + ')');
+        preview(); refreshAdmin();
+      }catch(e){
+        toast(e.code === 'phase_closed' ? '결과 공개 단계에서는 힌트를 추가할 수 없어요'
+          : e.code === 'word_first' ? '먼저 정답(히든워드)을 저장해 주세요'
+          : e.code === 'same_as_word' ? '정답과 동일한 힌트는 추가할 수 없습니다'
+          : e.code === 'bad_pin' ? 'PIN이 만료되었습니다. 새로고침해 주세요'
+          : '힌트를 추가하지 못했어요');
+      }finally{ hBtn.disabled = false; hBtn.textContent = '힌트 대신 추가'; }
+    });
+
+    A.syncOverride = function(st, d){
+      var wordNow = st.hidden_word || '';
+      var hintsN = (d.hints || []).length;
+      if(teamTag) teamTag.textContent = '출제조 ' + st.setter_team;
+      if(wNote){
+        wNote.textContent = wordNow
+          ? (hintsN ? '힌트 ' + hintsN + '개 있음 · 덮어쓰면 힌트는 그대로 남습니다' : '힌트 없음 · 저장/덮어쓰기 가능')
+          : '아직 정답이 없습니다';
+      }
+      if(wClr) wClr.classList.toggle('hide', !(!!wordNow && hintsN === 0 && st.phase !== 'reveal'));
+      if(wordNow !== lastWord){ lastWord = wordNow; preview(); }
+    };
+    preview();
   }
 
   function requestGuessSim(target, word, ck){

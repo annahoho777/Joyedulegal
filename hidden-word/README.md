@@ -32,6 +32,12 @@
 - **유사도 탐색 연습**: 아무 단어 두 개를 넣어 AI 유사도(`hidden-word-sim`)를 미리 시험해 보는 칸입니다. 참여자 화면에는 `유사도 탐색 열기`를 누른 동안만 열리고(기본 잠김), 본게임에서 힌트가 나오거나 `본게임으로` 돌아가면 자동으로 잠깁니다. 강사 화면에서는 PIN 안에서 언제든 같은 칸을 쓸 수 있습니다.
 - 데이터: `hw_state.mode` (`game`|`practice`), `hw_state.explore_open`, `hw_practice_state/hints/guesses` 테이블과 RPC `hw_practice_reset`, `hw_practice_reveal`, `hw_practice_set_correct` 추가. `hw_public`·`hw_admin_state`·`hw_config`·`hw_set_word`·`hw_add_hint`·`hw_guess`·`hw_set_hint_sim`·`hw_del_hint`는 현재 모드에 따라 동작합니다. 스키마 변경 SQL은 `../supabase/hw_practice_migration.sql`.
 
+## 강사 대리 입력 (2026-12-22 추가)
+출제조가 화면에서 히든워드나 힌트를 넣지 못할 때, 강사 화면(`?admin=1`)의 **`정답 · 히든워드`** 카드 안 **`출제조 대신 입력`** 메뉴에서 강사가 대신 저장합니다.
+- **정답 저장 / 덮어쓰기**: 입력란에 정답 단어를 넣고 `정답 저장`. 이미 정답이 있어도 다시 저장해 덮어쓸 수 있고(힌트·답안이 있으면 확인 창 한 번), 힌트가 없는 정답은 `정답 비우기`로 빈 상태로 되돌릴 수 있습니다. 결과 공개 단계에서는 바꾸거나 비울 수 없습니다.
+- **힌트 대신 추가**: 정답을 저장한 뒤 힌트 단어를 넣으면 기존 `hidden-word-sim`(v5 AI 유사도)로 미리보기·계산되고(실패 시 오프라인 `HWSim` 폴백), `힌트 대신 추가`로 현재 출제조 자리에 힌트를 등록합니다. 정답과 같은 단어·이미 등록된 힌트는 막히고, 95% 이상이면 기존과 동일하게 힌트 단계가 자동 종료됩니다. 본게임에서는 첫 힌트 등록 시 유사도 탐색 연습도 자동으로 잠깁니다.
+- 서버 RPC(모두 PIN 검증): `hw_admin_set_word(p_pin, p_word)`, `hw_admin_add_hint(p_pin, p_word, p_pct)`, `hw_admin_clear_word(p_pin)`. 본게임/연습 게임 모드에 따라 해당 테이블(`hw_state/hw_hints` 또는 `hw_practice_*`)에 적용됩니다. 스키마 SQL은 `../supabase/hw_admin_override_migration.sql`.
+
 ## 파일
 | 파일 | 설명 |
 |---|---|

@@ -42,7 +42,7 @@
     --ease:cubic-bezier(.2,.7,.2,1);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+  html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
   body{
     font-family:var(--sans);
     font-size:17px;
@@ -128,7 +128,7 @@
   .hero-facts{display:flex;flex-wrap:wrap;gap:9px}
   .hero-fact{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);font-size:12.5px;font-weight:600;color:#DCE5F2}
   .hero-fact b{color:#F6C177;font-weight:800}
-  .hero-visual{position:relative;padding:24px 26px 52px 36px;animation:heroIn .9s var(--ease) both}
+  .hero-visual{position:relative;padding:24px 26px 104px 36px;animation:heroIn .9s var(--ease) both}
   .hero-card{position:relative;z-index:2;width:min(100%,468px);margin-left:auto;background:#fff;color:var(--ink);border-radius:24px;padding:24px 24px 20px;box-shadow:0 32px 80px rgba(0,0,0,.4)}
   .hero-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .hero-pill{display:inline-block;padding:5px 9px;border-radius:6px;background:var(--gold-tint);border:1px solid #F7DFBD;font-size:10.5px;font-weight:800;letter-spacing:.07em;color:#9A5B00}
@@ -279,8 +279,8 @@
   .tool-badge{display:inline-block;align-self:flex-start;margin-bottom:9px;padding:4px 8px;border-radius:99px;background:var(--mist);border:1px solid var(--line);font-size:10.5px;font-weight:800;letter-spacing:.02em;color:var(--navy-soft)}
   .tool-card h3{font-size:18px;font-weight:900;line-height:1.35;letter-spacing:-.025em;color:var(--navy)}
   .tool-card h3 small{display:block;margin-top:2px;font-size:11px;font-weight:700;color:var(--muted)}
-  .tool-card p{margin-top:9px;font-size:13px;line-height:1.72;color:var(--body)}
-  .tool-link{margin-top:18px;display:inline-flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;border-radius:11px;background:var(--navy);color:#fff;font-size:12.5px;font-weight:800;transition:background .2s,transform .2s var(--ease)}
+  .tool-card p{margin:9px 0 18px;font-size:13px;line-height:1.72;color:var(--body)}
+  .tool-link{margin-top:auto;display:inline-flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;border-radius:11px;background:var(--navy);color:#fff;font-size:12.5px;font-weight:800;transition:background .2s,transform .2s var(--ease)}
   .tool-link:hover{background:var(--gold);transform:translateY(-1px)}
   .tool-link svg{width:15px;height:15px}
   .tools-note{margin-top:22px;font-size:12.5px;line-height:1.7;color:#8A6A3D}
@@ -379,7 +379,7 @@
     .section{padding:88px 0}
     .hero{padding:64px 0 72px;min-height:auto}
     .hero-grid{grid-template-columns:1fr;gap:44px}
-    .hero-visual{max-width:560px;margin:0 auto;width:100%;padding:18px 28px 48px 30px}
+    .hero-visual{max-width:560px;margin:0 auto;width:100%;padding:18px 28px 108px 30px}
     .about-grid{grid-template-columns:1fr;gap:32px}
     .value-grid{grid-template-columns:1fr}
     .metrics-grid{grid-template-columns:repeat(2,1fr)}
@@ -401,6 +401,7 @@
     .course-grid,.course-grid[data-active="topic"]{grid-template-columns:repeat(2,1fr)}
   }
   @media (max-width:680px){
+    html{scroll-padding-top:68px}
     .wrap{padding:0 20px}
     .section{padding:72px 0}
     .section-head{margin-bottom:34px}
@@ -537,7 +538,6 @@
           <div class="hero-card">
             <div class="hero-card-head">
               <span class="hero-pill">JOY LEADERSHIP ROADMAP</span>
-              <span class="hero-card-meta">SINCE 2005</span>
             </div>
             <h2>직급별 성장 로드맵</h2>
             <p class="hero-card-sub">STEP UP · SHIP SERIES</p>
@@ -637,7 +637,7 @@
             </div>
           </div>
         </div>
-        <p class="review-note">위 실적 수치는 제안서·기존 브로슈어 기준으로, 공개 전 집계 기간·분모·근거 원자료 확인이 필요한 항목입니다. 1차 시안에서는 검토용으로 표기했으며, 쪼쪼쪼·쪼이 교차 검토 후 최종 반영합니다.</p>
+        <p class="review-note">위 실적 수치는 제안서·기존 브로슈어 기준으로, 공개 전 집계 기간·분모·근거 원자료 확인이 필요한 항목입니다. 1차 시안에서는 검토용으로 표시했습니다.</p>
       </div>
     </div>
   </section>
@@ -1384,9 +1384,11 @@
       if(!field.input){ return; }
       field.input.addEventListener('input', function(){
         if(field.input.closest('.field').classList.contains('has-error')){ setFieldError(field, ''); }
+        if(statusEl && statusEl.classList.contains('error')){ clearStatus(); }
       });
       field.input.addEventListener('change', function(){
         if(field.input.closest('.field').classList.contains('has-error')){ setFieldError(field, ''); }
+        if(statusEl && statusEl.classList.contains('error')){ clearStatus(); }
       });
     });
   }

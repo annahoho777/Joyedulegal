@@ -14,6 +14,10 @@ Lovable 원본(커밋 `3688d6b…`)의 **경기 로직·참가자 화면은 그�
 - `src/integrations/supabase/client.ts`, `src/integrations/supabase/types.ts` — Supabase 클라이언트(공개 publishable 키만 사용)
 - `src/components/host-screen.tsx` — 화면·점수·타이머·QR·팀 인원·팀 이름 변경·시작/다시 하기 로직 그대로.
   바뀐 곳은 **참가 링크에 `#/play` 해시 경로**를 붙인 것과, 3D 캔버스 위에 겹치지 않도록 오버레이 CSS를 조정한 것뿐입니다.
+- **강사 화면 `경기 준비` 카드 보조 버튼 2개(추가)**:
+  - **`다시 하기 / 초기화`** — 참가자는 유지하고 점수·상태만 초기화(`tug_action` `reset` → `waiting`). `countdown`/`playing`/`finished`에서 바로 누를 수 있고, 대기 중에는 비활성. DB RPC `tug_action`은 `reset`을 상태 제한 없이 허용하는 것을 `schema.sql`에서 확인(마이그레이션 불필요)
+  - **`새 방 (다시 세팅)`** — `sessionStorage('tug-host')`를 비우고 새 `tug_create`로 완전히 새로운 방·QR·참가자 0명으로 리셋. 경기 중이거나 참가자가 1명 이상이면 버튼이 인라인 확인(`정말 새 방으로 바꿀까요? [취소] [새 방]`)으로 바뀜(`confirm()` 미사용)
+  - 방이 바뀐 뒤 도착한 이전 방 RPC 응답이 새 방 상태를 덮지 않도록 `use-game.ts`에 방 id 가드만 추가
 
 ## 3D 중계 화면 (`src/components/tug-scene.ts` + `game-art.tsx`)
 - **Three.js**(WebGLRenderer, 그림자·ACES 톤매핑)로 절차적으로 만든 밝은 야외 잔디 경기장

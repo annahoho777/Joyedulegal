@@ -1,0 +1,47 @@
+# 당겨! — 폰 줄다리기 (Team Tug Challenge) · 3D 중계 화면
+
+휴대폰 하나로 하는 실시간 팀 줄다리기 게임을 **추가 결제 0원**(기존 `joyedu-board` Supabase + GitHub Pages)으로 독립 배포한 버전입니다.
+Lovable 원본(커밋 `3688d6b…`)의 **경기 로직·참가자 화면은 그대로 보존**하고, 강사 중계 화면의 `src/components/game-art.tsx`(기존 SVG)만 **Three.js 3D 경기장**으로 교체했습니다.
+
+- 라이브(강사): https://annahoho777.github.io/Joyedulegal/tug-of-war/#/host
+- 참가자: 강사 화면의 QR / 참가 링크(`…/tug-of-war/#/play?room=<game-id>`)
+- 라우팅: 해시 히스토리(`#/host`, `#/play?room=…`) — GitHub Pages 서브경로에서 새로고침·직접 링크 404 없음
+
+## 보존한 원본 로직
+- `src/lib/game.ts` — `average`, `position`, `winner` (1인당 평균 당김, 차이 20이면 줄 끝·즉시 우승)
+- `src/hooks/use-game.ts` — Supabase Realtime 구독 + 5초 폴백 폴링 + 1초 tick
+- `src/components/play-screen.tsx` — 참가자 폰 화면(큰 터치/스와이프 영역, 내 당김 횟수만 표시, 3D 캔버스 없음)
+- `src/integrations/supabase/client.ts`, `src/integrations/supabase/types.ts` — Supabase 클라이언트(공개 publishable 키만 사용)
+- `src/components/host-screen.tsx` — 화면·점수·타이머·QR·팀 인원·팀 이름 변경·시작/다시 하기 로직 그대로.
+  바뀐 곳은 **참가 링크에 `#/play` 해시 경로**를 붙인 것과, 3D 캔버스 위에 겹치지 않도록 오버레이 CSS를 조정한 것뿐입니다.
+
+## 3D 중계 화면 (`src/components/tug-scene.ts` + `game-art.tsx`)
+- **Three.js**(WebGLRenderer, 그림자·ACES 톤매핑)로 절차적으로 만든 밝은 야외 잔디 경기장
+  - 잔디 줄무늬·흰 라인·중앙 라인·중앙 서클·양 팀 진영 색, 나무·덤불·구름·팀 코너 깃발, 따뜻한 햇빛과 부드러운 그림자
+  - 굵은 밧줄(꼬임 텍스처)과 중앙 빨간 리본·흰 띠, 중앙 라인 위 링 마커
+- **3D 사람 캐릭터 6명(블루팀 3 : 오렌지팀 3)**: 매끈한 캡슐/스피어 관절 리깅
+  - 머리(얼굴·눈·눈썹·코·볼·입·깜빡임), 헤어 스타일(포니테일·짧은머리·번·모자·곱슬·헤드밴드), 등번호·팀 유니폼·반바지·양말·운동화
+- **실시간 상태 연동**
+  - 대기: 가벼운 호흡·좌우를 살피는 준비 자세
+  - 카운트다운: 웅크린 준비 자세
+  - 경기 중: 힘 차이(`position`: 1인당 평균 당김 차이 / 20)에 따라 밧줄·리본 이동, 이기는 팀은 뒤로 젖혀 당기고 밀리는 팀은 발로 버티며 끌려감. 당김 감지(pulls 증가) 시 몸 흔들림·발밑 에너지 링·먼지 파티클
+  - 종료: 승리 팀 만세·점프, 진 팀 고개 숙인 아쉬운 자세, 종이꽃가루(컨페티), 무승부는 양 팀 중립 환호
+- **폴백**: WebGL을 쓸 수 없거나 컨텍스트를 잃으면 원본 2D SVG(`game-art-svg.tsx`)로 자동 전환
+- **레이아웃**: 16:9 프로젝터(1440~1920px)와 좁은 창(≤800px) 모두에서 캔버스와 점수/타이머/팀 인원/오버레이가 겹치지 않도록 반응형 CSS(`src/styles.css` 하단 블록)
+
+## Supabase (기존 `joyedu-board` 프로젝트 · 추가 비용 0원)
+- 프로젝트: `peurtezdswuigbydogum` (기존 히든워드·빙고·조이보드와 같은 무료 프로젝트, 별도 org/과금 없음)
+- 줄다리기 전용으로 `tug_` 접두어 객체만 추가했습니다. 기존 `hw_*`, `bingo_*`, `boards` 등은 건드리지 않았습니다.
+  - 테이블: `tug_games`, `tug_hosts`, `tug_players` (RLS 적용, `tug_games`만 anon SELECT 정책 + `supabase_realtime` 게시)
+  - RPC: `tug_create(uuid)`, `tug_action(game, action, token, team, a, b)`, `tug_play_action(game, action, token, team)`
+  - `schema.sql`(= `drizzle/migrations/0000`, `0001` 원문) 참고
+- 프론트에는 **공개 publishable 키**만 들어갑니다(빌드 시 `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`). service_role/비밀키 없음.
+
+## 다시 빌드하기
+원본 소스는 워크스페이스 `work/tug-of-war/`(TanStack Start 원본을 정적 Vite SPA로 정리: `index.html`, `src/main.tsx`, `vite.config.ts` base `/Joyedulegal/tug-of-war/`).
+```
+VITE_SUPABASE_URL=https://peurtezdswuigbydogum.supabase.co \
+VITE_SUPABASE_PUBLISHABLE_KEY=<publishable key> \
+npx vite build
+# dist/* → 이 폴더(tug-of-war/)에 복사 후 커밋·푸시
+```

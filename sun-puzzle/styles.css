@@ -212,13 +212,14 @@ select.input{padding-right:8px;}
 .trayarrows{display:flex; gap:4px; flex:0 0 auto;}
 .trayarrows button{width:30px; height:28px; border-radius:9px; border:1px solid rgba(240,192,90,.36); background:rgba(255,255,255,.05); color:#ffe2a4; font-size:17px; font-weight:800; line-height:1; display:grid; place-items:center;}
 .trayarrows button:active{transform:scale(.94);}
-.traytrack{display:flex; align-items:center; gap:2px; overflow-x:auto; overflow-y:hidden; padding:2px 8px 4px; scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch; scrollbar-width:thin; scrollbar-color:rgba(240,192,90,.4) transparent; overscroll-behavior-x:contain;}
+.traytrack{display:flex; align-items:center; gap:2px; overflow-x:auto; overflow-y:hidden; padding:2px 8px 4px; touch-action:pan-x; -webkit-overflow-scrolling:touch; scrollbar-width:thin; scrollbar-color:rgba(240,192,90,.4) transparent; overscroll-behavior-x:contain;}
+.traytrack.dragging-scroll{cursor:grabbing;}
 .traytrack.is-empty{display:none;}
 .traytrack.two-rows{display:grid; grid-auto-flow:column; grid-auto-columns:max-content; grid-template-rows:repeat(2, auto); align-items:center; justify-content:start; column-gap:2px; row-gap:0;}
 .traytrack::-webkit-scrollbar{height:6px;}
 .traytrack::-webkit-scrollbar-thumb{background:rgba(240,192,90,.35); border-radius:99px;}
 .traytrack::-webkit-scrollbar-track{background:transparent;}
-.trayitem{flex:0 0 auto; position:relative; touch-action:pan-x; scroll-snap-align:center; cursor:grab; -webkit-touch-callout:none; user-select:none; -webkit-user-select:none; border-radius:14px; filter:drop-shadow(0 2px 3px rgba(0,0,0,.5)); transition:transform .12s ease, opacity .2s ease, filter .15s ease;}
+.trayitem{flex:0 0 auto; position:relative; touch-action:none; cursor:grab; -webkit-touch-callout:none; user-select:none; -webkit-user-select:none; border-radius:14px; filter:drop-shadow(0 2px 3px rgba(0,0,0,.5)); transition:transform .12s ease, opacity .2s ease, filter .15s ease;}
 .trayitem:active{cursor:grabbing;}
 .trayitem.lifted{opacity:.18;}
 .trayitem.sel{transform:translateY(-4px) scale(1.05); filter:drop-shadow(0 0 10px rgba(255,215,122,.85)) drop-shadow(0 4px 6px rgba(0,0,0,.55));}

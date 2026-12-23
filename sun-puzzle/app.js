@@ -1164,20 +1164,34 @@
     play.drag = {
       pid: parseInt(item.dataset.pid, 10), item: item, x0: e.clientX, y0: e.clientY,
       x: e.clientX, y: e.clientY, moved: false, pp: e.pointerId, touch: e.pointerType !== 'mouse',
-      ghost: null, target: null, mag: false
+      ghost: null, target: null, mag: false, scroll: false, scrollStart: 0, scrollX0: 0
     };
   }
   function onDragPointerMove(e) {
     var d = play.drag; if (!d || e.pointerId !== d.pp) return;
     var dx = e.clientX - d.x0, dy = e.clientY - d.y0;
-    if (!d.moved) {
+    if (!d.moved && !d.scroll) {
       if (dx * dx + dy * dy < 49) return;
+      // 터치: 가로로 더 많이 움직이면 조각을 집는 대신 트레이를 옆으로 넘긴다
+      if (d.touch && Math.abs(dx) > Math.abs(dy) * 1.25) {
+        var tr0 = $('#trayTrack');
+        d.scroll = true;
+        d.scrollStart = tr0 ? tr0.scrollLeft : 0;
+        d.scrollX0 = e.clientX;
+        if (tr0) tr0.classList.add('dragging-scroll');
+        return;
+      }
       d.moved = true;
       d.ghost = createGhost(d.pid);
       if (d.item) d.item.classList.add('lifted');
       if (play.sel !== null) setSel(null);
     }
     if (e.cancelable) e.preventDefault();
+    if (d.scroll) {
+      var tr = $('#trayTrack');
+      if (tr) tr.scrollLeft = d.scrollStart - (e.clientX - d.scrollX0);
+      return;
+    }
     d.x = e.clientX; d.y = e.clientY;
     var gy = e.clientY - dragPointerOffset(d);
     var slot = nearestSlot(e.clientX, gy);
@@ -1204,6 +1218,8 @@
     var d = play.drag; play.drag = null;
     if (!d) return;
     if (d.item) d.item.classList.remove('lifted');
+    var trEl = $('#trayTrack'); if (trEl) trEl.classList.remove('dragging-scroll');
+    if (d.scroll) return;
     if (!d.moved) { handleTrayTap(d.pid); return; }
     var g = d.ghost;
     updateSlotMark(null, false);

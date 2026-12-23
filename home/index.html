@@ -1384,11 +1384,11 @@
       if(!field.input){ return; }
       field.input.addEventListener('input', function(){
         if(field.input.closest('.field').classList.contains('has-error')){ setFieldError(field, ''); }
-        if(statusEl && statusEl.classList.contains('error')){ clearStatus(); }
+        if(statusEl && statusEl.classList.contains('show')){ clearStatus(); }
       });
       field.input.addEventListener('change', function(){
         if(field.input.closest('.field').classList.contains('has-error')){ setFieldError(field, ''); }
-        if(statusEl && statusEl.classList.contains('error')){ clearStatus(); }
+        if(statusEl && statusEl.classList.contains('show')){ clearStatus(); }
       });
     });
   }

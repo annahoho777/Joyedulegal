@@ -192,15 +192,13 @@
   .timeline-item .t-tag{display:block;font-size:11px;font-weight:800;letter-spacing:.09em;color:var(--gold);text-transform:uppercase}
   .timeline-item h4{margin-top:2px;font-size:16.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
   .timeline-item p{margin-top:1px;font-size:13.5px;line-height:1.6;color:var(--muted)}
-  .metrics-band{margin-top:48px;background:var(--mist);border:1px solid var(--line);border-radius:24px;padding:6px}
+  .metrics-band{margin-top:48px;background:linear-gradient(180deg,#1D273C 0%,#1B2437 100%);border-radius:24px;padding:28px 18px 26px;box-shadow:0 20px 44px rgba(15,24,43,.18)}
   .metrics-grid{display:grid;grid-template-columns:repeat(4,1fr)}
-  .metric{padding:24px 22px;border-right:1px solid var(--line)}
-  .metric:last-child{border-right:0}
-  .metric strong{display:block;font-size:clamp(30px,3vw,39px);line-height:1.1;font-weight:900;letter-spacing:-.045em;color:var(--navy)}
-  .metric span{display:block;margin-top:8px;font-size:13.5px;font-weight:700;color:var(--body)}
-  .metric .flag{display:inline-block;margin-top:9px;padding:3px 7px;border-radius:99px;background:#FFF0D8;border:1px solid #F5D39A;font-size:10.5px;font-weight:800;letter-spacing:.02em;color:#9A5B00}
-  .review-note{display:flex;gap:8px;margin-top:14px;font-size:12.5px;line-height:1.68;color:var(--muted)}
-  .review-note::before{content:"※";color:var(--gold);font-weight:800;flex-shrink:0}
+  .metric{padding:0 14px;text-align:center}
+  .metric + .metric{border-left:1px solid rgba(255,255,255,.1)}
+  .metric strong{display:block;font-size:clamp(34px,4.1vw,50px);line-height:1.08;font-weight:900;letter-spacing:-.03em;color:#F59E0B;white-space:nowrap}
+  .metric strong em{font-style:normal;font-size:.6em;font-weight:800;margin-left:1px;letter-spacing:0}
+  .metric span{display:block;margin-top:9px;font-size:14px;font-weight:500;line-height:1.45;color:#D5DCE8}
 
   /* ---------- Value ---------- */
   .value-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
@@ -382,9 +380,11 @@
     .hero-visual{max-width:560px;margin:0 auto;width:100%;padding:18px 28px 108px 30px}
     .about-grid{grid-template-columns:1fr;gap:32px}
     .value-grid{grid-template-columns:1fr}
-    .metrics-grid{grid-template-columns:repeat(2,1fr)}
-    .metric:nth-child(2){border-right:0}
-    .metric:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .metrics-band{padding:24px 8px}
+    .metrics-grid{grid-template-columns:repeat(2,1fr);gap:22px 0}
+    .metric{padding:0 10px}
+    .metric:nth-child(odd){border-left:0}
+    .metric:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1);padding-top:20px}
     .competency-grid{grid-template-columns:repeat(2,1fr)}
     .contact-grid{grid-template-columns:1fr;gap:34px}
     .contact-lead{max-width:620px}
@@ -427,10 +427,11 @@
     .value-card{padding:25px 21px;border-radius:22px}
     .value-card h3{font-size:22px}
     .competency-grid{grid-template-columns:1fr}
-    .metrics-band{padding:3px}
-    .metric{padding:18px 15px}
-    .metric strong{font-size:27px}
-    .metric span{font-size:12.5px}
+    .metrics-band{padding:22px 6px 20px}
+    .metric{padding:0 6px}
+    .metric:nth-child(n+3){padding-top:18px}
+    .metric strong{font-size:30px}
+    .metric span{font-size:12.5px;margin-top:6px}
     .course-toolbar{align-items:flex-start}
     .course-tabs{width:100%;justify-content:flex-start}
     .course-tab{padding:9px 14px;font-size:13px}
@@ -616,28 +617,23 @@
         <div class="metrics-band" aria-label="핵심 지표">
           <div class="metrics-grid">
             <div class="metric">
-              <strong>100+</strong>
+              <strong>100<em>+</em></strong>
               <span>연간 프로젝트 수행</span>
-              <em class="flag">검토 필요</em>
             </div>
             <div class="metric">
-              <strong>40,000+</strong>
+              <strong>40,000<em>+</em></strong>
               <span>누적 교육 수료생</span>
-              <em class="flag">검토 필요</em>
             </div>
             <div class="metric">
-              <strong>4.8 / 5.0</strong>
+              <strong>4.8<em> / 5.0</em></strong>
               <span>평균 교육 만족도</span>
-              <em class="flag">검토 필요</em>
             </div>
             <div class="metric">
-              <strong>95%</strong>
+              <strong>95<em>%</em></strong>
               <span>고객사 재계약률</span>
-              <em class="flag">검토 필요</em>
             </div>
           </div>
         </div>
-        <p class="review-note">위 실적 수치는 제안서·기존 브로슈어 기준으로, 공개 전 집계 기간·분모·근거 원자료 확인이 필요한 항목입니다. 1차 시안에서는 검토용으로 표시했습니다.</p>
       </div>
     </div>
   </section>

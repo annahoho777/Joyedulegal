@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://annahoho777.github.io/Joyedulegal/home/sitemap.xml

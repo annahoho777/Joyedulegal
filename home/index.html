@@ -176,7 +176,7 @@
   .profile-photo{width:112px;height:112px;flex:0 0 112px;border-radius:26px;overflow:hidden;border:3px solid #fff;box-shadow:0 12px 28px rgba(15,35,66,.16);background:#F3EADF}
   .profile-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 22%}
   .profile-id{min-width:0}
-  .profile-id .profile-name{margin-top:10px}
+  .profile-id .profile-name{margin-top:0}
   .profile-quote{position:relative;z-index:1;margin-top:26px;font-family:var(--serif);font-size:23px;line-height:1.58;font-weight:600;letter-spacing:-.025em;color:var(--navy)}
   .profile-quote::before{content:"“";display:block;font-family:Georgia,serif;font-size:48px;line-height:.7;color:var(--gold);margin-bottom:8px}
   .profile-name{font-family:var(--display);font-size:22px;font-weight:700;margin-top:24px;letter-spacing:-.01em}
@@ -263,7 +263,7 @@
   .course-note strong{color:var(--navy-soft)}
 
   /* ---------- Tools ---------- */
-  .tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .tools-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
   .tool-card{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:23px;background:#fff;border:1px solid var(--line);border-radius:22px;transition:transform .25s var(--ease),box-shadow .25s}
   .tool-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--amber),var(--orange))}
   .tool-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(120,72,10,.12)}
@@ -323,6 +323,39 @@
   .review-link{display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:12px 18px;border-radius:12px;background:linear-gradient(135deg,#E0660B,#C8500A);color:#fff;font-size:13.5px;font-weight:800;transition:background .2s,transform .2s var(--ease)}
   .review-link:hover{background:#B4430A;transform:translateY(-2px)}
   .review-link svg{width:15px;height:15px}
+
+  /* ---------- Field sketch slider (v1.9) ---------- */
+  .photo-slider{max-width:960px;margin:0 auto}
+  .photo-viewport{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;border-radius:26px;border:1px solid var(--line);background:#F3EDE4;box-shadow:0 22px 50px rgba(15,35,66,.08);scrollbar-width:none}
+  .photo-viewport::-webkit-scrollbar{display:none}
+  .photo-track{display:flex}
+  .photo-slide{flex:0 0 100%;min-width:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#fff}
+  .photo-slide img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+  .photo-slide.is-wide img{aspect-ratio:16/9}
+  .photo-caption{display:flex;align-items:center;gap:10px;padding:14px 20px;font-size:14.5px;font-weight:700;line-height:1.5;letter-spacing:-.01em;color:var(--navy);background:#fff;border-top:1px solid var(--line)}
+  .photo-num{flex-shrink:0;font-family:var(--display);font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--gold-ink)}
+  .photo-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px}
+  .photo-btn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;flex-shrink:0;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s var(--ease)}
+  .photo-btn:hover{background:var(--navy);border-color:var(--navy);color:#fff;transform:translateY(-1px)}
+  .photo-btn svg{width:18px;height:18px}
+  .photo-count{min-width:62px;text-align:center;font-size:14px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+  .photo-count b{color:var(--navy);font-weight:900}
+  .photo-dots{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+  .photo-dot{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#D8CDBE;cursor:pointer;transition:width .2s var(--ease),background .2s}
+  .photo-dot[aria-current="true"]{width:22px;background:var(--gold-ink)}
+  .photo-note{margin-top:14px;text-align:center;font-size:12px;line-height:1.7;color:var(--muted)}
+
+  /* ---------- Reviews · cards (v1.9) ---------- */
+  .review-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .review-card{display:flex;flex-direction:column;gap:11px;padding:26px 28px 22px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 26px rgba(15,35,66,.05)}
+  .review-quote{font-family:Georgia,serif;font-size:46px;line-height:.62;color:var(--gold-light);height:24px}
+  .review-main{font-size:clamp(19px,1.7vw,22px);line-height:1.56;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+  .review-sub{font-size:14.5px;line-height:1.75;color:var(--body)}
+  .review-src{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:12px;border-top:1px solid #EFE7DB;font-size:12.5px;font-weight:700;color:var(--muted)}
+  .review-src .who{color:var(--navy-soft);font-weight:800}
+  .review-src .stars{color:var(--gold);font-size:12.5px;letter-spacing:.06em}
+  .review-foot{margin-top:18px;font-size:12px;line-height:1.7;color:var(--muted)}
+  @media (max-width:820px){ .review-grid{grid-template-columns:1fr} }
 
   /* ---------- Contact ---------- */
   .contact{position:relative;overflow:hidden;background:radial-gradient(circle at 88% 8%,rgba(245,158,11,.13),transparent 36%),radial-gradient(circle at 4% 96%,rgba(45,102,190,.07),transparent 38%),linear-gradient(150deg,#FFFDF9 0%,#FFF7EC 58%,#FDEEE0 100%);border-top:1px solid #F3E7D8;color:var(--ink);padding:104px 0}
@@ -520,7 +553,7 @@
       <a href="#programs">과정 소개</a>
       <a href="#roadmap">로드맵</a>
       <a href="#tools">체험 프로그램</a>
-      <!-- [v1.6] 실제 후기 준비 전까지 숨김: <a href="#reviews">후기</a> -->
+      <a href="#reviews">후기</a>
       <a href="#resources">자료실</a>
       <a href="#contact">교육 문의</a>
     </nav>
@@ -539,7 +572,7 @@
     <a href="#programs">과정 소개</a>
     <a href="#roadmap">로드맵</a>
     <a href="#tools">체험 프로그램</a>
-    <!-- [v1.6] 실제 후기 준비 전까지 숨김: <a href="#reviews">후기</a> -->
+    <a href="#reviews">후기</a>
     <a href="#resources">자료실</a>
     <a href="#contact">교육 문의</a>
     <a class="mobile-cta" href="#contact">간편 교육 문의하기</a>
@@ -571,7 +604,7 @@
           <div class="hero-float hero-float-b">
             <span>AX 실전 적용</span>
             <strong>체험형 프로그램</strong>
-            <small>공감쇼츠(연극) · 시도해봄 · 스포츠팀빌딩 · 앱팀빌딩</small>
+            <small>공감쇼츠(연극) · 시도해봄 · 스포츠팀빌딩 · 앱팀빌딩 · OBM</small>
           </div>
           <div class="hero-float hero-float-a">
             <span>기본 구성</span>
@@ -596,7 +629,6 @@
           <div class="profile-top">
             <span class="profile-photo"><img src="profile-joanna.jpg" alt="조안나 박사 프로필 사진" width="450" height="450" loading="lazy"></span>
             <div class="profile-id">
-              <span class="logo-pill"><img src="joy-logo.png" alt="조이교육컨설팅 공식 로고" width="64" height="42"></span>
               <div class="profile-name">조안나 박사</div>
               <div class="profile-role">조이교육컨설팅 대표 · 교육학 박사</div>
             </div>
@@ -858,7 +890,162 @@
     </div>
   </section>
 
-  <!-- ============ 04 · PROGRAMS ============ -->
+  <!-- ============ 04 · FIELD SKETCH · 교육 현장 스케치 (v1.9) ============ -->
+  <section class="section" id="field" aria-labelledby="field-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Field Sketch · 교육 현장 스케치</span>
+        <h2 id="field-title">교육 현장의 순간들</h2>
+        <p>강의실에서 마주한 실제 순간들을 모았습니다. 좌우 화살표나 손가락 스와이프로 한 장씩 넘겨 보세요. 참석자 얼굴은 개인정보 보호를 위해 모자이크했습니다.</p>
+      </div>
+
+      <div class="photo-slider reveal" data-photo-slider>
+        <div class="photo-viewport" data-photo-viewport tabindex="0" role="group" aria-roledescription="carousel" aria-label="교육 현장 스케치 사진, 총 10장">
+          <div class="photo-track">
+          <figure class="photo-slide" data-photo-slide>
+            <img src="photos/field-01.webp" width="1400" height="1050" loading="eager" fetchpriority="high" decoding="async" alt="강의실 앞에서 수업을 진행하는 조안나 대표">
+            <figcaption class="photo-caption"><span class="photo-num">01</span>조안나 대표, 강의 현장에서</figcaption>
+          </figure>
+          <figure class="photo-slide" data-photo-slide>
+            <img src="photos/field-02.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="참가자들과 같은 테이블에 앉아 교육을 진행하는 조안나 대표">
+            <figcaption class="photo-caption"><span class="photo-num">02</span>참가자와 같은 테이블에서 펼쳐지는 교육 현장</figcaption>
+          </figure>
+          <figure class="photo-slide" data-photo-slide>
+            <img src="photos/field-03.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="화면 앞에서 마이크를 잡고 강의하는 조안나 대표와 수강생들">
+            <figcaption class="photo-caption"><span class="photo-num">03</span>AI역량강화과정 현장</figcaption>
+          </figure>
+          <figure class="photo-slide" data-photo-slide>
+            <img src="photos/field-04.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="AI 활용 실습 화면을 띄우고 강의하는 조안나 대표">
+            <figcaption class="photo-caption"><span class="photo-num">04</span>AI 활용 실습 — 클로드·챗GPT 프롬프트</figcaption>
+          </figure>
+          <figure class="photo-slide" data-photo-slide>
+            <img src="photos/field-05.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="DX·AI·AX를 주제로 강의하는 조안나 대표와 참석자들">
+            <figcaption class="photo-caption"><span class="photo-num">05</span>DX·AI·AX를 주제로 한 교육 현장</figcaption>
+          </figure>
+          <figure class="photo-slide" data-photo-slide>
+            <img src="photos/field-06.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="색채 심리 활동을 주제로 강의하는 현장">
+            <figcaption class="photo-caption"><span class="photo-num">06</span>여성 리더십 과정 — 색채 심리 활동</figcaption>
+          </figure>
+          <figure class="photo-slide" data-photo-slide>
+            <img src="photos/field-07.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="조별 테이블에 앉아 교육에 참여한 참석자들">
+            <figcaption class="photo-caption"><span class="photo-num">07</span>조별 테이블로 진행한 교육 현장</figcaption>
+          </figure>
+          <figure class="photo-slide" data-photo-slide>
+            <img src="photos/field-08.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="컵스태킹 협동 활동을 진행하는 강의실 현장">
+            <figcaption class="photo-caption"><span class="photo-num">08</span>컵스태킹 협동 활동 현장</figcaption>
+          </figure>
+          <figure class="photo-slide is-wide" data-photo-slide>
+            <img src="photos/field-09.webp" width="1000" height="563" loading="lazy" decoding="async" alt="조별 활동을 진행 중인 강의실 현장">
+            <figcaption class="photo-caption"><span class="photo-num">09</span>조별 활동으로 이어지는 교육 현장</figcaption>
+          </figure>
+          <figure class="photo-slide is-wide" data-photo-slide>
+            <img src="photos/field-10.webp" width="1400" height="788" loading="lazy" decoding="async" alt="강의실 앞 화면에서 법정의무교육을 진행하는 현장">
+            <figcaption class="photo-caption"><span class="photo-num">10</span>법정의무교육 현장</figcaption>
+          </figure>
+          </div>
+        </div>
+        <div class="photo-controls">
+          <button class="photo-btn" type="button" data-photo-prev aria-label="이전 사진">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <span class="photo-count" aria-live="polite"><span class="sr-only">현재 사진 </span><b data-photo-current>1</b> / 10</span>
+          <div class="photo-dots" data-photo-dots role="group" aria-label="사진 선택"></div>
+          <button class="photo-btn" type="button" data-photo-next aria-label="다음 사진">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <p class="photo-note">사진 10장 · 자동으로 넘어가지 않으며, 좌우 버튼을 누르거나 손가락으로 밀어서 넘겨 보실 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 · REVIEWS · 교육생·담당자 후기 (v1.9) ============ -->
+  <section class="section section-mist" id="reviews" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Reviews · 교육생·담당자 후기</span>
+        <h2 id="reviews-title">교육생·담당자 후기</h2>
+        <p>교육 현장에서 직접 전달받은 후기 가운데 <strong>핵심 문장</strong>을 발췌해 그대로 실었습니다. 이름 등 개인정보는 표기하지 않았습니다.</p>
+      </div>
+
+      <div class="review-grid reveal">
+        <article class="review-card">
+          <span class="review-quote" aria-hidden="true">“</span>
+          <p class="review-main">조직내에 다른 구성원들(팀장님, 차장님 등)이 얼마나 고생하셨을지 앞으로 팀원으로서 소통에 열심히 참여해야겠다는 생각을 하게 되었습니다!</p>
+          <p class="review-sub">중간에 진행했던 게임이 너무 재미있었어요.</p>
+          <div class="review-src"><span class="who">교육 담당자</span><span>·</span><span>연말 워크숍 후기</span></div>
+        </article>
+        <article class="review-card">
+          <span class="review-quote" aria-hidden="true">“</span>
+          <p class="review-main">연말을 맞아 종무식 겸 송년회와 함께 진행될 워크샵을 의뢰했는데 팀워크와 즐거움이 함께하는 최고의 행사였습니다.</p>
+          <p class="review-sub">본사와 지방사무소 직원들이 오랜만에 만나 활동을 통해 좀더 가까워지고 소통하는 계기가 되었고 다같이 즐겁게 웃고 이야기 나누는 시간이었습니다.</p>
+          <div class="review-src"><span class="who">교육 담당자</span><span>·</span><span>연말 워크숍 후기</span></div>
+        </article>
+        <article class="review-card">
+          <span class="review-quote" aria-hidden="true">“</span>
+          <p class="review-main">또 단순히 게임만 진행한 게 아니라 마지막에 의미 풀이와 역할별 느낀 점을 통해 더 서로를 이해하는 시간을 가진 것 같아 좋았어요.</p>
+          <p class="review-sub">재미를 넘어 의미를 생각해 보는 시간이었습니다. 에너지 있는 진행이 현장의 활기를 더했습니다.</p>
+          <div class="review-src"><span class="who">교육 참가자</span><span>·</span><span>연말 워크숍 후기</span></div>
+        </article>
+        <article class="review-card">
+          <span class="review-quote" aria-hidden="true">“</span>
+          <p class="review-main">지금까지 이런 강의는 없었습니다.</p>
+          <p class="review-sub">강의 모든 내용이 강사님이 어떻게 하면 수강생이 부담스럽지 않게 모두의 참여를 이끌어 낼 수 있을까 고심하신 노력이 보였습니다. 강의 최고였습니다.</p>
+          <div class="review-src"><span class="who">교육 참가자</span><span>·</span><span>리더십 과정 후기</span></div>
+        </article>
+        <article class="review-card">
+          <span class="review-quote" aria-hidden="true">“</span>
+          <p class="review-main">약점을 없애는거보다 강점을 키워야 살아남는다는게 인상깊었습니다.</p>
+          <div class="review-src"><span class="who">교육 참가자</span><span>·</span><span>리더십 과정 후기</span></div>
+        </article>
+        <article class="review-card">
+          <span class="review-quote" aria-hidden="true">“</span>
+          <p class="review-main">게임 등을 통해 교육 내내 즐거웠습니다.</p>
+          <p class="review-sub">처음에는 어렵게 느껴졌던 게임을 팀원들과 풀고, 게임이 끝난 후 게임 의도와 교육 키워드와 맞아떨어지는 게 새로운 경험이었어요!</p>
+          <div class="review-src"><span class="who">교육 참가자</span><span>·</span><span>리더십 과정 후기</span></div>
+        </article>
+        <article class="review-card">
+          <span class="review-quote" aria-hidden="true">“</span>
+          <p class="review-main">이제까지 들었던 강의 중 이렇게 재밌는 수업은 처음이었어요.</p>
+          <p class="review-sub">모든 수업의 구성이 참신하고 구성원들이 자연스럽게 참여할 수 있게 해주셔서 오랫동안 기억에 남을 것 같아요.</p>
+          <div class="review-src"><span class="who">교육 참가자</span><span>·</span><span>리더십 과정 후기</span></div>
+        </article>
+        <article class="review-card">
+          <span class="review-quote" aria-hidden="true">“</span>
+          <p class="review-main">다양한 게임을 통해서 조직과 리더십에 관한 많은 것들을 생각해볼 수 있었습니다.</p>
+          <p class="review-sub">뛰어난 개인이 되려면 본인의 능력도 중요하지만 소통하는 능력과 남을 이해하는 능력도 중요하다는 것도 알 수 있었습니다.</p>
+          <div class="review-src"><span class="who">교육 참가자</span><span>·</span><span>리더십 과정 후기</span></div>
+        </article>
+        <article class="review-card">
+          <span class="review-quote" aria-hidden="true">“</span>
+          <p class="review-main">강사님 정말 에너지 넘치시고 팀원들의 반응을 잘 이끌어내주셔서 인상적이었습니다.</p>
+          <div class="review-src"><span class="who">교육 참가자</span><span>·</span><span>사내 워크숍 만족도 조사</span>
+            <span class="stars" aria-label="5점 만점에 5점">★★★★★ 5 / 5</span></div>
+        </article>
+        <article class="review-card">
+          <span class="review-quote" aria-hidden="true">“</span>
+          <p class="review-main">여러 프로그램을 진행하며 협업의 가치와 중요성에 대해 알게 된 것 같습니다.</p>
+          <div class="review-src"><span class="who">교육 참가자</span><span>·</span><span>사내 워크숍 만족도 조사</span>
+            <span class="stars" aria-label="5점 만점에 5점">★★★★★ 5 / 5</span></div>
+        </article>
+        <article class="review-card">
+          <span class="review-quote" aria-hidden="true">“</span>
+          <p class="review-main">진행을 잘 해주셔서 몰입도 있게 참여할 수 있었습니다.</p>
+          <div class="review-src"><span class="who">교육 참가자</span><span>·</span><span>사내 워크숍 만족도 조사</span>
+            <span class="stars" aria-label="5점 만점에 5점">★★★★★ 5 / 5</span></div>
+        </article>
+        <article class="review-card">
+          <span class="review-quote" aria-hidden="true">“</span>
+          <p class="review-main">프로그램 내용이 색다르고 좋았습니다!</p>
+          <div class="review-src"><span class="who">교육 참가자</span><span>·</span><span>사내 워크숍 만족도 조사</span>
+            <span class="stars" aria-label="5점 만점에 5점">★★★★★ 5 / 5</span></div>
+        </article>
+      </div>
+      <p class="review-foot">후기는 실제 현장에서 전달받은 내용에서 일부를 발췌해 정리했습니다. ★ 5 / 5는 사내 만족도 조사 응답 화면에 표시된 점수입니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ 06 · PROGRAMS ============ -->
   <section class="section" id="programs" aria-labelledby="programs-title">
     <div class="wrap">
       <div class="section-head reveal">
@@ -1161,8 +1348,8 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16v9.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5V9Z"/><path d="M4 9l1.2-4.2a1.5 1.5 0 0 1 1.8-1l11.3 2.6a1.5 1.5 0 0 1 1.1 1.7L19 9"/><path d="M9.2 4.4l-1 4.3M13.8 5.5l-1 3.5M18.2 6.6l-.9 2.3"/></svg>
           </span>
           <span class="tool-badge">연극형 공감 프로그램</span>
-          <h3>공감쇼츠(연극) <small>짧은 연극으로 만나는 공감과 소통</small></h3>
-          <p>짧은 연극 형식으로 참여자와 함께 공감과 소통을 경험하는 체험형 프로그램입니다.</p>
+          <h3>공감쇼츠(연극) <small>강사들이 연기하는 회사극</small></h3>
+          <p>강사들이 연기하는 회사극을 통해 서로의 입장을 이해하고 갈등 해소와 핵심가치 내재화를 돕는 교육 프로그램입니다.</p>
           <span class="tool-available">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
             교육 현장에서 체험 가능
@@ -1202,6 +1389,19 @@
           <span class="tool-badge">앱 활용 팀빌딩</span>
           <h3>앱팀빌딩 <small>앱으로 함께하는 팀 협력</small></h3>
           <p>앱을 활용해 팀 단위로 참여하며 협업과 소통을 경험하는 체험형 팀빌딩 프로그램입니다.</p>
+          <span class="tool-available">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            교육 현장에서 체험 가능
+          </span>
+        </article>
+
+        <article class="tool-card reveal">
+          <span class="tool-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="2.4"/><circle cx="5" cy="17" r="2.4"/><circle cx="19" cy="17" r="2.4"/><path d="M12 8.4v3.1M10 13l-3.2 2.3M14 13l3.2 2.3"/><circle cx="12" cy="13" r="1.7"/></svg>
+          </span>
+          <span class="tool-badge">혁신 · 협업 역량 강화</span>
+          <h3>OBM <small>One Big Mind · 생각을 조직하고 함께 움직이는 지성의 흐름</small></h3>
+          <p>구성원 개개인의 생각·경험·통찰을 연결해 ‘집단지성의 흐름’을 실현하는 조직커뮤니케이션 프로그램입니다. 강의·담론과 액션러닝을 결합해 혁신적 사고와 협업 역량을 내재화합니다.</p>
           <span class="tool-available">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
             교육 현장에서 체험 가능
@@ -1284,28 +1484,6 @@
       </div>
     </div>
   </section>
-
-  <!-- ============ 07 · REVIEWS (v1.6: 실제 후기 준비 전까지 숨김) ============ -->
-  <!--
-    [v1.6] 실제 교육 후기가 준비되면 아래 <section id="reviews"> 주석을 해제하고,
-    헤더(desktop-nav) · 모바일(mobileNav) · 푸터(footer-links)의 '후기' 링크 주석도 함께 해제하세요.
-  <section class="section" id="reviews" aria-labelledby="reviews-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">Reviews · 교육 후기</span>
-        <h2 id="reviews-title">교육 현장에서 전해진 후기</h2>
-        <p>조이교육컨설팅과 함께한 기관과 교육생의 <strong>실제 후기</strong>를 이 자리에 모아 보여 드립니다.</p>
-      </div>
-      <div class="review-empty reveal">
-        <span class="review-mark" aria-hidden="true">“</span>
-        <strong>실제 교육 후기 추가 예정</strong>
-        <p>이 공간은 교육 현장에서 받은 실제 후기를 소개하는 자리입니다. 후기가 모이는 대로 차례로 올릴 예정이며, 그전까지는 네이버 블로그에서 강의 현장의 이야기를 먼저 만나보실 수 있습니다.</p>
-        <a class="review-link" href="https://m.blog.naver.com/sexyfax" target="_blank" rel="noopener noreferrer">네이버 블로그에서 강의 현장 이야기 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </div>
-  </section>
-  -->
-
 
   <!-- ============ 09 · CONTACT ============ -->
   <section class="contact" id="contact" aria-labelledby="contact-title">
@@ -1390,7 +1568,7 @@
       <a href="#programs">과정 소개</a>
       <a href="#roadmap">로드맵</a>
       <a href="#tools">체험 프로그램</a>
-      <!-- [v1.6] 실제 후기 준비 전까지 숨김: <a href="#reviews">후기</a> -->
+      <a href="#reviews">후기</a>
       <a href="#resources">자료실</a>
       <a href="#contact">교육 문의</a>
     </nav>
@@ -1548,6 +1726,65 @@
       }
     });
   });
+
+  /* Field photo slider (v1.9) — manual only: swipe + arrow buttons, no autoplay */
+  var photoSlider = document.querySelector('[data-photo-slider]');
+  if(photoSlider){
+    var photoViewport = photoSlider.querySelector('[data-photo-viewport]');
+    var photoSlides = Array.prototype.slice.call(photoSlider.querySelectorAll('[data-photo-slide]'));
+    var photoPrev = photoSlider.querySelector('[data-photo-prev]');
+    var photoNext = photoSlider.querySelector('[data-photo-next]');
+    var photoCur = photoSlider.querySelector('[data-photo-current]');
+    var photoDotsWrap = photoSlider.querySelector('[data-photo-dots]');
+    var photoDots = [];
+    var photoIndex = 0;
+    if(photoSlides.length){
+      photoSlides.forEach(function(slide, i){
+        var dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'photo-dot';
+        dot.setAttribute('aria-label', (i + 1) + '번째 사진 보기');
+        dot.addEventListener('click', function(){ photoGo(i); });
+        photoDotsWrap.appendChild(dot);
+        photoDots.push(dot);
+      });
+    }
+    function photoUpdate(i){
+      photoIndex = Math.max(0, Math.min(photoSlides.length - 1, i));
+      if(photoCur){ photoCur.textContent = String(photoIndex + 1); }
+      photoDots.forEach(function(dot, k){
+        if(k === photoIndex){ dot.setAttribute('aria-current', 'true'); }
+        else { dot.removeAttribute('aria-current'); }
+      });
+    }
+    function photoGo(i, smooth){
+      var slide = photoSlides[i];
+      if(!slide){ return; }
+      var left = i * photoViewport.clientWidth;
+      if(photoViewport.scrollTo){ photoViewport.scrollTo({ left: left, behavior: smooth === false ? 'auto' : 'smooth' }); }
+      else { photoViewport.scrollLeft = left; }
+      photoUpdate(i);
+    }
+    var photoTimer = null;
+    photoViewport.addEventListener('scroll', function(){
+      if(photoTimer){ window.clearTimeout(photoTimer); }
+      photoTimer = window.setTimeout(function(){
+        var w = photoViewport.clientWidth || 1;
+        photoUpdate(Math.round(photoViewport.scrollLeft / w));
+      }, 90);
+    }, { passive: true });
+    photoPrev.addEventListener('click', function(){
+      photoGo(photoIndex <= 0 ? photoSlides.length - 1 : photoIndex - 1);
+    });
+    photoNext.addEventListener('click', function(){
+      photoGo(photoIndex >= photoSlides.length - 1 ? 0 : photoIndex + 1);
+    });
+    photoViewport.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowRight'){ e.preventDefault(); photoNext.click(); }
+      if(e.key === 'ArrowLeft'){ e.preventDefault(); photoPrev.click(); }
+    });
+    photoUpdate(0);
+  }
 })();
 </script>
 </body>
